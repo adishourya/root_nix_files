@@ -14,7 +14,8 @@ let
     export XDG_CURRENT_DESKTOP="''${XDG_CURRENT_DESKTOP:-mango}"
     export XDG_SESSION_DESKTOP="''${XDG_SESSION_DESKTOP:-mango}"
     export XDG_SESSION_TYPE=wayland
-    exec ${pkgs.mango}/bin/mango
+    # its output (errors included) to the journal: journalctl --user -t mango
+    exec ${pkgs.systemd}/bin/systemd-cat -t mango ${pkgs.mango}/bin/mango
   '';
 
   # the same Mango, with its session entry pointing at start-mango (no rebuild of Mango itself)
