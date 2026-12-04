@@ -61,6 +61,15 @@ in
 
   home.file.".zshrc".source = link "zshrc";
 
+  # sourced at the end of the zshrc; pinned store paths, so it changes only with a rebuild
+  xdg.configFile."zsh-nix/plugins.zsh".text = ''
+    ZSH_AUTOSUGGEST_STRATEGY=(history completion)
+    ZSH_AUTOSUGGEST_BUFFER_MAX_SIZE=200
+    ZSH_AUTOSUGGEST_MANUAL_REBIND=1   # faster prompts; widgets are bound once, here
+    source ${pkgs.zsh-autosuggestions}/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+    source ${pkgs.zsh-syntax-highlighting}/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+  '';
+
   xdg.configFile = {
     "zsh".source = link "zsh";
     "ghostty".source = link "ghostty";

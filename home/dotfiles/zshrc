@@ -1,55 +1,129 @@
+# ~/.zshrc  (lives in ~/root_nix_files/home/dotfiles/zshrc; edits apply to new shells, no rebuild)
+#
+# Plain zsh, no framework. Plugins come from nixpkgs through home-manager, which writes
+# ~/.config/zsh-nix/plugins.zsh (see home/adi.nix). The prompt is in ~/.config/zsh/prompt.zsh.
+
 # >>> lig pre >>>
-eval "$("/home/adi/.local/bin/lig" init zsh pre)"
+[[ -x $HOME/.local/bin/lig ]] && eval "$("$HOME/.local/bin/lig" init zsh pre)"
 # <<< lig pre <<<
-# ~/.zshrc
-# claude made this for me.. so read it before using it.. still feels faster than oh-my-zsh.
 
 # ---- path -------------------------------------------------------------------
+# Personal dirs first, then whatever NixOS set up (system, per-user profile, wrappers).
 typeset -U path PATH   # dedupe
 path=(
-  $HOME/bin
   $HOME/.local/bin
+  $HOME/bin
   $HOME/.cargo/bin
   $HOME/go/bin
   $HOME/.bun/bin
   $HOME/.npm-global/bin
-  /usr/local/sbin
-  /usr/local/bin
-  /usr/sbin
-  /usr/bin
-  /sbin
-  /bin
   $path
 )
-path=($^path(N-/))     # drop dirs that dont exist
+path=($^path(N-/))     # drop dirs that don't exist
 export PATH
-export EDITOR="hx"
+
+export EDITOR=hx VISUAL=hx
+export PAGER=less LESS='-R -F -i -M'   # colours, quit if one screen, smart case search
 export LOCAL_NOTEBOOK_DEV=1
 
 # ---- history ----------------------------------------------------------------
 HISTFILE=$HOME/.local/state/zsh/history
-HISTSIZE=50000
-SAVEHIST=50000
-setopt HIST_IGNORE_ALL_DUPS HIST_IGNORE_SPACE SHARE_HISTORY
+[[ -d ${HISTFILE:h} ]] || mkdir -p ${HISTFILE:h}
+HISTSIZE=100000
+SAVEHIST=100000
+setopt EXTENDED_HISTORY        # save timestamps and durations
+setopt SHARE_HISTORY           # all open shells share one history, written as you go
+setopt HIST_IGNORE_ALL_DUPS    # a repeated command replaces its older copy
+setopt HIST_IGNORE_SPACE       # a command starting with a space isn't saved
+setopt HIST_REDUCE_BLANKS
+setopt HIST_VERIFY             # !! and friends expand into the line first instead of running
 
-# ---- basics -----------------------------------------------------------------
-bindkey -e
-setopt AUTO_CD INTERACTIVE_COMMENTS
-autoload -Uz compinit && compinit -d $HOME/.cache/zsh/zcompdump
+# ---- options ----------------------------------------------------------------
+setopt AUTO_CD                 # type a directory name to cd into it
+setopt AUTO_PUSHD PUSHD_IGNORE_DUPS PUSHD_SILENT   # cd -<tab> walks back through dirs
+setopt INTERACTIVE_COMMENTS    # allow # comments on the command line
+setopt EXTENDED_GLOB
+setopt NO_BEEP
+setopt NO_FLOW_CONTROL         # frees ctrl-s / ctrl-q
+WORDCHARS=${WORDCHARS//[\/.-]} # ctrl-w / alt-b stop at / . -
+
+# ---- completion -------------------------------------------------------------
+# NixOS's /etc/zshrc would also run compinit; it's switched off in modules/system.nix
+# so it happens once, here, with a cached dump.
+[[ -d $HOME/.cache/zsh ]] || mkdir -p $HOME/.cache/zsh
+autoload -Uz compinit
+# full security check once a day, otherwise trust the dump (fast startup)
+if [[ -n $HOME/.cache/zsh/zcompdump(#qN.mh+24) || ! -e $HOME/.cache/zsh/zcompdump ]]; then
+  compinit -d $HOME/.cache/zsh/zcompdump
+else
+  compinit -C -d $HOME/.cache/zsh/zcompdump
+fi
+zmodload zsh/complist
 zstyle ':completion:*' menu select
-zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}'
+zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}' 'r:|[._-]=* r:|=*'   # case-insensitive, then partial words
+zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS}
+zstyle ':completion:*' group-name ''
+zstyle ':completion:*:descriptions' format '%F{242}— %d —%f'
+zstyle ':completion:*' use-cache on
+zstyle ':completion:*' cache-path $HOME/.cache/zsh/compcache
+zstyle ':completion:*' squeeze-slashes true
+
+# ---- keys -------------------------------------------------------------------
+bindkey -e
+autoload -Uz up-line-or-beginning-search down-line-or-beginning-search edit-command-line
+zle -N up-line-or-beginning-search
+zle -N down-line-or-beginning-search
+zle -N edit-command-line
+bindkey '^[[A' up-line-or-beginning-search     # up/down: history matching what's typed
+bindkey '^[OA' up-line-or-beginning-search
+bindkey '^[[B' down-line-or-beginning-search
+bindkey '^[OB' down-line-or-beginning-search
+bindkey '^[[H' beginning-of-line               # home
+bindkey '^[[F' end-of-line                     # end
+bindkey '^[[3~' delete-char                    # delete
+bindkey '^[[1;5C' forward-word                 # ctrl-right
+bindkey '^[[1;5D' backward-word                # ctrl-left
+bindkey '^H' backward-kill-word                # ctrl-backspace
+bindkey '^[[3;5~' kill-word                    # ctrl-delete
+bindkey '^X^E' edit-command-line               # ctrl-x ctrl-e: edit the line in $EDITOR
+bindkey -M menuselect '^[[Z' reverse-menu-complete   # shift-tab goes back in the menu
 
 # ---- aliases ----------------------------------------------------------------
-alias vim="hx"
+alias ls='ls --color=auto --group-directories-first'
+alias ll='ls -lh'
+alias la='ls -lAh'
+alias grep='grep --color=auto'
+alias ip='ip -color=auto'
+alias diff='diff --color=auto'
+alias vim=hx
+alias lg=lazygit
+alias ..='cd ..'
+alias -g ...='../..'
+
+# ---- nixos ------------------------------------------------------------------
+# config lives in ~/root_nix_files (flake + home-manager); see its README
+alias rebuild='nixos-rebuild switch --flake ~/root_nix_files#lenovoLaptop --sudo'
+alias rebuild-test='nixos-rebuild test --flake ~/root_nix_files#lenovoLaptop --sudo'   # until next boot only
+alias nixup='nix flake update --flake ~/root_nix_files'                               # then: rebuild
+alias nixgc='sudo nix-collect-garbage --delete-older-than 30d && nix-collect-garbage --delete-older-than 30d'
+alias generations='nixos-rebuild list-generations'
+# run a program once without installing it: , cowsay hi
+,() { local p=$1; shift; nix run "nixpkgs#$p" -- "$@"; }
+# shell with some packages: with ffmpeg imagemagick
+with() { nix shell "${@/#/nixpkgs#}"; }
 
 # ---- prompt -----------------------------------------------------------------
 source $HOME/.config/zsh/prompt.zsh
 
 # ---- fzf (ctrl-t files, ctrl-r history, alt-c cd) ---------------------------
-source <(fzf --zsh)
+if (( $+commands[fzf] )); then
+  export FZF_DEFAULT_COMMAND='fd --type f --hidden --exclude .git'
+  export FZF_CTRL_T_COMMAND=$FZF_DEFAULT_COMMAND
+  export FZF_ALT_C_COMMAND='fd --type d --hidden --exclude .git'
+  source <(fzf --zsh)
+fi
 
-
-# --- encrypt / reveal -------------------------------------------------------
+# ---- encrypt / reveal -------------------------------------------------------
 # Files are encrypted with AES-256 (gpg) using a random key kept in a
 # root-only file, so reading the key (and thus encrypting/revealing) needs sudo.
 _VAULT_KEY=/root/.file_vault_key
@@ -81,12 +155,14 @@ reveal() {
       --passphrase-fd 0 --decrypt -o "$out" "$enc" \
     && rm -f "$enc" && echo "🔓 $enc -> $out"
 }
-# ---------------------------------------------------------------------------
-#
+
+# ---- local, untracked additions ---------------------------------------------
+[[ -r $HOME/.zshrc.local ]] && source $HOME/.zshrc.local
+
 # >>> lig post >>>
-eval "$("/home/adi/.local/bin/lig" init zsh post)"
+[[ -x $HOME/.local/bin/lig ]] && eval "$("$HOME/.local/bin/lig" init zsh post)"
 # <<< lig post <<<
 
-# ---- nixos ------------------------------------------------------------------
-# config lives in ~/root_nix_files (flake); see its README
-alias rebuild='nixos-rebuild switch --flake ~/root_nix_files#lenovoLaptop --sudo'
+# ---- plugins (last: syntax highlighting must wrap every widget above) -------
+# autosuggestions: grey hint from history, → or ctrl-e accepts, alt-f takes one word
+[[ -r $HOME/.config/zsh-nix/plugins.zsh ]] && source $HOME/.config/zsh-nix/plugins.zsh

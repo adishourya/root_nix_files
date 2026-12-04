@@ -1,8 +1,14 @@
 { pkgs, ... }:
 
 {
-  programs.zsh.enable = true;
+  programs.zsh = {
+    enable = true;
+    enableGlobalCompInit = false; # ~/.zshrc runs compinit itself (once, cached)
+    promptInit = "";              # ~/.zshrc sets its own prompt
+  };
   users.defaultUserShell = pkgs.zsh;
+  # completions of packages installed through home-manager
+  environment.pathsToLink = [ "/share/zsh" ];
 
   networking.networkmanager = {
     enable = true;
