@@ -56,7 +56,7 @@ in
     qalculate-qt
     viewnior
     vial
-    (pkgs.callPackage "${spotlight-src}/package.nix" { }) # ~/code/spotlight; Super+Space
+    (pkgs.callPackage "${spotlight-src}/package.nix" { }) # ~/code/spotlight: Super+A or Space, T files, Q calc, D dict, C clipboard
     (hunspell.withDicts (d: [ d.en_GB-ise ]))
   ];
 
@@ -118,7 +118,7 @@ in
     [Desktop Entry]
     Type=Application
     Name=spotlight
-    Exec=spotlight --background
+    Exec=spotlight daemon
     NoDisplay=true
   '';
 
