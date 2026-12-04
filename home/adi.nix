@@ -83,6 +83,19 @@ in
     "uv".source = link "uv";
   };
 
+  xdg.dataFile = {
+    # NixOS's fontconfig reads ~/.local/share/fonts, not ~/.fonts: point one at the other
+    # (Martian Mono VF and the other fonts copied over from Arch live in ~/.fonts)
+    "fonts".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.fonts";
+
+    # runeterm in the app launcher, straight from its repo (binary: ~/.local/bin/runeterm)
+    "applications/runeterm.desktop".source =
+      config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/code/rune_ghostty/assets/runeterm.desktop";
+    "icons/hicolor/scalable/apps/runeterm.svg".source =
+      config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/code/rune_ghostty/assets/runeterm.svg";
+  };
+  fonts.fontconfig.enable = true;
+
   programs.git = {
     enable = true;
     settings = {
