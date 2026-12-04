@@ -1,0 +1,92 @@
+# >>> lig pre >>>
+eval "$("/home/adi/.local/bin/lig" init zsh pre)"
+# <<< lig pre <<<
+# ~/.zshrc
+# claude made this for me.. so read it before using it.. still feels faster than oh-my-zsh.
+
+# ---- path -------------------------------------------------------------------
+typeset -U path PATH   # dedupe
+path=(
+  $HOME/bin
+  $HOME/.local/bin
+  $HOME/.cargo/bin
+  $HOME/go/bin
+  $HOME/.bun/bin
+  $HOME/.npm-global/bin
+  /usr/local/sbin
+  /usr/local/bin
+  /usr/sbin
+  /usr/bin
+  /sbin
+  /bin
+  $path
+)
+path=($^path(N-/))     # drop dirs that dont exist
+export PATH
+export EDITOR="hx"
+export LOCAL_NOTEBOOK_DEV=1
+
+# ---- history ----------------------------------------------------------------
+HISTFILE=$HOME/.local/state/zsh/history
+HISTSIZE=50000
+SAVEHIST=50000
+setopt HIST_IGNORE_ALL_DUPS HIST_IGNORE_SPACE SHARE_HISTORY
+
+# ---- basics -----------------------------------------------------------------
+bindkey -e
+setopt AUTO_CD INTERACTIVE_COMMENTS
+autoload -Uz compinit && compinit -d $HOME/.cache/zsh/zcompdump
+zstyle ':completion:*' menu select
+zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}'
+
+# ---- aliases ----------------------------------------------------------------
+alias vim="hx"
+
+# ---- prompt -----------------------------------------------------------------
+source $HOME/.config/zsh/prompt.zsh
+
+# ---- fzf (ctrl-t files, ctrl-r history, alt-c cd) ---------------------------
+source <(fzf --zsh)
+
+
+# --- encrypt / reveal -------------------------------------------------------
+# Files are encrypted with AES-256 (gpg) using a random key kept in a
+# root-only file, so reading the key (and thus encrypting/revealing) needs sudo.
+_VAULT_KEY=/root/.file_vault_key
+
+_vault_ensure_key() {
+  sudo test -s "$_VAULT_KEY" && return 0
+  echo "Creating vault key at $_VAULT_KEY (back it up — lose it and your files are gone)"
+  sudo sh -c "umask 077; openssl rand -base64 48 > '$_VAULT_KEY'"
+}
+
+encrypt() {
+  [[ -z "$1" ]] && { echo "usage: encrypt <file>"; return 1; }
+  [[ -f "$1" ]] || { echo "encrypt: '$1' not found"; return 1; }
+  [[ -e "$1.gpg" ]] && { echo "encrypt: '$1.gpg' already exists"; return 1; }
+  sudo -v || return 1
+  _vault_ensure_key || return 1
+  sudo cat "$_VAULT_KEY" | gpg --batch --quiet --yes --pinentry-mode loopback \
+      --passphrase-fd 0 --symmetric --cipher-algo AES256 -o "$1.gpg" "$1" \
+    && shred -u "$1" && echo "🔒 $1 -> $1.gpg"
+}
+
+reveal() {
+  [[ -z "$1" ]] && { echo "usage: reveal <file>"; return 1; }
+  local enc="${1%.gpg}.gpg" out="${1%.gpg}"
+  [[ -f "$enc" ]] || { echo "reveal: '$enc' not found"; return 1; }
+  [[ -e "$out" ]] && { echo "reveal: '$out' already exists"; return 1; }
+  sudo -v || return 1
+  sudo cat "$_VAULT_KEY" | gpg --batch --quiet --pinentry-mode loopback \
+      --passphrase-fd 0 --decrypt -o "$out" "$enc" \
+    && rm -f "$enc" && echo "🔓 $enc -> $out"
+}
+# ---------------------------------------------------------------------------
+#
+# >>> lig post >>>
+eval "$("/home/adi/.local/bin/lig" init zsh post)"
+# <<< lig post <<<
+
+# ---- nixos ------------------------------------------------------------------
+# config lives in ~/root_nix_files (flake); see its README
+alias rebuild='nixos-rebuild switch --flake ~/root_nix_files#lenovoLaptop --sudo'

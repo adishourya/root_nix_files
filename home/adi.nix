@@ -1,0 +1,90 @@
+{ config, pkgs, ... }:
+
+let
+  # Dotfiles stay real files in this repo, linked out of the store:
+  # edit them in place, no rebuild needed, and apps can write their own settings.
+  dots = "${config.home.homeDirectory}/root_nix_files/home/dotfiles";
+  link = name: config.lib.file.mkOutOfStoreSymlink "${dots}/${name}";
+in
+{
+  home.username = "adi";
+  home.homeDirectory = "/home/adi";
+  home.stateVersion = "26.11";
+
+  home.packages = with pkgs; [
+    # cli
+    _7zz
+    fd
+    fzf
+    ripgrep
+    jq
+    htop
+    lazygit
+    gh
+    yazi
+    rsync
+    wget
+    openssl # zshrc vault functions
+    wl-clipboard
+    cava
+    # editors and language tools
+    kakoune
+    kakoune-lsp
+    harper
+    tinymist
+    typst
+    zed-editor
+    # build
+    cmake
+    meson
+    ninja
+    gcc
+    gnumake
+    pkg-config
+    gcc-arm-embedded
+    blueprint-compiler
+    rustup
+    zig
+    nodejs
+    uv
+    # apps
+    kitty
+    chromium
+    brave
+    vlc
+    gnumeric
+    qalculate-qt
+    viewnior
+    vial
+    (hunspell.withDicts (d: [ d.en_GB-ise ]))
+  ];
+
+  home.file.".zshrc".source = link "zshrc";
+
+  xdg.configFile = {
+    "zsh".source = link "zsh";
+    "ghostty".source = link "ghostty";
+    "helix".source = link "helix";
+    "kak".source = link "kak";
+    "kitty".source = link "kitty";
+    "runeterm".source = link "runeterm";
+    "yazi".source = link "yazi";
+    "zed".source = link "zed";
+    "htop".source = link "htop";
+    "uv".source = link "uv";
+  };
+
+  programs.git = {
+    enable = true;
+    settings = {
+      user.name = "Adi";
+      user.email = "shourya.aditya10@gmail.com";
+      credential."https://github.com".helper = [ "" "!${pkgs.gh}/bin/gh auth git-credential" ];
+      credential."https://gist.github.com".helper = [ "" "!${pkgs.gh}/bin/gh auth git-credential" ];
+    };
+  };
+
+  home.sessionVariables.EDITOR = "hx";
+
+  programs.home-manager.enable = true;
+}

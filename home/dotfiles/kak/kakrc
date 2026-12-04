@@ -1,0 +1,436 @@
+# kakrc — mirrors ~/.config/helix/config.toml (+ the features of the ~/code/helix fork)
+# Themes are generated from the helix ones: python3 ~/.config/kak/tools/helix-theme-to-kak.py --all
+#
+# Safe to re-source (`- c r`): everything lives in the `adi` hook group and commands use -override.
+
+remove-hooks global adi
+try %{ declare-option -hidden bool adi_autoformat true }
+declare-option -hidden str adi_tools %sh{ printf %s "${kak_config}/tools" }
+
+# ─── LSP (kakoune-lsp) ────────────────────────────────────────────────────────
+# languages.toml: python → basedpyright + ruff, typst → tinymist
+try %{ nop %opt{adi_lsp_loaded} } catch %{
+    declare-option -hidden bool adi_lsp_loaded true
+    evaluate-commands %sh{ command -v kak-lsp >/dev/null && kak-lsp }
+}
+try %{
+    nop %opt{lsp_servers}   # kakoune-lsp is loaded
+    remove-hooks global lsp-filetype-python
+    hook -group lsp-filetype-python global BufSetOption filetype=python %{
+        set-option buffer lsp_servers %{
+            [basedpyright-langserver]
+            root_globs = ["pyproject.toml", "setup.py", "requirements.txt", ".git"]
+            args = ["--stdio"]
+            settings_section = "_"
+            [basedpyright-langserver.settings._.basedpyright.analysis]
+            autoSearchPaths = true
+            typeCheckingMode = "basic"
+            diagnosticMode = "openFilesOnly"
+
+            [ruff]
+            root_globs = ["pyproject.toml", "ruff.toml", ".ruff.toml", ".git"]
+            args = ["server", "--preview"]
+        }
+    }
+    remove-hooks global lsp-filetype-typst
+    hook -group lsp-filetype-typst global BufSetOption filetype=typst %{
+        set-option buffer lsp_servers %{
+            [tinymist]
+            root_globs = ["typst.toml", ".git"]
+            args = ["lsp"]
+        }
+    }
+    set-option global lsp_hover_anchor true
+    set-option global lsp_auto_show_code_actions false
+    lsp-enable
+    # each in its own try: removing a highlighter that isn't there fails, and a
+    # failure would silently skip the rest of this block
+    try %{ lsp-inlay-hints-enable global }        # display-inlay-hints = true
+    try %{ lsp-inlay-diagnostics-disable global } # end-of-line-diagnostics = "disable"
+    try %{ lsp-diagnostic-lines-disable global }  # no diagnostics gutter
+    try %{ lsp-auto-signature-help-enable }       # auto-signature-help = true
+}
+# options referenced by the modeline must exist even without kak-lsp
+try %{ nop %opt{lsp_modeline_progress} } catch %{ declare-option str lsp_modeline_progress }
+try %{ nop %opt{lsp_modeline_breadcrumbs} } catch %{ declare-option str lsp_modeline_breadcrumbs }
+
+# ─── editor ───────────────────────────────────────────────────────────────────
+set-option global scrolloff 1,3            # scrolloff = 1
+set-option global autoreload yes           # [editor.auto-reload]
+set-option global tabstop 4
+set-option global indentwidth 4
+set-option global autoinfo command|onkey   # auto-info = true
+set-option global autocomplete insert|prompt      # auto-completion = true
+set-option global startup_info_version 99999999
+set-option global ui_options terminal_assistant=none terminal_set_title=true 'terminal_padding_char= '
+set-option global grepcmd 'rg --column --smart-case'
+set-option global windowing_placement window
+# new windows (splits, yazi, lazygit) open in ghostty, placed by niri
+hook -group adi global ModuleLoaded wayland %{ set-option global termcmd 'ghostty -e sh -c' }
+try %{ set-option global termcmd 'ghostty -e sh -c' }
+
+# line-number = "relative", gutters = ["diff", "line-numbers", "spacer"]
+add-highlighter -override global/number-lines number-lines -relative -hlcursor -min-digits 3 -separator ' '
+add-highlighter -override global/matching show-matching
+# indent-guides (▏) + whitespace.render: nbsp = all, space = none
+add-highlighter -override global/whitespace show-whitespaces -spc ' ' -lf ' ' -tab ' ' -tabpad ' ' -nbsp '⍽' -indent '▏'
+add-highlighter -override global/nbsp regex '[  ]' 0:Nbsp
+
+# cursorline = true
+hook -group adi global WinCreate .* %{
+    add-highlighter -override window/cursorline line '%val{cursor_line}' CursorLine
+    trailing-whitespace-show
+}
+
+# whitespace.render.trailing = "all" (the line being typed on is exempt, like the fork)
+define-command -override -hidden trailing-whitespace-show %{
+    add-highlighter -override window/trailing regex '\h+$' 0:TrailingWhitespace
+}
+hook -group adi global ModeChange 'push:normal:insert' %{ try %{ remove-highlighter window/trailing } }
+hook -group adi global ModeChange 'pop:insert:normal' trailing-whitespace-show
+
+# soft-wrap for markdown / typst / html (languages.toml)
+hook -group adi global WinSetOption filetype=(markdown|typst|html) %{
+    add-highlighter -override window/softwrap wrap -word -indent -marker '↪ '
+}
+hook -group adi global BufSetOption filetype=html %{ set-option buffer adi_autoformat false }
+
+# trim-trailing-whitespace = true, auto-format = true
+hook -group adi global BufSetOption filetype=python %{
+    set-option buffer formatcmd "ruff format --stdin-filename '%val{buffile}' -"
+}
+hook -group adi global BufWritePre .* %{
+    try %{ execute-keys -draft '%s\h+$<ret>d' }
+    evaluate-commands %sh{
+        [ "$kak_opt_adi_autoformat" = true ] || exit
+        case "$kak_opt_filetype" in
+            python) echo 'try %{ format-buffer }' ;;
+            typst)  echo 'try %{ lsp-formatting-sync }' ;;
+        esac
+    }
+}
+
+# ─── theme ────────────────────────────────────────────────────────────────────
+declare-option -hidden str adi_theme blackCurrent
+define-command -override theme -params 1 -shell-script-candidates %{
+    ls "$kak_config/colors" "$kak_runtime/colors" | sed -n 's/\.kak$//p' | sort -u
+} -docstring 'theme <name>: switch colorscheme' %{
+    colorscheme %arg{1}
+    set-option global adi_theme %arg{1}
+    diagnostics-apply
+}
+
+# ─── diagnostics (enable-diagnostics = false, toggled with `- d`) ─────────────
+declare-option -hidden bool adi_diagnostics false
+define-command -override -hidden diagnostics-apply %{
+    evaluate-commands %sh{
+        if [ "$kak_opt_adi_diagnostics" = true ]; then
+            echo 'try %{ lsp-inline-diagnostics-enable global }'
+        else
+            echo 'try %{ lsp-inline-diagnostics-disable global }'
+        fi
+    }
+    modeline-build
+}
+define-command -override toggle-diagnostics -docstring 'show/hide LSP diagnostics' %{
+    evaluate-commands %sh{
+        [ "$kak_opt_adi_diagnostics" = true ] && v=false || v=true
+        echo "set-option global adi_diagnostics $v"
+        echo "echo diagnostics: $v"
+    }
+    diagnostics-apply
+}
+
+# ─── statusline ───────────────────────────────────────────────────────────────
+# left = mode, spinner, version-control · center = buffers (bufferline = "always")
+# right = diagnostics, breadcrumbs, position, selections ; color-modes = true
+declare-option -hidden str adi_mode_face ModeNormal
+declare-option -hidden str adi_mode_label Normal
+declare-option -hidden str adi_branch
+
+hook -group adi global ModeChange '.*:insert' %{
+    set-option window adi_mode_face ModeInsert
+    set-option window adi_mode_label Insert
+    set-face window PrimaryCursor CursorInsert
+    set-face window PrimaryCursorEol CursorInsert
+}
+hook -group adi global ModeChange '.*:normal' %{
+    set-option window adi_mode_face ModeNormal
+    set-option window adi_mode_label Normal
+    unset-face window PrimaryCursor
+    unset-face window PrimaryCursorEol
+}
+define-command -override -hidden modeline-build %{
+    evaluate-commands %sh{
+        diag=
+        if [ "$kak_opt_adi_diagnostics" = true ]; then
+            diag='{LineFlagError}●%opt{lsp_diagnostic_error_count} {LineFlagWarning}▲%opt{lsp_diagnostic_warning_count}{StatusLine}  '
+        fi
+        fmt='{%opt{adi_mode_face}} %opt{adi_mode_label} {StatusLine} %opt{lsp_modeline_progress} {StatusLineInfo}%opt{adi_branch}{StatusLine}  {Bufferline}%opt{adi_bl_before}{BufferlineActive}%opt{adi_bl_active}{Bufferline}%opt{adi_bl_after}{StatusLine} {{context_info}} {{mode_info}}   {BreadcrumbsSymbol}%opt{lsp_modeline_breadcrumbs}{StatusLine}  '"$diag"'%val{cursor_line}:%val{cursor_char_column}/%val{buf_line_count} '
+        printf "set-option global modelinefmt '%s'\n" "$(printf %s "$fmt" | sed "s/'/''/g")"
+    }
+}
+
+define-command -override -hidden branch-update %{
+    set-option buffer adi_branch %sh{
+        [ -f "$kak_buffile" ] || exit
+        b=$(git -C "${kak_buffile%/*}" symbolic-ref --short -q HEAD 2>/dev/null ||
+            git -C "${kak_buffile%/*}" rev-parse --short HEAD 2>/dev/null) && printf ' %s' "$b"
+    }
+}
+hook -group adi global BufOpenFile .* branch-update
+hook -group adi global FocusIn .* %{ try %{ branch-update } }
+
+# bufferline: active buffer highlighted, scratch/debug buffers hidden
+# (modeline markup isn't parsed inside option values, hence three segments)
+declare-option -hidden str adi_bl_before
+declare-option -hidden str adi_bl_active
+declare-option -hidden str adi_bl_after
+define-command -override -hidden bufferline-update -params 0..1 %{
+    evaluate-commands %sh{
+        q() { printf "'%s'" "$(printf %s "$1" | sed "s/'/''/g")"; }
+        before= after= seen=
+        eval set -- "$1" "$kak_quoted_buflist"
+        skip=$1; shift
+        for b do
+            [ "$b" = "$skip" ] && continue
+            if [ "$b" = "$kak_bufname" ]; then seen=1; continue; fi
+            case "$b" in \**) continue ;; esac
+            if [ -n "$seen" ]; then after="$after ${b##*/} "; else before="$before ${b##*/} "; fi
+        done
+        echo "set-option window adi_bl_before $(q "$before")"
+        echo "set-option window adi_bl_active $(q " ${kak_bufname##*/} ")"
+        echo "set-option window adi_bl_after $(q "$after")"
+    }
+}
+define-command -override -hidden bufferline-refresh -params 0..1 %{
+    evaluate-commands %sh{
+        for c in $kak_client_list; do
+            printf "evaluate-commands -client %s %%{ bufferline-update '%s' }\n" "$c" "$(printf %s "$1" | sed "s/'/''/g")"
+        done
+    }
+}
+hook -group adi global WinDisplay .* bufferline-update
+hook -group adi global BufCreate .* %{ try %{ bufferline-refresh } }
+hook -group adi global BufClose .* %{ try %{ bufferline-refresh %val{hook_param} } }
+
+# ─── git diff gutter (live, follows commits/checkouts from other terminals) ───
+set-option global git_diff_add_char '▎'
+set-option global git_diff_mod_char '▎'
+set-option global git_diff_del_char '▁'
+set-option global git_diff_top_char '▔'
+declare-option -hidden bool adi_git false
+declare-option -hidden int adi_git_ts -1
+
+hook -group adi global WinCreate .* %{
+    try %{
+        evaluate-commands %sh{ git -C "${kak_buffile%/*}" ls-files --error-unmatch -- "$kak_buffile" >/dev/null 2>&1 || echo fail }
+        git show-diff
+        set-option buffer adi_git true
+        set-option buffer adi_git_ts %val{timestamp}
+    }
+}
+define-command -override -hidden git-gutter-maybe-update %{
+    evaluate-commands %sh{
+        [ "$kak_opt_adi_git" = true ] && [ "$kak_timestamp" != "$kak_opt_adi_git_ts" ] &&
+            echo 'set-option buffer adi_git_ts %val{timestamp}; try %{ git update-diff }'
+    }
+}
+hook -group adi global NormalIdle .* git-gutter-maybe-update
+hook -group adi global InsertIdle .* git-gutter-maybe-update
+hook -group adi global BufReload .* %{ set-option buffer adi_git_ts -1 }
+# HEAD / index may have moved while we were away: force a refresh everywhere
+hook -group adi global FocusIn .* %{
+    evaluate-commands -buffer * %{ set-option buffer adi_git_ts -1 }
+    git-gutter-maybe-update
+}
+
+define-command -override preview-hunk -docstring 'show the git change under the cursor' %{
+    evaluate-commands -save-regs lh %{
+        set-register l %val{cursor_line}
+        evaluate-commands -draft %{
+            execute-keys '%'
+            set-register h %sh{
+                tmp=$(mktemp "${TMPDIR:-/tmp}/kak-hunk.XXXXXX")
+                printf %s "$kak_selection" > "$tmp"
+                python3 "$kak_opt_adi_tools/preview-hunk.py" "$kak_buffile" "$kak_reg_l" "$tmp"
+                rm -f "$tmp"
+            }
+        }
+        evaluate-commands %reg{h}   # info is not shown from a draft context
+    }
+}
+
+# ─── pickers ──────────────────────────────────────────────────────────────────
+declare-option -hidden str adi_pick_dir .
+define-command -override pick-file -params 0..1 -docstring 'pick-file [dir]: fuzzy file picker (hidden files included)' %{
+    set-option global adi_pick_dir %sh{ printf %s "${1:-.}" }
+    prompt -menu -shell-script-candidates %{
+        cd "$kak_opt_adi_pick_dir" && fd --hidden --type f --exclude .git --strip-cwd-prefix
+    } 'open: ' %{ edit -existing -- "%opt{adi_pick_dir}/%val{text}" }
+}
+define-command -override pick-buffer -docstring 'buffer picker' %{
+    prompt -menu -buffer-completion 'buffer: ' %{ buffer %val{text} }
+}
+define-command -override yazi -docstring 'pick files with yazi (opens in a new window)' %{
+    terminal sh -c %{
+        tmp=$(mktemp); yazi "$1" --chooser-file="$tmp"
+        while IFS= read -r f; do
+            printf "evaluate-commands -client %s %%{ edit -existing -- '%s' }\n" "$3" "$(printf %s "$f" | sed "s/'/''/g")"
+        done < "$tmp" | kak -p "$2"
+        rm -f "$tmp"
+    } -- %val{buffile} %val{session} %val{client}
+}
+define-command -override lazygit -docstring 'lazygit in a new window' %{
+    terminal sh -c %{ cd "$1" && exec lazygit } -- %sh{ dirname "$kak_buffile" }
+}
+
+# ─── Claude Code (`- a`) ───────────────────────────────────────────────────────
+# Claude runs in its own window; hooks in ~/.claude/settings.json report back:
+# reads/searches/commands as a notification here, writes in the "claude" window.
+declare-option -hidden str claude_user_client
+declare-option -hidden str claude_pending
+
+define-command -override claude -docstring 'open Claude Code beside kak' %{
+    set-option global claude_user_client %val{client}
+    terminal sh -c %{
+        cd "$1" && KAK_CLAUDE_SESSION="$2" exec "$3"
+    } -- %sh{ git -C "${kak_buffile%/*}" rev-parse --show-toplevel 2>/dev/null || pwd } %val{session} %sh{ command -v claude || echo claude }
+}
+
+# notification in the window that launched claude (or any window)
+define-command -override -hidden claude-notify -params 1 %{
+    evaluate-commands %sh{
+        c=$kak_opt_claude_user_client
+        case " $kak_client_list " in *" $c "*) ;; *) c=${kak_client_list%% *} ;; esac
+        [ -n "$c" ] && [ "$c" != claude ] || exit
+        q() { printf "'%s'" "$(printf %s "$1" | sed "s/'/''/g")"; }
+        msg="{Information}claude{Default} $1"   # markup-escaped by the hook
+        printf "evaluate-commands -client %s %s\n" "$c" "$(q "echo -markup $(q "$msg")")"
+    }
+}
+
+# show a write in the "claude" window, creating it on first use
+define-command -override -hidden claude-show -params 4 %{
+    claude-notify "wrote %arg{4}"
+    evaluate-commands %sh{
+        q() { printf "'%s'" "$(printf %s "$1" | sed "s/'/''/g")"; }
+        args="$(q "$1") $2 $3"   # $4 is only for the notification
+        case " $kak_client_list " in
+            *" claude "*) echo "evaluate-commands -client claude %{ claude-show-here $args }" ;;
+            *)  [ -n "$kak_opt_claude_pending" ] && spawned=1
+                echo "set-option global claude_pending $(q "$args")"
+                [ -n "$spawned" ] || echo "new 'rename-client claude; claude-follow-ready'" ;;
+        esac
+    }
+}
+define-command -override -hidden claude-follow-ready %{
+    evaluate-commands %sh{ [ -n "$kak_opt_claude_pending" ] && echo "claude-show-here $kak_opt_claude_pending" }
+    set-option global claude_pending ''
+}
+define-command -override -hidden claude-show-here -params 3 %{
+    edit -existing %arg{1}
+    evaluate-commands %sh{
+        if [ "$kak_modified" = true ]; then
+            echo "echo -markup '{Error}unsaved changes here: not reloaded'"
+        else
+            echo "edit!"
+        fi
+    }
+    set-option buffer adi_git_ts -1
+    git-gutter-maybe-update
+    execute-keys "%arg{2}g"
+    evaluate-commands %sh{ [ "$3" -gt 1 ] && echo "execute-keys $(($3 - 1))J" }
+    try %{ execute-keys x }
+    execute-keys vc
+}
+
+# ─── keys: normal ─────────────────────────────────────────────────────────────
+map global normal ';' '<a-.>'  -docstring 'repeat last motion'
+map global normal <esc> ';,'   -docstring 'collapse to primary cursor'
+map global normal '{' '[p'     -docstring 'prev paragraph'
+map global normal '}' ']p'     -docstring 'next paragraph'
+
+# helix-style goto additions (kakoune's own g-keys stay)
+map global goto d '<esc>:lsp-definition<ret>'      -docstring 'definition'
+map global goto D '<esc>:lsp-declaration<ret>'     -docstring 'declaration'
+map global goto y '<esc>:lsp-type-definition<ret>' -docstring 'type definition'
+map global goto I '<esc>:lsp-implementation<ret>'  -docstring 'implementation'
+map global goto r '<esc>:lsp-references<ret>'      -docstring 'references'
+map global goto s '<esc>gi'                        -docstring 'first non-blank'
+map global goto n '<esc>:buffer-next<ret>'         -docstring 'next buffer'
+map global goto p '<esc>:buffer-previous<ret>'     -docstring 'previous buffer'
+
+# ] / [ — helix unimpaired: ]] / [[ cycle buffers
+try %{ declare-user-mode next }
+try %{ declare-user-mode prev }
+map global normal ']' ':enter-user-mode next<ret>' -docstring 'next…'
+map global normal '[' ':enter-user-mode prev<ret>' -docstring 'prev…'
+map global next ']' ':buffer-next<ret>'      -docstring 'buffer'
+map global prev '[' ':buffer-previous<ret>'  -docstring 'buffer'
+map global next g ':git next-hunk<ret>'      -docstring 'git hunk'
+map global prev g ':git prev-hunk<ret>'      -docstring 'git hunk'
+map global next d ':lsp-find-error --include-warnings<ret>'            -docstring 'diagnostic'
+map global prev d ':lsp-find-error --previous --include-warnings<ret>' -docstring 'diagnostic'
+map global next f ':lsp-next-function<ret>'     -docstring 'function'
+map global prev f ':lsp-previous-function<ret>' -docstring 'function'
+map global next p ']p' -docstring 'paragraph'
+map global prev p '[p' -docstring 'paragraph'
+
+# ─── keys: space (helix space mode) ───────────────────────────────────────────
+map global user f ':pick-file<ret>'   -docstring 'file picker'
+map global user b ':pick-buffer<ret>' -docstring 'buffer picker'
+map global user / ':grep '            -docstring 'global search'
+map global user k ':lsp-hover<ret>'   -docstring 'hover'
+map global user a ':lsp-code-actions<ret>'        -docstring 'code action'
+map global user r ':lsp-rename-prompt<ret>'       -docstring 'rename symbol'
+map global user s ':lsp-document-symbol<ret>'     -docstring 'document symbols'
+map global user S ':lsp-workspace-symbol-incr<ret>' -docstring 'workspace symbols'
+map global user d ':lsp-diagnostics<ret>'         -docstring 'diagnostics'
+map global user l ':enter-user-mode lsp<ret>'     -docstring 'lsp…'
+map global user H ':preview-hunk<ret>'            -docstring 'preview git hunk'
+map global user c ':comment-line<ret>'            -docstring 'toggle comment'
+map global user C ':comment-block<ret>'           -docstring 'toggle block comment'
+map global user y '<a-|>wl-copy<ret>'             -docstring 'yank to clipboard'
+map global user p '<a-!>wl-paste -n<ret>'         -docstring 'paste clipboard after'
+map global user P '!wl-paste -n<ret>'             -docstring 'paste clipboard before'
+map global user R '|wl-paste -n<ret>'             -docstring 'replace with clipboard'
+
+# ─── keys: "-" (my shortcuts) ─────────────────────────────────────────────────
+try %{ declare-user-mode dash }
+try %{ declare-user-mode dash-theme }
+try %{ declare-user-mode dash-quit }
+try %{ declare-user-mode dash-config }
+map global normal <minus> ':enter-user-mode dash<ret>' -docstring 'my shortcuts'
+map global dash s '%s'                            -docstring 'select regex in buffer'
+map global dash f ':pick-file %sh{dirname "$kak_buffile"}<ret>' -docstring 'file picker in buffer dir'
+map global dash <minus> ':yazi<ret>'                    -docstring 'yazi'
+map global dash F ':format<ret>'                  -docstring 'format buffer'
+map global dash x ':delete-buffer<ret>'           -docstring 'close buffer'
+map global dash w ':write<ret>'                   -docstring 'write'
+map global dash v ':new<ret>'                     -docstring 'vsplit (new client beside)'
+map global dash h ':try %{ niri-new-consume } catch %{ new }<ret>' -docstring 'hsplit (new client below)'
+map global dash a ':claude<ret>'                   -docstring 'claude code'
+map global dash g ':lazygit<ret>'                 -docstring 'lazygit'
+map global dash d ':toggle-diagnostics<ret>'      -docstring 'toggle diagnostics'
+map global dash r '|fmt -w 80<ret>'               -docstring 'reflow selection'
+map global dash t ':enter-user-mode dash-theme<ret>'  -docstring 'theme…'
+map global dash q ':enter-user-mode dash-quit<ret>'   -docstring 'quit…'
+map global dash c ':enter-user-mode dash-config<ret>' -docstring 'config…'
+map global dash-theme b ':theme blackCurrent<ret>' -docstring 'blackCurrent'
+map global dash-theme r ':theme blackRich<ret>'    -docstring 'blackRich'
+map global dash-theme c ':theme chocolate<ret>'    -docstring 'chocolate'
+map global dash-theme w ':theme whiteCurrent<ret>' -docstring 'whiteCurrent'
+map global dash-theme l ':theme whiteCurrent<ret>' -docstring 'light (whiteCurrent)'
+map global dash-quit b ':delete-buffer!<ret>' -docstring 'close buffer, discard changes'
+map global dash-quit q ':quit!<ret>'          -docstring 'quit, discard changes'
+map global dash-quit w ':write-quit<ret>'     -docstring 'write and quit'
+map global dash-config o ':edit "%val{config}/kakrc"<ret>'   -docstring 'open kakrc'
+map global dash-config r ':source "%val{config}/kakrc"<ret>' -docstring 'reload kakrc'
+
+define-command -override format -docstring 'format with LSP, falling back to formatcmd' %{
+    try %{ lsp-formatting-sync } catch %{ format-buffer }
+}
+
+# ─── go ───────────────────────────────────────────────────────────────────────
+theme %opt{adi_theme}

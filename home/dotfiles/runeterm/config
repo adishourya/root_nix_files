@@ -1,0 +1,280 @@
+# runeterm config. Same syntax as Ghostty: `key = value`, one per line.
+# Alt+R reloads it. Alt+P (the command palette) changes many of these for you
+# and saves them here.
+
+
+# ============================================================================
+# Font
+# ============================================================================
+
+# Every style is Martian Mono 1.1.0 (github.com/evilmartians/mono), drawn from
+# its variable font file, which installs as "Martian Mono VF". Weights and
+# the width are set per style below (or try them live: Alt+P, "Font weight…",
+# "Bold font weight…", "Font width…").
+font-family = Martian Mono VF
+
+# Weight (wght), 100-800:
+#   100 Thin  200 ExtraLight  300 Light  400 Regular  500 Medium
+#   600 SemiBold  700 Bold  800 ExtraBold
+#
+# Width (wdth), 75-112.5, set once on the regular line; every style uses it:
+#   75 Condensed  87.5 SemiCondensed  100 Normal  112.5 SemiExpanded
+#
+#   style         weight            width
+#   regular       200 ExtraLight    90
+#   bold          300 Light         90
+#   italic        200 ExtraLight    90
+#   bold italic   300 Light         90
+
+# font-variation = wght=250, wdth=87.5
+font-variation = wght=250, wdth=100
+font-variation-bold        = wght=300
+font-variation-italic      = wght=250
+font-variation-bold-italic = wght=300
+
+# Martian Mono has no italic letters, so its italics are the upright letters
+# slanted (and a bold with no heavier weight is thickened). false turns that
+# off; no-italic, no-bold or no-bold-italic turns off one of them.
+# font-synthetic-style = false
+
+
+# Ligatures are on, as in Ghostty. This turns them off:
+# font-feature = -calt, -liga
+# ss03: Martian Mono's spacing ligatures. -> => != and the like keep each
+# symbol's own shape, only spaced to read as one; without it they're joined.
+font-feature = ss03
+
+# Other families to try in font-family:
+#   BlexMono Nerd Font Mono, Cartograph CF, CommitMono, Geist Mono,
+#   Maison Mono, Paper Mono Term, Iosvmata, DankMono Nerd Font Mono,
+#   Simple Nerd Font, Spline Sans Mono
+# Variable ones (weights and widths work with these): Geist Mono and the
+# Monaspace Var families (Argon, Krypton, Neon, Radon, Xenon).
+
+
+# ============================================================================
+# Size and spacing
+# ============================================================================
+
+# In points, as in Ghostty.
+font-size     = 18
+
+# Extra space between lines: a percent (31%) or pixels (4).
+line-height   = 30
+
+# Space between a split's edge and its text, in points.
+padding       = 0
+
+# How far the line height (then the font size) may stretch so the lines fill
+# the split with no blank strip at the bottom. 0% keeps them exact.
+font-size-fit = 5%
+
+
+# ============================================================================
+# Theme and colours
+# ============================================================================
+
+# dark or light. Alt+P, "Light or dark mode" switches it.
+theme = dark
+
+# The dark theme's colours. The light theme's go in light-background,
+# light-foreground, light-cursor-color and light-palette.
+background   = #101010
+foreground   = #ffffff
+cursor-color = #cccccc
+
+# The 16 ANSI colours: 0-7 normal, 8-15 their bright versions.
+#   0 black  1 red  2 green  3 yellow  4 blue  5 magenta  6 cyan  7 white
+palette = 0=#000000
+palette = 1=#cc0403
+palette = 2=#19cb00
+palette = 3=#cecb00
+palette = 4=#0d73cc
+palette = 5=#cb1ed1
+palette = 6=#0dcdcd
+palette = 7=#dddddd
+palette = 8=#767676
+palette = 9=#f2201f
+palette = 10=#23fd00
+palette = 11=#fffd00
+palette = 12=#1a8fff
+palette = 13=#fd28ff
+palette = 14=#14ffff
+palette = 15=#ffffff
+
+# The accent: the focused split's outline, selections and the active tab.
+# accent = #8ab4f8
+
+# The accent swatches the sidebar offers.
+accent-colors = #a3be8c, #5e81ac, #d08770, #ebcb8b, #b48ead, #bf616a, #81a1c1
+# Other sets:
+# accent-colors = #8ab4f8, #a78bfa, #ff7ab6, #ff9f5a, #ffd166, #7ee081, #4fd1c5
+# accent-colors = #81a1c1, #a78bfa, #ff7ab6, #ff9f5a, #ffd166, #7ee081, #4fd1c5
+# accent-colors = #a3be8c, #a78bfa, #ff7ab6, #ff9f5a, #ffd166, #7ee081, #4fd1c5
+
+# Each split's title bar. Its height in points (28 to 80; Alt+P, "Title bar
+# height" previews them). Its colour and its text's, for the dark and the
+# light theme; unset or empty, the split's own colour and the usual text.
+
+
+# split-header-height = 48
+# split-header-background = #eceff4
+# split-header-foreground = #000000
+
+# light-split-header-background = #e1e2e7
+# light-split-header-foreground = #1c1f24
+
+# Dim the splits that aren't focused, as Ghostty does: 1 is off, lower dims
+# more, towards the fill (the background when unset).
+# unfocused-split-opacity = 0.85
+# unfocused-split-fill = #000000
+
+
+# ============================================================================
+# Cursor
+# ============================================================================
+
+# bar, block, underline or block_hollow
+cursor-style   = bar
+
+# 0 hides it (for a shader that draws its own).
+cursor-opacity = 1
+
+# Glide between cells instead of jumping; long jumps, like a paste, still
+# jump. Alt+P, "Smooth cursor on or off" switches it.
+smooth-cursor  = true
+
+
+# ============================================================================
+# Shaders
+# ============================================================================
+
+# Ghostty/Shadertoy GLSL, paths relative to this folder.
+# custom-shader = shaders/cursor_glide.glsl
+
+# true: animate while focused; always: always; false: only when something changes.
+# custom-shader-animation = true
+
+
+# ============================================================================
+# Sidebar
+# ============================================================================
+
+# pinned: always open; hover: opens over the splits. Alt+/ switches it.
+sidebar            = pinned
+
+# Widths in points, open and closed to its rail.
+sidebar-width      = 300
+sidebar-rail-width = 76
+
+# What shows under the session's name.
+sidebar-clock      = true
+sidebar-battery    = true
+sidebar-host       = false
+
+# Its colour in dark and light mode. Unset, the window shows through.
+# sidebar-background       = #1a1b26
+# sidebar-background       = #000000
+# light-sidebar-background = #dfe3ea
+
+
+# ============================================================================
+# Behaviour
+# ============================================================================
+
+# Selecting text also copies it (middle-click pastes either way).
+copy-on-select = true
+
+# Ask before closing a split that's running something besides the shell.
+confirm-close  = true
+
+# Desktop notifications from splits you can't see.
+notifications  = true
+
+# Editor for Alt+E (the scrollback). auto: $VISUAL, $EDITOR, or the first of
+# nvim, vim, hx, vi that's installed.
+scrollback-editor = auto
+
+
+# ============================================================================
+# Keybinds
+# ============================================================================
+
+# keybind = CHORD=ACTION binds a key; CHORD=unbind frees it for the terminal;
+# keybind = clear drops every default. Modifiers: ctrl, alt, shift, super.
+# Alt+P lists every action, including ones with no key (next-tab, prev-tab,
+# sessions, new-session, rename-session, toggle-theme, font-size, line-height,
+# font-size-fit, font-weight, bold-font-weight, font-width, padding,
+# cursor-style, edit-config and the toggle- ones).
+
+# General
+keybind = alt+p=command-palette
+keybind = alt+r=reload-config
+keybind = alt+/=toggle-sidebar
+keybind = alt+e=edit-scrollback
+keybind = ctrl+shift+c=copy
+keybind = ctrl+shift+v=paste
+
+# Splits
+keybind = alt+[=split-right
+keybind = alt+-=split-down
+keybind = alt+x=close
+keybind = alt+z=zoom
+keybind = alt+enter=zoom
+keybind = alt+m=minimize
+keybind = alt+shift+m=restore-minimized
+keybind = alt+f=float
+keybind = alt+shift+f=pin-float
+
+# Focus (vim keys)
+keybind = alt+h=focus-left
+keybind = alt+j=focus-down
+keybind = alt+k=focus-up
+keybind = alt+l=focus-right
+
+keybind = alt+left=focus-left
+keybind = alt+down=focus-down
+keybind = alt+up=focus-up
+keybind = alt+right=focus-right
+
+# Swap with a neighbour
+keybind = alt+shift+h=swap-left
+keybind = alt+shift+j=swap-down
+keybind = alt+shift+k=swap-up
+keybind = alt+shift+l=swap-right
+
+# Resize (wasd)
+keybind = alt+w=resize-up
+keybind = alt+a=resize-left
+keybind = alt+s=resize-down
+keybind = alt+d=resize-right
+
+# Tabs
+keybind = alt+t=new-tab
+keybind = alt+tab=expose
+keybind = alt+1=goto-tab-1
+keybind = alt+2=goto-tab-2
+keybind = alt+3=goto-tab-3
+keybind = alt+4=goto-tab-4
+keybind = alt+5=goto-tab-5
+keybind = alt+6=goto-tab-6
+keybind = alt+7=goto-tab-7
+keybind = alt+8=goto-tab-8
+keybind = alt+9=goto-tab-9
+
+# Move the focused split to a tab (a new one for 0)
+keybind = alt+shift+1=move-to-tab-1
+keybind = alt+shift+2=move-to-tab-2
+keybind = alt+shift+3=move-to-tab-3
+keybind = alt+shift+4=move-to-tab-4
+keybind = alt+shift+5=move-to-tab-5
+keybind = alt+shift+6=move-to-tab-6
+keybind = alt+shift+7=move-to-tab-7
+keybind = alt+shift+8=move-to-tab-8
+keybind = alt+shift+9=move-to-tab-9
+keybind = alt+shift+0=move-to-new-tab
+
+# Text size for now, not saved (Alt+P, "Font size…" saves one)
+keybind = ctrl+==increase-font-size
+keybind = ctrl+-=decrease-font-size
+keybind = ctrl+0=reset-font-size

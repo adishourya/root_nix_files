@@ -1,0 +1,135 @@
+mouse-reporting = true
+# font-family = DankMono Nerd Font Mono
+# font-family = Spline Sans Mono
+font-family = Martian Mono
+# Spline Sans Mono ships Light / Regular / Medium / SemiBold / Bold.
+# Drop each style one step so the default text is lighter.
+font-style = ExtraLight
+font-style-italic = Light Italic
+font-style-bold = Medium
+font-style-bold-italic = Medium Italic
+font-size = 20
+
+# font-family = Victor Mono
+# font-size = 20
+
+# kitty: adjust_line_height 35 (pixels)
+adjust-cell-height = 31
+
+# kitty: adjust_cell_width 90%
+# adjust-cell-width = -5%
+# -> , 0
+#font-feature = -calt
+# font-feature = -liga
+font-feature = -dlig
+
+# --- Colors, as reported by the running kitty (kitty @ get-colors) ----------
+background = #101010
+foreground = #ffffff
+cursor-color = #cccccc
+cursor-text = #131313
+selection-background = #fffacd
+selection-foreground = #000000
+palette = 0=#000000
+palette = 1=#cc0403
+palette = 2=#19cb00
+palette = 3=#cecb00
+palette = 4=#0d73cc
+palette = 5=#cb1ed1
+palette = 6=#0dcdcd
+palette = 7=#dddddd
+palette = 8=#767676
+palette = 9=#f2201f
+palette = 10=#23fd00
+palette = 11=#fffd00
+palette = 12=#1a8fff
+palette = 13=#fd28ff
+palette = 14=#14ffff
+palette = 15=#ffffff
+
+# --- Tabs ---------------------------------------------------------------------
+# Tabs stretch to fill the whole tab bar.
+gtk-wide-tabs = true
+# Tabs show the focused split's working directory; programs can't retitle them.
+title-source = pwd
+gtk-custom-css = /home/adi/.config/ghostty/ghostty.css
+
+# split-divider-color=#dbdee9
+unfocused-split-opacity = 1
+
+# Each split gets its own border; the focused one is blue like the active tab
+split-border-width = 2
+# Border colors are set in ghostty.css (.surface.split-border)
+split-border-radius = 12
+split-gap = 8
+
+# --- Keybindings ------------------------------------------------------------
+# alt+- : split with a horizontal divider (new pane below)
+keybind = alt+r=reload_config
+# keybind = alt+e=write_scrollback_file:copy
+# alt+e : open the whole screen + scrollback in hx (run it at a shell prompt)
+# keybind = alt+e=text:vim\x20
+# keybind = chain=write_screen_file:paste,plain
+# keybind = chain=text:\r
+keybind = alt+i=prompt_tab_title
+keybind= alt+enter=toggle_split_zoom
+keybind = alt+x=close_surface
+keybind = alt+minus=new_split:down
+keybind = alt+[=new_split:right
+# alt++ : split with a vertical divider (new pane to the right).
+# "+" is shift+= on most layouts; the keypad + works too.
+# keybind = alt+shift+equal=new_split:right
+# keybind = alt+numpad_add=new_split:right
+keybind = alt+t=new_tab
+keybind = alt+1=goto_tab:1
+keybind = alt+2=goto_tab:2
+keybind = alt+3=goto_tab:3
+keybind = alt+4=goto_tab:4
+keybind = alt+5=goto_tab:5
+keybind = alt+6=goto_tab:6
+keybind = alt+7=goto_tab:7
+keybind = alt+8=goto_tab:8
+keybind = alt+9=goto_tab:9
+
+# Focus splits, vim style
+keybind = alt+h=goto_split:left
+keybind = alt+j=goto_split:down
+keybind = alt+k=goto_split:up
+keybind = alt+l=goto_split:right
+
+# Resize splits, WASD style (amount in pixels per press)
+keybind = alt+w=resize_split:up,40
+keybind = alt+a=resize_split:left,40
+keybind = alt+s=resize_split:down,40
+keybind = alt+d=resize_split:right,40
+
+# spooky: `spooky new NAME` makes a window a session; windows are plain shells
+# otherwise (needs the ghostty built from ~/code/ghostty)
+spooky-integration = true
+# Ghostty can't see what runs inside a spooky pane, so it would ask on every close
+confirm-close-surface = false
+
+# background-opacity = 0.95
+# background-blur = 100
+
+window-padding-x = 0
+window-padding-y = 0
+
+#custom-shader = /home/adi/.config/ghostty/shaders/cursor_smear_fade.glsl  # disabled by ghostty-config: no shader
+# ls -> bloom.glsl crt.glsl cursor_blaze.glsl cursor_smear_fade.glsl cursor_smear.glsl retro-terminal.glsl starfield.glsl underwater.glsl vhs.glsl
+#
+# custom-shader = /home/adi/.config/ghostty/shaders/bloom.glsl
+# custom-shader = /home/adi/.config/ghostty/shaders/vhs.glsl
+# custom-shader = /home/adi/.config/ghostty/shaders/cursor_smear_fade.glsl
+# custom-shader = /home/adi/.config/ghostty/shaders/underwater.glsl
+# theme = Nvim Light
+
+
+# cursor style
+cursor-style = bar
+cursor-style-blink = true
+cursor-opacity = 0
+custom-shader  = "./shaders/cursor_glide.glsl"
+
+# shell (independent of the login shell)
+# command = /usr/bin/zsh

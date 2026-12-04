@@ -1,0 +1,14 @@
+[opener]
+open = [
+    { run = 'xdg-open "%s"', desc = "Open", orphan = true },
+]
+
+[open]
+prepend_rules = [
+    # Route specific media or document types to xdg-open
+    { mime = "image/*", use = "open" },
+    { mime = "video/*", use = "open" },
+    { mime = "audio/*", use = "open" },
+    { mime = "application/pdf", use = "open" },
+    { mime = "inode/directory", use = "open" },
+]
