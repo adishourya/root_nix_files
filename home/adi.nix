@@ -97,6 +97,7 @@ in
   # runeterm in the app launcher. Same as the repo's assets/runeterm.desktop, but started
   # through XWayland: on GNOME's Wayland (mutter + NVIDIA) its window sometimes stopped
   # redrawing while typing until more keys were pressed (2026-12-04). Under X11 it doesn't.
+  # Not yet tried natively on COSMIC: drop the `env -u WAYLAND_DISPLAY` to test it.
   xdg.desktopEntries.runeterm = {
     name = "runeterm";
     genericName = "Terminal";
@@ -125,5 +126,4 @@ in
 
   programs.home-manager.enable = true;
 
-  imports = [ ./gnome.nix ]; # GNOME shortcuts and window behaviour
 }
