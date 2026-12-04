@@ -47,11 +47,11 @@
     "spotlight": {
       "flake": false,
       "locked": {
-        "lastModified": 1796410003,
-        "narHash": "sha256-g8NksVDksA57UB+U7ouz59rLVWnFujnh/THLJZrw3ao=",
+        "lastModified": 1796410672,
+        "narHash": "sha256-uGM3kxkwJvP+p/FkBlkwjSk8O+SALdGngTW9LUCSL/s=",
         "ref": "refs/heads/master",
-        "rev": "9536e3f3f8760e96db0fd7d97ec024f767f16bc5",
-        "revCount": 2,
+        "rev": "5bae3325d80764ed9c4b983019b2987a44d353ca",
+        "revCount": 3,
         "type": "git",
         "url": "file:///home/adi/code/spotlight"
       },

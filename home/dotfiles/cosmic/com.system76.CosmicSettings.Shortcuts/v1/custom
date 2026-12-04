@@ -53,7 +53,7 @@
             Super,
         ],
         key: "space",
-    ): Spawn("spotlight"),
+    ): Spawn("spotlight toggle apps"),
     (
         modifiers: [
             Super,
@@ -66,7 +66,7 @@
             Super,
         ],
         key: "t",
-    ): Spawn("spotlight open files"),
+    ): Spawn("spotlight toggle files"),
     (
         modifiers: [
             Super,
@@ -110,7 +110,7 @@
             Super,
         ],
         key: "q",
-    ): Spawn("spotlight open calc"),
+    ): Spawn("spotlight toggle calc"),
     (
         modifiers: [
             Super,
@@ -123,17 +123,17 @@
             Super,
         ],
         key: "a",
-    ): Spawn("spotlight"),
+    ): Spawn("spotlight toggle apps"),
     (
         modifiers: [
             Super,
         ],
         key: "d",
-    ): Spawn("spotlight open dict"),
+    ): Spawn("spotlight toggle dict"),
     (
         modifiers: [
             Super,
         ],
         key: "c",
-    ): Spawn("spotlight open clip"),
+    ): Spawn("spotlight toggle clip"),
 }
