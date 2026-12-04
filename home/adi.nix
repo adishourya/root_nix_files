@@ -88,13 +88,28 @@ in
     # (Martian Mono VF and the other fonts copied over from Arch live in ~/.fonts)
     "fonts".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.fonts";
 
-    # runeterm in the app launcher, straight from its repo (binary: ~/.local/bin/runeterm)
-    "applications/runeterm.desktop".source =
-      config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/code/rune_ghostty/assets/runeterm.desktop";
+    # runeterm's icon, straight from its repo (binary: ~/.local/bin/runeterm)
     "icons/hicolor/scalable/apps/runeterm.svg".source =
       config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/code/rune_ghostty/assets/runeterm.svg";
   };
   fonts.fontconfig.enable = true;
+
+  # runeterm in the app launcher. Same as the repo's assets/runeterm.desktop, but started
+  # through XWayland: on GNOME's Wayland (mutter + NVIDIA) its window sometimes stopped
+  # redrawing while typing until more keys were pressed (2026-12-04). Under X11 it doesn't.
+  xdg.desktopEntries.runeterm = {
+    name = "runeterm";
+    genericName = "Terminal";
+    comment = "A terminal built on Rune and libghostty-vt";
+    exec = "env -u WAYLAND_DISPLAY ${config.home.homeDirectory}/.local/bin/runeterm";
+    icon = "runeterm";
+    terminal = false;
+    categories = [ "System" "TerminalEmulator" ];
+    settings = {
+      Keywords = "terminal;shell;tty;";
+      StartupWMClass = "runeterm";
+    };
+  };
 
   programs.git = {
     enable = true;
