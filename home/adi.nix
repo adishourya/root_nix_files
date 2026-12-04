@@ -124,4 +124,6 @@ in
   home.sessionVariables.EDITOR = "hx";
 
   programs.home-manager.enable = true;
+
+  imports = [ ./gnome.nix ]; # GNOME shortcuts and window behaviour
 }
