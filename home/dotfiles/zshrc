@@ -23,6 +23,8 @@ path=($^path(N-/))     # drop dirs that don't exist
 export PATH
 
 export EDITOR=hx VISUAL=hx
+# ~/.local/bin/hx is built from ~/code/helix: use that checkout's themes, queries and grammars
+[[ -d $HOME/code/helix/runtime ]] && export HELIX_RUNTIME=$HOME/code/helix/runtime
 export PAGER=less LESS='-R -F -i -M'   # colours, quit if one screen, smart case search
 export LOCAL_NOTEBOOK_DEV=1
 

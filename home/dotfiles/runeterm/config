@@ -57,10 +57,10 @@ font-feature = ss03
 # ============================================================================
 
 # In points, as in Ghostty.
-font-size     = 18
+font-size     = 13
 
 # Extra space between lines: a percent (31%) or pixels (4).
-line-height   = 30
+line-height   = 20
 
 # Space between a split's edge and its text, in points.
 padding       = 0
