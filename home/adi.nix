@@ -1,10 +1,11 @@
-{ config, pkgs, spotlight-src, ... }:
+{ config, lib, pkgs, spotlight-src, ... }:
 
 let
   # Dotfiles stay real files in this repo, linked out of the store:
   # edit them in place, no rebuild needed, and apps can write their own settings.
   dots = "${config.home.homeDirectory}/root_nix_files/home/dotfiles";
   link = name: config.lib.file.mkOutOfStoreSymlink "${dots}/${name}";
+  spotlight = pkgs.callPackage "${spotlight-src}/package.nix" { };
 in
 {
   home.username = "adi";
@@ -56,7 +57,7 @@ in
     qalculate-qt
     viewnior
     vial
-    (pkgs.callPackage "${spotlight-src}/package.nix" { }) # ~/code/spotlight: Super+A or Space, T files, Q calc, D dict, C clipboard
+    spotlight # ~/code/spotlight: Super+A or Space apps, C clipboard, T files, D dict, Q calc
     (hunspell.withDicts (d: [ d.en_GB-ise ]))
   ];
 
@@ -120,6 +121,18 @@ in
     Name=spotlight
     Exec=spotlight daemon
     NoDisplay=true
+  '';
+
+  # spotlight stays running, and every key press goes to the running one: after a rebuild that
+  # changes it, stop the old one, or the keys keep talking to old code (2026-12-04). The next
+  # key press starts the new one.
+  home.activation.restartSpotlight = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    for pid in $(${pkgs.procps}/bin/pgrep -f '/bin/[.]spotlight-wrapped' || true); do
+      case "$(readlink /proc/$pid/exe 2>/dev/null)" in
+        ${spotlight}/*) ;;
+        *) kill "$pid" 2>/dev/null || true ;;
+      esac
+    done
   '';
 
   xdg.desktopEntries.runeterm = {
