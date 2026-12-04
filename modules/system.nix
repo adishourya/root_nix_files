@@ -36,7 +36,7 @@
   services.udev.packages = [ pkgs.vial ];
 
   environment.systemPackages = with pkgs; [
-    dunst
+    libnotify
     gnupg
     git
     wget

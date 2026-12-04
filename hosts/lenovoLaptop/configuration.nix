@@ -7,6 +7,7 @@
     ../../modules/python.nix
     ../../modules/desktop.nix
     ../../modules/system.nix
+    ../../modules/boot.nix
   ];
 
   boot.loader.systemd-boot.enable = true;
