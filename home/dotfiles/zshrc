@@ -102,8 +102,8 @@ alias -g ...='../..'
 
 # ---- nixos ------------------------------------------------------------------
 # config lives in ~/root_nix_files (flake + home-manager); see its README
-alias rebuild='nixos-rebuild switch --flake ~/root_nix_files#lenovoLaptop --sudo'
-alias rebuild-test='nixos-rebuild test --flake ~/root_nix_files#lenovoLaptop --sudo'   # until next boot only
+alias rebuild='nixos-rebuild switch --flake "$HOME/root_nix_files#lenovoLaptop" --sudo'
+alias rebuild-test='nixos-rebuild test --flake "$HOME/root_nix_files#lenovoLaptop" --sudo'   # until next boot only
 alias nixup='nix flake update --flake ~/root_nix_files'                               # then: rebuild
 alias nixgc='sudo nix-collect-garbage --delete-older-than 30d && nix-collect-garbage --delete-older-than 30d'
 alias generations='nixos-rebuild list-generations'
