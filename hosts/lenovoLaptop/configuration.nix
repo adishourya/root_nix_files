@@ -9,7 +9,7 @@
     ../../modules/system.nix
     ../../modules/boot.nix
     ../../modules/scripts.nix
-    ../../modules/prism.nix
+    ../../modules/mango.nix
   ];
 
   # boot loader: Limine, styled like Pond (modules/boot.nix)
