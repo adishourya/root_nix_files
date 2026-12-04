@@ -61,16 +61,15 @@ in
 
   home.file.".zshrc".source = link "zshrc";
 
-  # sourced at the end of the zshrc; pinned store paths, so it changes only with a rebuild
-  xdg.configFile."zsh-nix/plugins.zsh".text = ''
-    ZSH_AUTOSUGGEST_STRATEGY=(history completion)
-    ZSH_AUTOSUGGEST_BUFFER_MAX_SIZE=200
-    ZSH_AUTOSUGGEST_MANUAL_REBIND=1   # faster prompts; widgets are bound once, here
-    source ${pkgs.zsh-autosuggestions}/share/zsh-autosuggestions/zsh-autosuggestions.zsh
-    source ${pkgs.zsh-syntax-highlighting}/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
-  '';
-
   xdg.configFile = {
+    # sourced at the end of the zshrc; pinned store paths, so it changes only with a rebuild
+    "zsh-nix/plugins.zsh".text = ''
+      ZSH_AUTOSUGGEST_STRATEGY=(history completion)
+      ZSH_AUTOSUGGEST_BUFFER_MAX_SIZE=200
+      ZSH_AUTOSUGGEST_MANUAL_REBIND=1   # faster prompts; widgets are bound once, here
+      source ${pkgs.zsh-autosuggestions}/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+      source ${pkgs.zsh-syntax-highlighting}/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+    '';
     "zsh".source = link "zsh";
     "ghostty".source = link "ghostty";
     "helix".source = link "helix";
@@ -81,7 +80,23 @@ in
     "zed".source = link "zed";
     "htop".source = link "htop";
     "uv".source = link "uv";
-  };
+  }
+  # COSMIC's theme (accent and window border colour, active-hint width, gaps, light/dark mode)
+  # and keyboard shortcuts, linked per folder: COSMIC Settings keeps writing into
+  # dotfiles/cosmic/, so changes made in the app show up in git. Theme.* is what COSMIC reads;
+  # Theme.*.Builder is what Settings edits and regenerates it from.
+  # force: these replace the hand-made links set up before the first rebuild (2026-12-04).
+  // builtins.listToAttrs (map (name: {
+    name = "cosmic/${name}";
+    value = { source = link "cosmic/${name}"; force = true; };
+  }) [
+    "com.system76.CosmicTheme.Dark"
+    "com.system76.CosmicTheme.Dark.Builder"
+    "com.system76.CosmicTheme.Light"
+    "com.system76.CosmicTheme.Light.Builder"
+    "com.system76.CosmicTheme.Mode"
+    "com.system76.CosmicSettings.Shortcuts"
+  ]);
 
   xdg.dataFile = {
     # NixOS's fontconfig reads ~/.local/share/fonts, not ~/.fonts: point one at the other

@@ -13,6 +13,7 @@ NixOS config for `lenovoLaptop` (Legion Slim 5 16ARP9, RTX 4070, dGPU only): a f
 | `modules/system.nix` | zsh, NetworkManager + iwd, zram, lid, gpg agent, Vial/QMK udev, qemu |
 | `home/adi.nix` | home-manager: user packages, git, links to `home/dotfiles` |
 | `home/dotfiles/` | real config files, linked out of the store: edit them in place, no rebuild needed |
+| `home/dotfiles/cosmic/` | COSMIC theme (colours, window border, gaps) and keyboard shortcuts; COSMIC Settings writes here, so commit what it changes |
 
 ## Apply
 
