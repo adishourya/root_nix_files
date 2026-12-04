@@ -13,13 +13,20 @@
       url = "git+file:///home/adi/code/spotlight";
       flake = false;
     };
+    # Pond's desktop (Butterfly's Quickshell shell on niri) packaged for NixOS; set up in
+    # modules/pond.nix. Its shell builds with our nixpkgs; its vicinae fork brings its own.
+    pond = {
+      url = "github:yanpla/pond-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { nixpkgs, home-manager, spotlight, ... }: {
+  outputs = { nixpkgs, home-manager, spotlight, pond, ... }: {
     nixosConfigurations.lenovoLaptop = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       modules = [
         ./hosts/lenovoLaptop/configuration.nix
+        pond.nixosModules.default
         home-manager.nixosModules.home-manager
         {
           home-manager.useGlobalPkgs = true;

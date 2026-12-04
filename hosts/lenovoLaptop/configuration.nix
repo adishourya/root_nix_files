@@ -8,9 +8,10 @@
     ../../modules/desktop.nix
     ../../modules/system.nix
     ../../modules/boot.nix
+    ../../modules/pond.nix
   ];
 
-  boot.loader.systemd-boot.enable = true;
+  # boot loader: Limine, styled like Pond (modules/boot.nix)
   boot.loader.efi.canTouchEfiVariables = true;
 
   networking.hostName = "lenovoLaptop";
