@@ -6,6 +6,7 @@
     ../../modules/nvidia.nix
     ../../modules/python.nix
     ../../modules/desktop.nix
+    ../../modules/cosmic.nix
     ../../modules/system.nix
   ];
 

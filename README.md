@@ -10,6 +10,7 @@ NixOS config for `lenovoLaptop` (Legion Slim 5 16ARP9, RTX 4070, dGPU only): a f
 | `modules/nvidia.nix` | open driver, suspend/resume services, S0ix |
 | `modules/python.nix` | nix-ld libraries (uv Pythons, torch CUDA wheels, `~/.local/bin` binaries), CUDA cache |
 | `modules/desktop.nix` | GNOME, audio, Bluetooth, power profiles, flatpak, fonts |
+| `modules/cosmic.nix` | COSMIC desktop next to GNOME; pick the session in GDM |
 | `modules/system.nix` | zsh, NetworkManager + iwd, zram, lid, gpg agent, Vial/QMK udev, qemu |
 | `home/adi.nix` | home-manager: user packages, git, links to `home/dotfiles` |
 | `home/dotfiles/` | real config files, linked out of the store: edit them in place, no rebuild needed |
