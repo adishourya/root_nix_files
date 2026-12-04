@@ -37,83 +37,6 @@
         "type": "github"
       }
     },
-    "nixpkgs-libxml2": {
-      "locked": {
-        "lastModified": 1751274312,
-        "narHash": "sha256-/bVBlRpECLVzjV19t5KMdMFWSwKLtb5RyXdjz3LJT+g=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "50ab793786d9de88ee30ec4e4c24fb4236fc2674",
-        "type": "github"
-      },
-      "original": {
-        "owner": "NixOS",
-        "ref": "nixos-24.11",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
-    "nixpkgs_2": {
-      "locked": {
-        "lastModified": 1789684949,
-        "narHash": "sha256-ZKhUe/2IJUq1JhKxKMu8rbkgSGmPP2ZCqlIPn40aGCM=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "e554fab72f81915600f3f449b786fd9af40439a5",
-        "type": "github"
-      },
-      "original": {
-        "owner": "NixOS",
-        "ref": "nixos-unstable",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
-    "numen": {
-      "inputs": {
-        "nixpkgs": [
-          "pond",
-          "pond-vicinae",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1789761689,
-        "narHash": "sha256-kZmr3Bd0ehbq43/rDXtkuexWpMN8HyE0iqw1LlaartM=",
-        "owner": "vicinaehq",
-        "repo": "numen",
-        "rev": "7379178f9c2fc4dc0c1965c1800e62ef764118f4",
-        "type": "github"
-      },
-      "original": {
-        "owner": "vicinaehq",
-        "ref": "v0.6.2",
-        "repo": "numen",
-        "type": "github"
-      }
-    },
-    "pond": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ],
-        "pond-interface": "pond-interface",
-        "pond-vicinae": "pond-vicinae"
-      },
-      "locked": {
-        "lastModified": 1796391492,
-        "narHash": "sha256-FGLI6AvV1WzyzBgcs49TKlpyB8IHwgaaCYMDp/Ddc6I=",
-        "owner": "yanpla",
-        "repo": "pond-nix",
-        "rev": "4932ce775d6dd5e2257f9fff0e8be846890919e8",
-        "type": "github"
-      },
-      "original": {
-        "owner": "yanpla",
-        "repo": "pond-nix",
-        "type": "github"
-      }
-    },
     "pond-interface": {
       "flake": false,
       "locked": {
@@ -130,56 +53,12 @@
         "type": "github"
       }
     },
-    "pond-vicinae": {
-      "inputs": {
-        "nixpkgs": "nixpkgs_2",
-        "numen": "numen",
-        "soulver-cpp": "soulver-cpp",
-        "systems": "systems"
-      },
-      "locked": {
-        "lastModified": 1795826594,
-        "narHash": "sha256-ctmcRu7TF4CI/Bx/MAsiGl8iLXlLeHfQPTPfVw9E8JQ=",
-        "owner": "bflycomputer",
-        "repo": "vicinae",
-        "rev": "cb8313cb98edaac8de2b7123ea06b111445b876d",
-        "type": "github"
-      },
-      "original": {
-        "owner": "bflycomputer",
-        "repo": "vicinae",
-        "type": "github"
-      }
-    },
     "root": {
       "inputs": {
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs",
-        "pond": "pond",
+        "pond-interface": "pond-interface",
         "spotlight": "spotlight"
-      }
-    },
-    "soulver-cpp": {
-      "inputs": {
-        "nixpkgs": [
-          "pond",
-          "pond-vicinae",
-          "nixpkgs"
-        ],
-        "nixpkgs-libxml2": "nixpkgs-libxml2"
-      },
-      "locked": {
-        "lastModified": 1783621734,
-        "narHash": "sha256-YBFO+aurlz2y2hTRN1Kl0RjX6JzHn0mYBmt4zb436Yg=",
-        "owner": "vicinaehq",
-        "repo": "soulver-cpp",
-        "rev": "00e926e2bd03118638c88981f6a67bfa107210c2",
-        "type": "github"
-      },
-      "original": {
-        "owner": "vicinaehq",
-        "repo": "soulver-cpp",
-        "type": "github"
       }
     },
     "spotlight": {
@@ -196,21 +75,6 @@
       "original": {
         "type": "git",
         "url": "file:///home/adi/code/spotlight"
-      }
-    },
-    "systems": {
-      "locked": {
-        "lastModified": 1681028828,
-        "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
-        "owner": "nix-systems",
-        "repo": "default",
-        "rev": "da67096a3b9bf56a91d16901293e51ba5b49a27e",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nix-systems",
-        "repo": "default",
-        "type": "github"
       }
     }
   },

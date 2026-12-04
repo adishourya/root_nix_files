@@ -8,7 +8,6 @@
     ../../modules/desktop.nix
     ../../modules/system.nix
     ../../modules/boot.nix
-    ../../modules/pond.nix
   ];
 
   # boot loader: Limine, styled like Pond (modules/boot.nix)
