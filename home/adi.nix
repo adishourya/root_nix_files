@@ -94,15 +94,13 @@ in
   };
   fonts.fontconfig.enable = true;
 
-  # runeterm in the app launcher. Same as the repo's assets/runeterm.desktop, but started
-  # through XWayland: on GNOME's Wayland (mutter + NVIDIA) its window sometimes stopped
-  # redrawing while typing until more keys were pressed (2026-12-04). Under X11 it doesn't.
-  # Not yet tried natively on COSMIC: drop the `env -u WAYLAND_DISPLAY` to test it.
+  # runeterm in the app launcher (same as the repo's assets/runeterm.desktop). Runs natively on
+  # Wayland; GNOME needed it under XWayland because of a redraw stall, gone with GNOME (2026-12-04).
   xdg.desktopEntries.runeterm = {
     name = "runeterm";
     genericName = "Terminal";
     comment = "A terminal built on Rune and libghostty-vt";
-    exec = "env -u WAYLAND_DISPLAY ${config.home.homeDirectory}/.local/bin/runeterm";
+    exec = "${config.home.homeDirectory}/.local/bin/runeterm";
     icon = "runeterm";
     terminal = false;
     categories = [ "System" "TerminalEmulator" ];
