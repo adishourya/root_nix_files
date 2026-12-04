@@ -7,9 +7,15 @@
       url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # ~/code/spotlight, my launcher (Rust + GTK4); pinned in flake.lock:
+    # after committing there, `nix flake update spotlight` here, then rebuild
+    spotlight = {
+      url = "git+file:///home/adi/code/spotlight";
+      flake = false;
+    };
   };
 
-  outputs = { nixpkgs, home-manager, ... }: {
+  outputs = { nixpkgs, home-manager, spotlight, ... }: {
     nixosConfigurations.lenovoLaptop = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       modules = [
@@ -20,6 +26,7 @@
           home-manager.useUserPackages = true;
           # files that already exist get renamed to *.hm-bak instead of failing the switch
           home-manager.backupFileExtension = "hm-bak";
+          home-manager.extraSpecialArgs.spotlight-src = spotlight;
           home-manager.users.adi = import ./home/adi.nix;
         }
       ];

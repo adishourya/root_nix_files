@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, pkgs, spotlight-src, ... }:
 
 let
   # Dotfiles stay real files in this repo, linked out of the store:
@@ -56,6 +56,7 @@ in
     qalculate-qt
     viewnior
     vial
+    (pkgs.callPackage "${spotlight-src}/package.nix" { }) # ~/code/spotlight; Super+Space
     (hunspell.withDicts (d: [ d.en_GB-ise ]))
   ];
 
@@ -111,6 +112,16 @@ in
 
   # runeterm in the app launcher (same as the repo's assets/runeterm.desktop). Runs natively on
   # Wayland; GNOME needed it under XWayland because of a redraw stall, gone with GNOME (2026-12-04).
+  # spotlight waits hidden from login so Super+Space opens it instantly (the shortcut is in
+  # dotfiles/cosmic/com.system76.CosmicSettings.Shortcuts/v1/custom)
+  home.file.".config/autostart/spotlight.desktop".text = ''
+    [Desktop Entry]
+    Type=Application
+    Name=spotlight
+    Exec=spotlight --background
+    NoDisplay=true
+  '';
+
   xdg.desktopEntries.runeterm = {
     name = "runeterm";
     genericName = "Terminal";

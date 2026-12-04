@@ -40,7 +40,24 @@
     "root": {
       "inputs": {
         "home-manager": "home-manager",
-        "nixpkgs": "nixpkgs"
+        "nixpkgs": "nixpkgs",
+        "spotlight": "spotlight"
+      }
+    },
+    "spotlight": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796408574,
+        "narHash": "sha256-jda69YJaleI1DeWK8gbK5miBYhEMrQqqhGMqotAfa9c=",
+        "ref": "refs/heads/master",
+        "rev": "f3ff927bfc74b12d7cedb6a5a315ae2668002b78",
+        "revCount": 1,
+        "type": "git",
+        "url": "file:///home/adi/code/spotlight"
+      },
+      "original": {
+        "type": "git",
+        "url": "file:///home/adi/code/spotlight"
       }
     }
   },
