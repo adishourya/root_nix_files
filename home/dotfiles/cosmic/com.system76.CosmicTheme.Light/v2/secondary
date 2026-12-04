@@ -15,6 +15,6 @@
         disabled_border: "#16161680",
     ),
     divider: "#C8C9CDFF",
-    on: "#000004FF",
+    on: "#000003FF",
     small_widget: "#EEEEEE40",
 )

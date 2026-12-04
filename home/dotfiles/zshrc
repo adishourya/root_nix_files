@@ -168,3 +168,4 @@ reveal() {
 # ---- plugins (last: syntax highlighting must wrap every widget above) -------
 # autosuggestions: grey hint from history, → or ctrl-e accepts, alt-f takes one word
 [[ -r $HOME/.config/zsh-nix/plugins.zsh ]] && source $HOME/.config/zsh-nix/plugins.zsh
+

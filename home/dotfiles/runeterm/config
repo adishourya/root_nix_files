@@ -57,10 +57,10 @@ font-feature = ss03
 # ============================================================================
 
 # In points, as in Ghostty.
-font-size     = 13
+font-size     = 15
 
 # Extra space between lines: a percent (31%) or pixels (4).
-line-height   = 20
+line-height   = 30
 
 # Space between a split's edge and its text, in points.
 padding       = 0
@@ -278,3 +278,7 @@ keybind = alt+shift+0=move-to-new-tab
 keybind = ctrl+==increase-font-size
 keybind = ctrl+-=decrease-font-size
 keybind = ctrl+0=reset-font-size
+
+# No title bar or border from GNOME: move and resize with Super+drag and the keys
+# in ~/root_nix_files/home/gnome.nix.
+window-decoration = false

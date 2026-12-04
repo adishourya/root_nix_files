@@ -12,6 +12,7 @@ scroll-lines=1 # default 3
 line-number = "relative" # or keep absolute..
 cursorline = true # default : false
 cursorcolumn=false # default false
+shade-comment-rows=false # default true
 continue-comments=true # default true
 # gutters = ["diff","line-numbers","spacer","diagnostics","spacer"]
 gutters = ["diff","line-numbers","spacer"] # hate when the gutter gets really big

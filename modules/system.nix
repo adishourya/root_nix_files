@@ -36,9 +36,9 @@
   services.udev.packages = [ pkgs.vial ];
 
   environment.systemPackages = with pkgs; [
+    dunst
     gnupg
     git
-    vim
     wget
     curl
     file
