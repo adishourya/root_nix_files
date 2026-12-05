@@ -1,4 +1,4 @@
-# Boot, in the "workation" look (assets/boot: the picture and its looping video):
+# Boot, in the "workation" look (assets/workation: the picture and its looping video):
 # - the Limine menu: the picture, dimmed, with the menu on a dark panel, in Martian Mono
 # - the Plymouth splash: the video on a loop until the login screen (and at shutdown/restart)
 # Pond's boot menu and splash were here until 2026-12-05.
@@ -6,8 +6,8 @@
 
 let
   martian = "${pkgs.martian-mono}/share/fonts/truetype";
-  picture = ../../assets/boot/workation.png;
-  video = ../../assets/boot/workation.mp4;
+  picture = ../../assets/workation/workation.png;
+  video = ../../assets/workation/workation.mp4;
 
   # Limine only takes 8-dot-wide CP437 bitmap fonts, so this is Martian Mono drawn into that
   # grid (limine-font.py): its letters at 14 px from the Condensed cut, which fits the 8x16

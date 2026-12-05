@@ -9,13 +9,13 @@ NixOS config for `lenovoLaptop` (Legion Slim 5 16ARP9, RTX 4070, dGPU only): a f
 | `hosts/lenovoLaptop/` | what's particular to this machine: hostname, locale, user, the generated hardware config |
 | `modules/` | NixOS, one file per area, all listed in `modules/default.nix` |
 | `modules/nix.nix` | flakes, unfree, store optimisation, weekly GC |
-| `modules/boot/` | Limine menu (the workation picture, Martian Mono as a bitmap font) and Plymouth splash (the workation video on a loop), quiet boot; sources in `assets/boot/` |
+| `modules/boot/` | Limine menu (the workation picture, Martian Mono as a bitmap font) and Plymouth splash (the workation video on a loop), quiet boot; sources in `assets/workation/` |
 | `modules/nvidia.nix` | open driver, suspend/resume services, S0ix |
 | `modules/python.nix` | nix-ld libraries (uv Pythons, torch CUDA wheels, `~/.local/bin` binaries), CUDA cache |
 | `modules/system.nix` | zsh, zram, lid, fstrim, gpg agent, Vial/QMK udev, qemu |
 | `modules/network.nix` | NetworkManager + iwd, and the Wi-Fi boot race fix |
 | `modules/desktop.nix` | COSMIC, my panel applets, audio, Bluetooth, power profiles, printing, flatpak, fonts |
-| `modules/gdm.nix` | GDM login screen with the COSMIC wallpaper |
+| `modules/gdm.nix` | GDM login screen with the workation picture |
 | `modules/scripts.nix` | `gens`: pick old generations in fzf and delete them |
 | `home/` | home-manager, one file per area, imported by `home/default.nix`: packages, dotfiles links, spotlight, runeterm, git |
 | `home/dotfiles/` | real config files, linked out of the store: edit them in place, no rebuild needed |
@@ -29,6 +29,16 @@ rebuild        # = nixos-rebuild switch --flake ~/root_nix_files#lenovoLaptop --
 
 New files must be `git add`ed before a rebuild (flakes ignore untracked files).
 Update: `nix flake update`, then `rebuild`. Roll back: pick an older generation in the boot menu.
+
+Two inputs are local repos on this machine (`git+file:///home/adi/code/...`): spotlight and
+cosmic-applets-rune. Elsewhere the flake won't build until those point at their GitHub copies.
+
+## Fonts
+
+Fonts in nixpkgs go in `fonts.packages` (`modules/desktop.nix`). Font files of my own (several
+are commercial, so they're not in this repo) live in `~/.fonts`, which `home/dotfiles.nix` links
+to `~/.local/share/fonts` because NixOS's fontconfig doesn't read `~/.fonts`; after adding one,
+`fc-cache -f`.
 
 ## Binaries in ~/.local/bin
 

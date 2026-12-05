@@ -1,13 +1,13 @@
 # The login screen: GDM (no GNOME desktop installed; only its login screen). It came back on
-# 2026-12-05 in place of cosmic-greeter. Its background is the COSMIC wallpaper.
+# 2026-12-05 in place of cosmic-greeter. Its background is the workation picture, like the boot screen.
 { pkgs, ... }:
 
 let
   # GDM's background is a rule in GNOME Shell's built-in theme (#lockDialogGroup, plain #222226).
   # GNOME Shell reads its theme from GNOME_SHELL_DATADIR when set, so GDM gets a copy of that
-  # folder with the rule pointing at assets/login-wallpaper.jpeg (the COSMIC wallpaper as of
-  # 2026-12-05). Nothing is recompiled; the copy follows gnome-shell on every update.
-  wallpaper = ../assets/login-wallpaper.jpeg;
+  # folder with the rule pointing at assets/workation/workation.png, the same picture as the
+  # boot screen (modules/boot). Nothing is recompiled; the copy follows gnome-shell on every update.
+  wallpaper = ../assets/workation/workation.png;
   gdmShellData = pkgs.runCommand "gnome-shell-data-gdm-wallpaper"
     { nativeBuildInputs = [ pkgs.glib pkgs.perl ]; } ''
       shell=${pkgs.gnome-shell}/share/gnome-shell
@@ -24,7 +24,7 @@ let
       for css in $work/org/gnome/shell/theme/*.css; do
         perl -0pi -e 's|#lockDialogGroup \{\s*background-color: [^;]+; \}|#lockDialogGroup {\n  background: #222226 url("file://${wallpaper}");\n  background-size: cover;\n  background-position: center; }|' $css
       done
-      grep -q 'login-wallpaper' $work/org/gnome/shell/theme/gnome-shell-dark.css \
+      grep -q 'workation.png' $work/org/gnome/shell/theme/gnome-shell-dark.css \
         || { echo "the #lockDialogGroup rule wasn't found: GNOME Shell's theme changed" >&2; exit 1; }
 
       echo "<gresources><gresource prefix=\"/org/gnome/shell/theme\">$files</gresource></gresources>" > $work/theme.xml
