@@ -33,6 +33,7 @@ in
     # dunst (the rune bar's and the key scripts' notices): only dunstrc, since the bar writes its
     # accent into dunstrc.d/ (50-rune-accent.conf), which stays a plain folder
     "dunst/dunstrc".source = link "dunst/dunstrc";
+    "hypr".source = link "hypr";   # Hyprland: its default config + the caelestia shell
   }
   # COSMIC's settings, linked per folder: COSMIC Settings keeps writing into dotfiles/cosmic/,
   # so changes made in the app show up in git (commit them). Theme.* is what COSMIC reads;
