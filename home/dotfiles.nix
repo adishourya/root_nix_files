@@ -28,11 +28,6 @@ in
     "zed".source = link "zed";
     "htop".source = link "htop";
     "uv".source = link "uv";
-    "umbriel".source = link "umbriel";   # config.toml + scripts, hot-reloaded
-    "quickshell".source = link "quickshell";   # the rune bar (qs -c rune), for Umbriel
-    # dunst (the rune bar's and the key scripts' notices): only dunstrc, since the bar writes its
-    # accent into dunstrc.d/ (50-rune-accent.conf), which stays a plain folder
-    "dunst/dunstrc".source = link "dunst/dunstrc";
     "hypr".source = link "hypr";   # Hyprland: its default config + the caelestia shell
   }
   # COSMIC's settings, linked per folder: COSMIC Settings keeps writing into dotfiles/cosmic/,

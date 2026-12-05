@@ -20,14 +20,6 @@
       url = "git+file:///home/adi/code/cosmic-applets-rune";
       flake = false;
     };
-    # Umbriel compositor: modules/umbriel.nix. No nixpkgs.follows, so its cachix binaries match.
-    umbriel.url = "github:noctalia-dev/umbriel";
-    # our SVG title-bar button patch for it (~/code/umbriel-svg-buttons, on GitHub): its NixOS
-    # module is Umbriel's with the patched package; it applies to the umbriel pinned here.
-    umbriel-svg-buttons = {
-      url = "github:adishourya/umbriel-svg-buttons";
-      inputs.umbriel.follows = "umbriel";
-    };
     # Hyprland's shell: cykler-caelestia (Caelestia fork, quickshell); modules/hyprland.nix.
     # Its own nixpkgs and quickshell, as its flake pins them.
     caelestia.url = "github:cykler01/cykler-caelestia";

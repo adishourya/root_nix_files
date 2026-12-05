@@ -9,7 +9,6 @@
     ./network.nix   # NetworkManager + iwd, Wi-Fi boot race fix
     ./desktop.nix   # COSMIC, audio, Bluetooth, fonts, my panel applets
     ./gdm.nix       # login screen with the COSMIC wallpaper
-    ./umbriel.nix   # Umbriel session (second compositor), Clia title bars
     ./hyprland.nix  # Hyprland session, default config + cykler-caelestia shell
     ./scripts.nix   # gens
   ];

@@ -136,19 +136,6 @@
         "type": "github"
       }
     },
-    "nixpkgs_3": {
-      "locked": {
-        "lastModified": 1795761588,
-        "narHash": "sha256-ezVcMHqgm9JpcUJTp2LqhdBJ52vlvU2Xkl9SobPzJFk=",
-        "rev": "78cc855faf4382e44b781c23bf9f456b924ef0e2",
-        "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1131287.78cc855faf43/nixexprs.tar.xz"
-      },
-      "original": {
-        "type": "tarball",
-        "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz"
-      }
-    },
     "quickshell": {
       "inputs": {
         "nixpkgs": [
@@ -176,9 +163,7 @@
         "cosmic-applets-rune": "cosmic-applets-rune",
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs_2",
-        "spotlight": "spotlight",
-        "umbriel": "umbriel",
-        "umbriel-svg-buttons": "umbriel-svg-buttons"
+        "spotlight": "spotlight"
       }
     },
     "spotlight": {
@@ -195,66 +180,6 @@
       "original": {
         "type": "git",
         "url": "file:///home/adi/code/spotlight"
-      }
-    },
-    "umbriel": {
-      "inputs": {
-        "nixpkgs": "nixpkgs_3",
-        "xdg-desktop-portal-umbriel": "xdg-desktop-portal-umbriel"
-      },
-      "locked": {
-        "lastModified": 1796488014,
-        "narHash": "sha256-bLcNNXv9AWQa+Lgu11/oOWj3bGoGfzT0EP5RWLTDNfc=",
-        "owner": "noctalia-dev",
-        "repo": "umbriel",
-        "rev": "d0b12d1264e0ae8e8f83dd530997425267371a6c",
-        "type": "github"
-      },
-      "original": {
-        "owner": "noctalia-dev",
-        "repo": "umbriel",
-        "type": "github"
-      }
-    },
-    "umbriel-svg-buttons": {
-      "inputs": {
-        "umbriel": [
-          "umbriel"
-        ]
-      },
-      "locked": {
-        "lastModified": 1796496431,
-        "narHash": "sha256-1dLF6ZDOf/9t890Em1uarcUReOFkVa4TJKFZPE3Mvnk=",
-        "owner": "adishourya",
-        "repo": "umbriel-svg-buttons",
-        "rev": "99b5dd0001a2631a2fcce568f53a73c8c1acab1c",
-        "type": "github"
-      },
-      "original": {
-        "owner": "adishourya",
-        "repo": "umbriel-svg-buttons",
-        "type": "github"
-      }
-    },
-    "xdg-desktop-portal-umbriel": {
-      "inputs": {
-        "nixpkgs": [
-          "umbriel",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1796482124,
-        "narHash": "sha256-FcQrPsoa+nENDbpdTS/d2ctzsvICSoKgg3tM3xpYmyM=",
-        "owner": "noctalia-dev",
-        "repo": "xdg-desktop-portal-umbriel",
-        "rev": "41fd2195296b77463fd2e0f9051b7250f2906d4b",
-        "type": "github"
-      },
-      "original": {
-        "owner": "noctalia-dev",
-        "repo": "xdg-desktop-portal-umbriel",
-        "type": "github"
       }
     }
   },

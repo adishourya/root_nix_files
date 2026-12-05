@@ -1,6 +1,7 @@
-# Hyprland (nixpkgs) as a third session at the GDM login, next to COSMIC and Umbriel, added
+# Hyprland (nixpkgs), the main session at the GDM login (COSMIC stays as the other), added
 # 2026-12-05: its default config (home/dotfiles/hypr/hyprland.lua, linked in home/dotfiles.nix)
-# with one change, starting the cykler-caelestia shell (flake input caelestia).
+# with my binds and monitors, starting the cykler-caelestia shell (flake input caelestia).
+# Replaced Umbriel and its rune quickshell bar the same day.
 { inputs, pkgs, ... }:
 
 let
@@ -18,5 +19,10 @@ in
     pkgs.hyprlauncher
     pkgs.brightnessctl
     pkgs.playerctl
+    # what hypr/scripts run: screenshots, their clipboard copy, and the volume/brightness pop-ups
+    pkgs.grim
+    pkgs.slurp
+    pkgs.wl-clipboard
+    pkgs.libnotify
   ];
 }

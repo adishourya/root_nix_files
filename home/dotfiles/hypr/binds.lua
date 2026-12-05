@@ -1,8 +1,9 @@
 -- Keybindings, from ~/code/hyprland-rune/hypr/binds.lua (2026-12-05), for Hyprland on NixOS:
--- the rune bar's launcher became spotlight (as on COSMIC and Umbriel), media keys use playerctl,
--- and the rune bar / dunst keys (Super+Y files, Super+N notices) and the window screenshot are
--- left out until the new shell has its own. scripts/ is ../umbriel/scripts (volume, brightness,
--- keyboard light, screenshots). Bind descriptions mirror niri's hotkey-overlay titles.
+-- the rune bar's launcher became spotlight (as on COSMIC), media keys use playerctl, and the
+-- rune bar / dunst keys (Super+Y files, Super+N notices) and the window screenshot are left out
+-- until the new shell has its own. scripts/ holds volume, brightness, keyboard light and
+-- screenshots (osd.sh's pop-ups go to whatever notification daemon runs, Caelestia's here).
+-- Bind descriptions mirror niri's hotkey-overlay titles.
 
 ---------------------
 ---- MY PROGRAMS ----
