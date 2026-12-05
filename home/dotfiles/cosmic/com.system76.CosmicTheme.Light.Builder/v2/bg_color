@@ -1,1 +1,6 @@
-Some("#CED8EAFF")
+Some((
+    red: 0.85882354,
+    green: 0.87058824,
+    blue: 0.9137255,
+    alpha: 1.0,
+))
