@@ -2,9 +2,12 @@
 # GDM came back as the login screen on 2026-12-05 (in place of cosmic-greeter).
 # The COSMIC module brings its apps (Files, Terminal, Edit, Settings, Store, ...), the keyring,
 # file portals, NetworkManager, UPower and Bluetooth; this file adds the rest.
-{ pkgs, ... }:
+{ pkgs, rune-applets-src, ... }:
 
 let
+  # my panel applets (~/code/cosmic-applets-rune): workspace dots in place of COSMIC's numbers
+  runeApplets = pkgs.callPackage "${rune-applets-src}/package.nix" { };
+
   # GDM's background is a rule in GNOME Shell's built-in theme (#lockDialogGroup, plain #222226).
   # GNOME Shell reads its theme from GNOME_SHELL_DATADIR when set, so GDM gets a copy of that
   # folder with the rule pointing at assets/login-wallpaper.jpeg (the COSMIC wallpaper as of
@@ -36,6 +39,9 @@ let
 in
 {
   services.desktopManager.cosmic.enable = true;
+  # system-wide, where cosmic-panel finds applets' .desktop files; placed in the panel by
+  # ~/.config/cosmic/com.system76.CosmicPanel.Panel/v1/plugins_wings
+  environment.systemPackages = [ runeApplets ];
 
   services.displayManager.gdm.enable = true;
   # unlock the login keyring (saved passwords) with the login password

@@ -1,5 +1,21 @@
 {
   "nodes": {
+    "cosmic-applets-rune": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796464751,
+        "narHash": "sha256-n/CJcB8dnOdznSYR6y6bjXoCNi4rmEeLg5RqUt+qUS8=",
+        "ref": "refs/heads/master",
+        "rev": "28f025e039d75474cf66af4b74b45c10db6653d9",
+        "revCount": 1,
+        "type": "git",
+        "url": "file:///home/adi/code/cosmic-applets-rune"
+      },
+      "original": {
+        "type": "git",
+        "url": "file:///home/adi/code/cosmic-applets-rune"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -55,6 +71,7 @@
     },
     "root": {
       "inputs": {
+        "cosmic-applets-rune": "cosmic-applets-rune",
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs",
         "pond-interface": "pond-interface",

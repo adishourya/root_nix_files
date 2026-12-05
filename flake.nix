@@ -20,12 +20,18 @@
       url = "github:bflycomputer/pond-interface";
       flake = false;
     };
+    # ~/code/cosmic-applets-rune, my COSMIC panel applets (workspace dots); like spotlight:
+    # commit there, then `nix flake update cosmic-applets-rune` here, then rebuild
+    cosmic-applets-rune = {
+      url = "git+file:///home/adi/code/cosmic-applets-rune";
+      flake = false;
+    };
   };
 
-  outputs = { nixpkgs, home-manager, spotlight, pond-interface, ... }: {
+  outputs = { nixpkgs, home-manager, spotlight, pond-interface, cosmic-applets-rune, ... }: {
     nixosConfigurations.lenovoLaptop = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
-      specialArgs.pond-src = pond-interface;
+      specialArgs = { pond-src = pond-interface; rune-applets-src = cosmic-applets-rune; };
       modules = [
         ./hosts/lenovoLaptop/configuration.nix
         home-manager.nixosModules.home-manager
