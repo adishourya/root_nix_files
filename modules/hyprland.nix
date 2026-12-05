@@ -12,6 +12,22 @@ let
   caelestia = inputs.caelestia.packages.${pkgs.stdenv.hostPlatform.system}.with-cli.overrideAttrs (o: {
     patches = (o.patches or [ ]) ++ [ ../patches/caelestia-bongo.patch ];
   });
+
+  # the cat's key reader (bongo-keys/ in the patch, Rust): key presses and words per minute,
+  # never which key; built from the same patched source
+  bongoSrc = pkgs.applyPatches {
+    name = "caelestia-bongo-src";
+    src = inputs.caelestia;
+    patches = [ ../patches/caelestia-bongo.patch ];
+  };
+  bongo-keys = pkgs.rustPlatform.buildRustPackage {
+    pname = "bongo-keys";
+    version = "0.1.0";
+    src = "${bongoSrc}/bongo-keys";
+    # changes only with bongo-keys/Cargo.lock (its dependencies)
+    cargoHash = "sha256-0ZZvO3x4kYW5kl3LR+S/v/BSKfPZ5TlVw++ddTOdWCg=";
+    meta.mainProgram = "bongo-keys";
+  };
 in
 {
   # Hyprland, its session file and xdg-desktop-portal-hyprland
@@ -32,7 +48,7 @@ in
     # Files, the shell's file manager (general.apps.explorer in home/dotfiles/caelestia/shell.json);
     # it stayed when the COSMIC desktop went
     pkgs.cosmic-files
-    # the bongo cat's key presses (`libinput debug-events`; needs the input group, see the host)
-    pkgs.libinput
+    # the bongo cat's key presses (needs the input group, see the host)
+    bongo-keys
   ];
 }

@@ -17,18 +17,21 @@ it bangs the keyboard **whenever you type**, in any app:
 | Sits above windows; drag it anywhere, it remembers where | Right-click the cat to dock it: it shows your typing speed in **words per minute**; click to float it again |
 
 - Every key press swaps paws; both paws go up when you stop.
-- WPM counts five key presses as a word, over the last minute, and falls back to 0 when you stop.
+- WPM is the typing-test measure: characters typed (Backspace takes one back; Shift, arrows
+  and Ctrl/Alt/Super shortcuts don't count) over five per word, against the time spent typing in
+  the last 30 seconds, so a pause doesn't drag it down. It shows 0 five seconds after you stop.
 - `caelestia-shell ipc call bongo dock|float|toggle`, for a keybind.
 - Its position and docked state persist in `~/.local/state/caelestia/bongo.json`.
 
 **How it sees your keys:** Wayland doesn't give an app the keys typed into other windows, so the
-cat reads the keyboards directly with `libinput debug-events`. That needs your user in the
-**`input` group**, and it means any program you run could read raw key events. libinput hides
-which key was pressed unless asked, so the shell only ever learns *that* a key went down.
+cat's helper, `bongo-keys` (Rust), reads the keyboards directly. That needs your user in the
+**`input` group**, and it means any program you run could read raw key events. The helper only
+ever tells the shell *that* a key went down and the speed, never which key.
 
 The code is on the `bongo` branch of
-[adishourya/cykler-caelestia](https://github.com/adishourya/cykler-caelestia/tree/bongo), all QML
-(`services/Bongo.qml`, `modules/bongo/`, `modules/bar/components/BongoChip.qml`).
+[adishourya/cykler-caelestia](https://github.com/adishourya/cykler-caelestia/tree/bongo): QML
+(`services/Bongo.qml`, `modules/bongo/`, `modules/bar/components/BongoChip.qml`) and the helper
+(`bongo-keys/`).
 [`patches/caelestia-bongo.patch`](patches/caelestia-bongo.patch) is the same change as a patch.
 
 ## Use it
@@ -44,7 +47,9 @@ caelestia = inputs.caelestia.packages.${system}.with-cli.overrideAttrs (o: {
 });
 ```
 
-Then install `libinput`, add yourself to the `input` group and log in again. The cat floats
+The helper has to be on the shell's `PATH`: `cargo build --release` in `bongo-keys/` and copy
+`target/release/bongo-keys` somewhere like `~/.local/bin`, or build it with Nix as
+`modules/hyprland.nix` does. Then add yourself to the `input` group and log in again. The cat floats
 in the bottom-right corner; the bar entry appears next to the clock by itself.
 
 ### The Hyprland config
