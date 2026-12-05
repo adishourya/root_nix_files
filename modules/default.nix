@@ -2,7 +2,7 @@
 {
   imports = [
     ./nix.nix
-    ./boot.nix      # Limine menu in Pond's look, Plymouth splash, quiet boot
+    ./boot          # Limine menu and Plymouth splash in the workation look, quiet boot
     ./nvidia.nix    # discrete-only RTX 4070, suspend fixes
     ./python.nix    # nix-ld for uv Pythons, CUDA wheels and ~/.local/bin binaries
     ./system.nix    # zsh, zram, lid, gpg, Vial/QMK, tools

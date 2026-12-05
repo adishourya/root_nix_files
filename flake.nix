@@ -20,13 +20,6 @@
       url = "git+file:///home/adi/code/cosmic-applets-rune";
       flake = false;
     };
-
-    # Pond's interface repo (Butterfly, BSD-3), for its artwork only: the boot menu's look and
-    # the boot splash in modules/boot.nix
-    pond-interface = {
-      url = "github:bflycomputer/pond-interface";
-      flake = false;
-    };
   };
 
   # Every module (NixOS and home-manager) gets the inputs as `inputs`.

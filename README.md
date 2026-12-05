@@ -5,11 +5,11 @@ NixOS config for `lenovoLaptop` (Legion Slim 5 16ARP9, RTX 4070, dGPU only): a f
 
 | Path | What |
 |---|---|
-| `flake.nix` | inputs (nixpkgs 26.11, home-manager, my repos spotlight and cosmic-applets-rune, Pond's artwork); every module gets them as `inputs` |
+| `flake.nix` | inputs (nixpkgs 26.11, home-manager, my repos spotlight and cosmic-applets-rune); every module gets them as `inputs` |
 | `hosts/lenovoLaptop/` | what's particular to this machine: hostname, locale, user, the generated hardware config |
 | `modules/` | NixOS, one file per area, all listed in `modules/default.nix` |
 | `modules/nix.nix` | flakes, unfree, store optimisation, weekly GC |
-| `modules/boot.nix` | Limine menu in Pond's look, Plymouth splash, quiet boot |
+| `modules/boot/` | Limine menu (the workation picture, Martian Mono as a bitmap font) and Plymouth splash (the workation video on a loop), quiet boot; sources in `assets/boot/` |
 | `modules/nvidia.nix` | open driver, suspend/resume services, S0ix |
 | `modules/python.nix` | nix-ld libraries (uv Pythons, torch CUDA wheels, `~/.local/bin` binaries), CUDA cache |
 | `modules/system.nix` | zsh, zram, lid, fstrim, gpg agent, Vial/QMK udev, qemu |

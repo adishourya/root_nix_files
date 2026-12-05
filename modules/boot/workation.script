@@ -1,0 +1,132 @@
+// Workation: the workation video on a loop, filling every screen, from the moment the splash
+// appears until the login screen takes over (and the same on shutdown and restart). Its
+// frames are frames/f0.png .. f<FRAMES-1>.png, cut from the video at FPS frames a second
+// (boot/default.nix fills in both numbers). Frames are decoded one at a time as they come up,
+// not all at start: 80 full-screen frames would take gigabytes of memory.
+// Text (password prompt, messages) is Martian Mono.
+
+frames = @FRAMES@;
+fps = @FPS@;
+refresh_rate = 50;
+Plymouth.SetRefreshRate(refresh_rate);
+
+// dark teal of the picture, shown until the first frame is up
+Window.SetBackgroundTopColor(0.043, 0.059, 0.071);
+Window.SetBackgroundBottomColor(0.043, 0.059, 0.071);
+
+tick = 0;
+shown = -1;
+screens = [];
+
+// one sprite per screen, as wide and tall as that screen
+fun update_screens() {
+  local.i = 0;
+  while (Window.GetWidth(i)) {
+    if (!global.screens[i].sprite) {
+      global.screens[i].sprite = Sprite();
+      global.screens[i].sprite.SetZ(-100);
+    }
+    global.screens[i].w = Window.GetWidth(i);
+    global.screens[i].h = Window.GetHeight(i);
+    global.screens[i].sprite.SetX(Window.GetX(i));
+    global.screens[i].sprite.SetY(Window.GetY(i));
+    i++;
+  }
+  global.screen_count = i;
+}
+update_screens();
+
+fun show_frame(f) {
+  local.img = Image("frames/f" + f + ".png");
+  local.i = 0;
+  while (i < global.screen_count) {
+    // the frames are cut to 16:10 like the laptop panel; other screens get them stretched
+    // a little rather than cropped (cheaper, and it's a few seconds of rain)
+    global.screens[i].sprite.SetImage(img.Scale(global.screens[i].w, global.screens[i].h));
+    i++;
+  }
+}
+
+fun refresh() {
+  local.f = Math.Int(global.tick * fps / refresh_rate) % frames;
+  if (f != global.shown) {
+    show_frame(f);
+    global.shown = f;
+  }
+  global.tick++;
+}
+
+fun display_hotplug() {
+  update_screens();
+  global.shown = -1; // redraw at the new sizes
+}
+
+// ── text: password prompt and messages, Martian Mono on a dark band ─────────────────────────
+font = "Martian Mono 26";
+small_font = "Martian Mono 20";
+cream.r = 0.953; cream.g = 0.925; cream.b = 0.890;
+
+band = Sprite(); band.SetZ(100); band.SetOpacity(0);
+prompt = Sprite(); prompt.SetZ(101); prompt.SetOpacity(0);
+entry = Sprite(); entry.SetZ(101); entry.SetOpacity(0);
+message = Sprite(); message.SetZ(101); message.SetOpacity(0);
+
+fun centre(sprite, img, y) {
+  sprite.SetImage(img);
+  sprite.SetX(Window.GetX() + (Window.GetWidth() - img.GetWidth()) / 2);
+  sprite.SetY(Window.GetY() + y - img.GetHeight() / 2);
+  sprite.SetOpacity(1);
+}
+
+fun show_band() {
+  local.h = Window.GetHeight() * 0.22;
+  local.img = Image("band.png").Scale(Window.GetWidth(), h);
+  band.SetImage(img);
+  band.SetX(Window.GetX());
+  band.SetY(Window.GetY() + Window.GetHeight() * 0.5 - h / 2);
+  band.SetOpacity(0.75);
+}
+
+fun display_normal() {
+  band.SetOpacity(0); prompt.SetOpacity(0); entry.SetOpacity(0);
+}
+
+fun ask(text, answer) {
+  show_band();
+  local.h = Window.GetHeight();
+  centre(prompt, Image.Text(text, cream.r, cream.g, cream.b, 1, font), h * 0.47);
+  centre(entry, Image.Text(answer, cream.r, cream.g, cream.b, 1, font), h * 0.54);
+}
+
+fun display_password(text, bullets) {
+  local.dots = "";
+  local.i = 0;
+  while (i < bullets) { dots = dots + "*"; i++; }
+  if (text == "") text = "Password";
+  ask(text, dots + "_");
+}
+
+fun display_question(text, answer) {
+  ask(text, answer + "_");
+}
+
+fun display_prompt(text, answer) {
+  ask(text, answer + "_");
+}
+
+fun display_message(text) {
+  centre(message, Image.Text(text, cream.r, cream.g, cream.b, 1, small_font), Window.GetHeight() * 0.92);
+}
+
+fun hide_message(text) {
+  message.SetOpacity(0);
+}
+
+Plymouth.SetRefreshFunction(refresh);
+Plymouth.SetDisplayHotplugFunction(display_hotplug);
+Plymouth.SetDisplayNormalFunction(display_normal);
+Plymouth.SetDisplayPasswordFunction(display_password);
+Plymouth.SetDisplayQuestionFunction(display_question);
+Plymouth.SetDisplayPromptFunction(display_prompt);
+Plymouth.SetDisplayMessageFunction(display_message);
+Plymouth.SetHideMessageFunction(hide_message);
