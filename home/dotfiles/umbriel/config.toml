@@ -1,13 +1,13 @@
 # Umbriel (modules/umbriel.nix). Linked to ~/.config/umbriel/config.toml; Umbriel reloads it
 # on save. Check it with `umbriel config validate`.
 # Keybinds carried over from ~/code/hyprland-rune/hypr/binds.lua (2026-12-05): the rune bar's
-# launcher (qs ipc) became spotlight, as in the COSMIC shortcuts. Not carried over: Super+Y
-# (rune files), Super+N / Shift+N (dunst), Super+P (pseudo-tile), Super+drag / right-drag
+# launcher (qs ipc) became spotlight, as in the COSMIC shortcuts; its file manager (Super+Y),
+# media keys and dunst (Super+N) are back with the rune bar. Not carried over: Super+P (pseudo-tile), Super+drag / right-drag
 # (no such action; drag floating windows by the title bar), Super+Ctrl+Shift+H/L (move to monitor).
 # Title bars: the Clia Openbox theme (addy-dclxvi/openbox-theme-collections).
 
 [general]
-autostart = ["pleamar --scene /home/adi/.config/pleamar/bar.plm", "spotlight daemon"]   # pleamar: the bar
+autostart = ["qs -c rune", "dunst", "spotlight daemon"]   # the rune bar (../quickshell/rune), notices, launcher
 
 [layout]
 mode = "dwindle"   # default for every workspace, as in hyprland-rune (Umbriel's default: scrolling)
@@ -68,6 +68,9 @@ minimize_glyph_hover = "#B8467AFF"   # deeper #f3adcd
 "Mod+Q" = "spawn spotlight toggle calc"
 "Mod+D" = "spawn spotlight toggle dict"
 "Mod+C" = "spawn spotlight toggle clip"
+"Mod+Y" = "spawn qs -c rune ipc call files toggle"   # the rune bar's file manager
+"Mod+N"       = "spawn dunstctl history-pop"
+"Mod+Shift+N" = "spawn dunstctl close-all"
 
 # reload this file (Umbriel also reloads on save)
 "Mod+Shift+R" = { action = "config-reload", repeat = false }
@@ -87,6 +90,10 @@ minimize_glyph_hover = "#B8467AFF"   # deeper #f3adcd
 "XF86AudioLowerVolume" = { action = "spawn $HOME/.config/umbriel/scripts/volume.sh down", allow_when_locked = true, repeat = true }
 "XF86AudioMute"        = { action = "spawn $HOME/.config/umbriel/scripts/volume.sh mute", allow_when_locked = true, repeat = false }
 "XF86AudioMicMute"     = { action = "spawn $HOME/.config/umbriel/scripts/mic.sh mute",    allow_when_locked = true, repeat = false }
+"XF86AudioPlay"  = { action = "spawn qs -c rune ipc call media playPause", allow_when_locked = true, repeat = false }
+"XF86AudioPause" = { action = "spawn qs -c rune ipc call media playPause", allow_when_locked = true, repeat = false }
+"XF86AudioNext"  = { action = "spawn qs -c rune ipc call media next",      allow_when_locked = true, repeat = false }
+"XF86AudioPrev"  = { action = "spawn qs -c rune ipc call media previous",  allow_when_locked = true, repeat = false }
 
 # display & keyboard light (through logind)
 "XF86MonBrightnessUp"   = { action = "spawn $HOME/.config/umbriel/scripts/brightness.sh up",   allow_when_locked = true, repeat = true }

@@ -66,32 +66,11 @@
         "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz"
       }
     },
-    "pleamar": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1796487267,
-        "narHash": "sha256-WEqmAXO5oGNzNN0JpmpDdWwzMijqzLaqMOaJPe9Anl0=",
-        "owner": "k4ditano",
-        "repo": "pleamar",
-        "rev": "755d21b2335a533b65d28f27a76b65ef4267e578",
-        "type": "github"
-      },
-      "original": {
-        "owner": "k4ditano",
-        "repo": "pleamar",
-        "type": "github"
-      }
-    },
     "root": {
       "inputs": {
         "cosmic-applets-rune": "cosmic-applets-rune",
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs",
-        "pleamar": "pleamar",
         "spotlight": "spotlight",
         "umbriel": "umbriel"
       }

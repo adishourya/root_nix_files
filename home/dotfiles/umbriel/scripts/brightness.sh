@@ -19,5 +19,7 @@ busctl call org.freedesktop.login1 /org/freedesktop/login1/session/auto \
 
 # Tell the bar right away (sysfs has no change events for this).
 
+qs -c rune ipc call brightness changed >/dev/null 2>&1 &
+
 pct=$(( new * 100 / max ))
 exec "$(dirname "$0")/osd.sh" brightness display-brightness Brightness "$pct%" "$pct"

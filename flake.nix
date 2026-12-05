@@ -22,12 +22,6 @@
     };
     # Umbriel compositor: modules/umbriel.nix. No nixpkgs.follows, so its cachix binaries match.
     umbriel.url = "github:noctalia-dev/umbriel";
-    # pleamar: Rust shell toolkit, the Umbriel bar (home/dotfiles/pleamar). Built from source,
-    # no cache, so it can follow our nixpkgs.
-    pleamar = {
-      url = "github:k4ditano/pleamar";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
 
   # Every module (NixOS and home-manager) gets the inputs as `inputs`.
