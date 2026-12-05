@@ -53,11 +53,29 @@
         "type": "github"
       }
     },
+    "prism": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796204263,
+        "narHash": "sha256-spN8ATrLI+A4B9WistvFTdrXkWIVymHPtIUI9957O2g=",
+        "owner": "Hellcat5011",
+        "repo": "prism",
+        "rev": "e8036286bf19f544f659fde63c6d0ac6b71b3321",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Hellcat5011",
+        "ref": "v0.3.2",
+        "repo": "prism",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs",
         "pond-interface": "pond-interface",
+        "prism": "prism",
         "spotlight": "spotlight"
       }
     },

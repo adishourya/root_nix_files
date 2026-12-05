@@ -1,9 +1,15 @@
 # MangoWM, a second session next to COSMIC: pick "Mango" in GDM's session menu (the gear at the
-# bottom right). Bare for now (no shell or bar); keys follow my old Hyprland ones.
-# Everything for it is in this file. Taken out on 2026-12-05 and back the same day with GDM.
-{ pkgs, ... }:
+# bottom right). Its shell is Prism (pkgs/prism.nix, from the flake input prism), whose daemon only
+# runs inside Mango; keys follow my old Hyprland ones. Everything for it is in this file.
+# Prism's opt-in extras that reach into the rest of the system stay off: its keyring and PAM
+# module (not built), greeter, polkit agent, charge-limit rule and screen-sharing portal.
+# History: Mango out and back on 2026-12-05 (with GDM); Prism tried 2026-12-04 under
+# cosmic-greeter, where Mango itself never started, and back 2026-12-05.
+{ pkgs, prism-src, ... }:
 
 let
+  prism = pkgs.callPackage ../pkgs/prism.nix { src = prism-src; };
+
   # Mango's own entry runs a bare `mango`. cosmic-greeter started it with greetd's minimal PATH,
   # where it isn't found (2026-12-04); from a console it worked. Like COSMIC's start-cosmic, go
   # through a login shell first, so Mango and everything it spawns get the full NixOS
@@ -41,9 +47,33 @@ in
   # shell's user service can hang off it so it only runs in Mango
   systemd.packages = [ pkgs.mango ];
 
-  # what the key bindings call (screenshots, screen brightness); wpctl, playerctl and wl-copy
-  # are already installed
-  environment.systemPackages = with pkgs; [ grim slurp brightnessctl ];
+  # Prism, plus grim + slurp for the Ctrl+Print screenshot (wpctl, playerctl, wl-copy are
+  # already installed)
+  environment.systemPackages = [ prism ] ++ (with pkgs; [ grim slurp ]);
+  fonts.packages = [ prism ]; # Pixelify Sans, Water Brush, Baloo 2 for its launcher and lock screen
+
+  # Prism's lock screen checks the password through /etc/pam.d/prism
+  security.pam.services.prism = { };
+
+  # Prism's daemon, after its deploy/prismd.service, but tied to Mango's session target, so it
+  # never starts under COSMIC and stops when Mango exits
+  systemd.user.services.prismd = {
+    description = "Prism Desktop Shell Daemon";
+    documentation = [ "https://github.com/Hellcat5011/prism" ];
+    partOf = [ "mango-session.target" ];
+    after = [ "mango-session.target" ];
+    wantedBy = [ "mango-session.target" ];
+    # autostarted apps (spotlight's daemon among them) come after it, so they find its
+    # notification server
+    wants = [ "xdg-desktop-autostart.target" ];
+    before = [ "xdg-desktop-autostart.target" ];
+    path = [ "/run/wrappers" "/etc/profiles/per-user/%u" "/run/current-system/sw" ];
+    serviceConfig = {
+      ExecStart = "${prism}/bin/prismd";
+      Restart = "always";
+      RestartSec = "1s";
+    };
+  };
 
   # ~/.config/mango: real files in the repo, editable without a rebuild, like the other dotfiles
   home-manager.users.adi = { config, ... }: {
