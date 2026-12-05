@@ -20,18 +20,12 @@
       url = "github:bflycomputer/pond-interface";
       flake = false;
     };
-    # Prism, a Rust shell made for MangoWM (Hellcat5011/prism); no Nix packaging upstream, so
-    # pkgs/prism.nix builds it and modules/mango.nix runs it. Pinned to a release tag.
-    prism = {
-      url = "github:Hellcat5011/prism/v0.3.2";
-      flake = false;
-    };
   };
 
-  outputs = { nixpkgs, home-manager, spotlight, pond-interface, prism, ... }: {
+  outputs = { nixpkgs, home-manager, spotlight, pond-interface, ... }: {
     nixosConfigurations.lenovoLaptop = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
-      specialArgs = { pond-src = pond-interface; prism-src = prism; };
+      specialArgs.pond-src = pond-interface;
       modules = [
         ./hosts/lenovoLaptop/configuration.nix
         home-manager.nixosModules.home-manager

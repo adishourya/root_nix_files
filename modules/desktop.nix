@@ -1,5 +1,5 @@
 # The desktop: COSMIC (System76), with GDM as the login screen. GNOME was removed on 2026-12-04;
-# GDM came back on 2026-12-05 in place of cosmic-greeter, which never started Mango.
+# GDM came back as the login screen on 2026-12-05 (in place of cosmic-greeter).
 # The COSMIC module brings its apps (Files, Terminal, Edit, Settings, Store, ...), the keyring,
 # file portals, NetworkManager, UPower and Bluetooth; this file adds the rest.
 { pkgs, ... }:
