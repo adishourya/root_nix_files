@@ -27,9 +27,13 @@
   };
 
   # this machine only sleeps in s2idle; the GPU's memory is saved to /var/tmp (on disk, room
-  # for its 8 GB) rather than the driver's default /tmp
+  # for its 8 GB) rather than the driver's default /tmp.
+  # UseKernelSuspendNotifiers=0: the 620 driver turns its kernel notifiers on by itself (the
+  # option above only stops NixOS adding it), and then has no /proc/driver/nvidia/suspend, so
+  # nvidia-sleep.sh exits at once and the services do nothing: the second sleep (2026-12-05)
+  # hung the same way, nvidia-suspend done in 30 ms.
   boot.extraModprobeConfig = ''
-    options nvidia NVreg_EnableS0ixPowerManagement=1 NVreg_TemporaryFilePath=/var/tmp
+    options nvidia NVreg_EnableS0ixPowerManagement=1 NVreg_TemporaryFilePath=/var/tmp NVreg_UseKernelSuspendNotifiers=0
   '';
 
   environment.sessionVariables = {
