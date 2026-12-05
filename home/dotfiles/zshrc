@@ -1,7 +1,7 @@
 # ~/.zshrc  (lives in ~/root_nix_files/home/dotfiles/zshrc; edits apply to new shells, no rebuild)
 #
 # Plain zsh, no framework. Plugins come from nixpkgs through home-manager, which writes
-# ~/.config/zsh-nix/plugins.zsh (see home/adi.nix). The prompt is in ~/.config/zsh/prompt.zsh.
+# ~/.config/zsh-nix/plugins.zsh (see home/dotfiles.nix). The prompt is in ~/.config/zsh/prompt.zsh.
 
 # >>> lig pre >>>
 [[ -x $HOME/.local/bin/lig ]] && eval "$("$HOME/.local/bin/lig" init zsh pre)"
