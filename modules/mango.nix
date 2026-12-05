@@ -55,6 +55,21 @@ in
   # Prism's lock screen checks the password through /etc/pam.d/prism
   security.pam.services.prism = { };
 
+  # Prism's optional extras (`prism-ctl deps`):
+  # - plocate, for files in its Search. Its database where Prism reads its age (and plocate,
+  #   built with this path, reads it too); refreshed hourly, or from Prism's Settings.
+  services.locate = {
+    enable = true;
+    output = "/var/lib/plocate/plocate.db";
+    interval = "hourly";
+  };
+  systemd.tmpfiles.rules = [ "d /var/lib/plocate 0755 root root -" ];
+  # - online calendars: GNOME Online Accounts for the accounts, evolution-data-server for the
+  #   events (Settings > Calendar Accounts). Receiving files over Bluetooth (obexd) was already
+  #   there with bluez; only Prism's check needed pointing at it (pkgs/prism.nix).
+  services.gnome.gnome-online-accounts.enable = true;
+  services.gnome.evolution-data-server.enable = true;
+
   # Prism's daemon, after its deploy/prismd.service, but tied to Mango's session target, so it
   # never starts under COSMIC and stops when Mango exits
   systemd.user.services.prismd = {

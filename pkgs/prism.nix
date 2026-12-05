@@ -38,6 +38,7 @@
   systemd,
   procps,
   libsecret,
+  gnome-online-accounts-gtk,
 }:
 
 rustPlatform.buildRustPackage {
@@ -69,14 +70,26 @@ rustPlatform.buildRustPackage {
   # the keyring tests start their own D-Bus daemons
   doCheck = false;
 
-  # `prism-ctl deps` and the setup guide look for services in Arch's /usr paths; on NixOS the
-  # same files are under /run/current-system/sw (the features themselves just use D-Bus)
+  # Prism looks for things at Arch's /usr paths; on NixOS they are elsewhere:
+  # - services (its dependency check, and whether online calendars are on): their D-Bus files
+  #   are under /run/current-system/sw; obexd is in bluez itself (NixOS links no libexec)
+  # - GOA's sign-in dialog for Google/Microsoft, which it would otherwise offer to pacman-install
+  # - time zones for calendar events, and systemd-run (apps launched in their own scope)
   postPatch = ''
     substituteInPlace crates/prism-common/src/deps.rs \
+      --replace-fail '"/usr/libexec/bluetooth/obexd"' '"${bluez}/libexec/bluetooth/obexd"' \
       --replace-fail /usr/share/dbus-1 /run/current-system/sw/share/dbus-1 \
       --replace-fail '"/usr/bin/' '"/run/current-system/sw/bin/' \
       --replace-fail /usr/libexec/ /run/current-system/sw/libexec/ \
       --replace-fail '"/usr/lib/xdg-desktop-portal"' '"/run/current-system/sw/share/xdg-desktop-portal/portals"'
+    substituteInPlace crates/prism-common/src/eds.rs crates/prism-ui/src/settings_accounts.rs \
+      --replace-fail /usr/share/dbus-1 /run/current-system/sw/share/dbus-1
+    substituteInPlace crates/prism-ui/src/settings_accounts.rs \
+      --replace-fail '"/usr/bin/gnome-online-accounts-gtk"' '"${gnome-online-accounts-gtk}/bin/gnome-online-accounts-gtk"'
+    substituteInPlace crates/prism-common/src/calendar.rs \
+      --replace-fail '"/usr/share/zoneinfo"' '"/etc/zoneinfo"'
+    substituteInPlace crates/prism-common/src/apps.rs \
+      --replace-fail '"/usr/bin/systemd-run"' '"/run/current-system/sw/bin/systemd-run"'
   '';
 
   postInstall = ''
