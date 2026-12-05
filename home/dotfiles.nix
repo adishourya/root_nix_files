@@ -29,6 +29,7 @@ in
     "htop".source = link "htop";
     "uv".source = link "uv";
     "umbriel".source = link "umbriel";   # config.toml + scripts, hot-reloaded
+    "pleamar".source = link "pleamar";   # the Umbriel bar: bar.plm + bar.luau
   }
   # COSMIC's settings, linked per folder: COSMIC Settings keeps writing into dotfiles/cosmic/,
   # so changes made in the app show up in git (commit them). Theme.* is what COSMIC reads;
@@ -50,11 +51,6 @@ in
     "com.system76.CosmicPanel.Dock"         # the dock (off)
     "com.system76.CosmicAppletBattery"      # battery: the percentage as a number
   ]);
-
-  # Noctalia (the Umbriel bar): its Settings app writes settings.toml in the state dir; linked
-  # here so those changes land in git, like COSMIC's. Noctalia rewrites it in place, so the
-  # link survives (checked 2026-12-05).
-  home.file.".local/state/noctalia/settings.toml".source = link "noctalia/settings.toml";
 
   # NixOS's fontconfig reads ~/.local/share/fonts, not ~/.fonts: point one at the other
   # (Martian Mono VF and the other fonts copied over from Arch live in ~/.fonts)

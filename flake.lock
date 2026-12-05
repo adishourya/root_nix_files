@@ -59,19 +59,6 @@
         "narHash": "sha256-ezVcMHqgm9JpcUJTp2LqhdBJ52vlvU2Xkl9SobPzJFk=",
         "rev": "78cc855faf4382e44b781c23bf9f456b924ef0e2",
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1131287.78cc855faf43/nixexprs.tar.zst"
-      },
-      "original": {
-        "type": "tarball",
-        "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst"
-      }
-    },
-    "nixpkgs_3": {
-      "locked": {
-        "lastModified": 1795761588,
-        "narHash": "sha256-ezVcMHqgm9JpcUJTp2LqhdBJ52vlvU2Xkl9SobPzJFk=",
-        "rev": "78cc855faf4382e44b781c23bf9f456b924ef0e2",
-        "type": "tarball",
         "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1131287.78cc855faf43/nixexprs.tar.xz"
       },
       "original": {
@@ -79,21 +66,23 @@
         "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz"
       }
     },
-    "noctalia": {
+    "pleamar": {
       "inputs": {
-        "nixpkgs": "nixpkgs_2"
+        "nixpkgs": [
+          "nixpkgs"
+        ]
       },
       "locked": {
-        "lastModified": 1796489165,
-        "narHash": "sha256-FDbS1RYqKLO7941Icxeqzgp34fU2KKxFPOa8P3UBMtc=",
-        "owner": "noctalia-dev",
-        "repo": "noctalia",
-        "rev": "3db7b86b61ec4d935249e4058fd7a33bb0e5ef02",
+        "lastModified": 1796487267,
+        "narHash": "sha256-WEqmAXO5oGNzNN0JpmpDdWwzMijqzLaqMOaJPe9Anl0=",
+        "owner": "k4ditano",
+        "repo": "pleamar",
+        "rev": "755d21b2335a533b65d28f27a76b65ef4267e578",
         "type": "github"
       },
       "original": {
-        "owner": "noctalia-dev",
-        "repo": "noctalia",
+        "owner": "k4ditano",
+        "repo": "pleamar",
         "type": "github"
       }
     },
@@ -102,7 +91,7 @@
         "cosmic-applets-rune": "cosmic-applets-rune",
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs",
-        "noctalia": "noctalia",
+        "pleamar": "pleamar",
         "spotlight": "spotlight",
         "umbriel": "umbriel"
       }
@@ -125,7 +114,7 @@
     },
     "umbriel": {
       "inputs": {
-        "nixpkgs": "nixpkgs_3",
+        "nixpkgs": "nixpkgs_2",
         "xdg-desktop-portal-umbriel": "xdg-desktop-portal-umbriel"
       },
       "locked": {
