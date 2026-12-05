@@ -47,6 +47,7 @@ in
     "com.system76.CosmicPanel"              # which panels exist
     "com.system76.CosmicPanel.Panel"        # the top panel and its applets (workspace dots)
     "com.system76.CosmicPanel.Dock"         # the dock (off)
+    "com.system76.CosmicAppletBattery"      # battery: the percentage as a number
   ]);
 
   # NixOS's fontconfig reads ~/.local/share/fonts, not ~/.fonts: point one at the other
