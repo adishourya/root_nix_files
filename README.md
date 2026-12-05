@@ -60,7 +60,7 @@ NixOS: copy it to `~/.config/hypr`.
 | `rules.lua` | window rules; workspaces 1–5 on an external monitor and 6–10 on the laptop, rearranged when monitors come and go |
 | `lid.lua` | docked: closing the lid turns the laptop panel off (its workspaces move over) instead of sleeping |
 | `solo.lua` | no border on a lone window while the laptop has no external monitor |
-| `scripts/` | volume, mic, brightness, keyboard light and screenshots, with pop-ups |
+| `scripts/` | volume, mic, keyboard light and screenshots (volume, mic and brightness show Caelestia's sliders) |
 
 Things you'll want to change: the monitor in `hyprland.lua` (`eDP-1`, 2560x1600), the terminal
 in `binds.lua` (`runeterm`, my own), and the launcher keys, which use

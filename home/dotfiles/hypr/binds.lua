@@ -1,8 +1,9 @@
 -- Keybindings, from ~/code/hyprland-rune/hypr/binds.lua (2026-12-05), for Hyprland on NixOS:
 -- the rune bar's launcher became spotlight, media keys use playerctl, and the
 -- rune bar / dunst keys (Super+Y files, Super+N notices) and the window screenshot are left out
--- until the new shell has its own. scripts/ holds volume, brightness, keyboard light and
--- screenshots (osd.sh's pop-ups go to whatever notification daemon runs, Caelestia's here).
+-- until the new shell has its own. scripts/ holds volume, mic, keyboard light and
+-- screenshots. Volume, mic and brightness show Caelestia's on-screen sliders; osd.sh's
+-- notification is left only for the keyboard light, which Caelestia has no slider for.
 -- Bind descriptions mirror niri's hotkey-overlay titles.
 
 ---------------------
@@ -76,9 +77,10 @@ hl.bind("XF86AudioPrev",  exec("playerctl previous"),  { locked = true })
 ---- DISPLAY & MONITORS ------
 ------------------------------
 
--- No brightnessctl here: logind sets the backlight (scripts/brightness.sh).
-hl.bind("XF86MonBrightnessUp",   exec(scripts .. "/brightness.sh up"),   { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessDown", exec(scripts .. "/brightness.sh down"), { locked = true, repeating = true })
+-- Through Caelestia, so its on-screen slider shows (it sets the backlight with brightnessctl,
+-- through logind, and wouldn't notice a change made any other way).
+hl.bind("XF86MonBrightnessUp",   exec("caelestia-shell ipc call brightness set +5%"), { locked = true, repeating = true })
+hl.bind("XF86MonBrightnessDown", exec("caelestia-shell ipc call brightness set 5%-"), { locked = true, repeating = true })
 -- Laptop keyboard light off / back on (scripts/kbd-light.sh, through logind too).
 hl.bind(key("B"),            exec(scripts .. "/kbd-light.sh toggle"), { desc = "Keyboard Light" })
 hl.bind("XF86KbdLightOnOff", exec(scripts .. "/kbd-light.sh toggle"), { locked = true })

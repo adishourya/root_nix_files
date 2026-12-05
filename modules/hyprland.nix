@@ -21,7 +21,10 @@ in
     caelestia
     # the media keys (binds.lua)
     pkgs.playerctl
-    # what hypr/scripts run: screenshots, their clipboard copy, and the volume/brightness pop-ups
+    # how Caelestia reads and sets the backlight (its brightness slider; binds.lua's keys go
+    # through it); it works through logind, so no root or video group
+    pkgs.brightnessctl
+    # what hypr/scripts run: screenshots, their clipboard copy, the keyboard light's pop-up
     pkgs.grim
     pkgs.slurp
     pkgs.wl-clipboard
