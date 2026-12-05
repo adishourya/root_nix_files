@@ -1,5 +1,5 @@
 # MangoWM, a second session next to COSMIC: pick "Mango" in GDM's session menu (the gear at the
-# bottom right). Bare for now (no shell or bar; spotlight on Alt+Space and Super+A/C/T/D/Q).
+# bottom right). Bare for now (no shell or bar); keys follow my old Hyprland ones.
 # Everything for it is in this file. Taken out on 2026-12-05 and back the same day with GDM.
 { pkgs, ... }:
 
@@ -40,6 +40,10 @@ in
   # mango-session.target, which the Mango config starts (home/dotfiles/mango/config.conf); a
   # shell's user service can hang off it so it only runs in Mango
   systemd.packages = [ pkgs.mango ];
+
+  # what the key bindings call (screenshots, screen brightness); wpctl, playerctl and wl-copy
+  # are already installed
+  environment.systemPackages = with pkgs; [ grim slurp brightnessctl ];
 
   # ~/.config/mango: real files in the repo, editable without a rebuild, like the other dotfiles
   home-manager.users.adi = { config, ... }: {
