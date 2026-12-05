@@ -20,6 +20,10 @@
       url = "git+file:///home/adi/code/cosmic-applets-rune";
       flake = false;
     };
+    # Umbriel compositor: modules/umbriel.nix. No nixpkgs.follows, so its cachix binaries match.
+    umbriel.url = "github:noctalia-dev/umbriel";
+    # Noctalia shell (bar, notifications) for the Umbriel session; same cachix, so no follows either.
+    noctalia.url = "github:noctalia-dev/noctalia";
   };
 
   # Every module (NixOS and home-manager) gets the inputs as `inputs`.

@@ -28,6 +28,7 @@ in
     "zed".source = link "zed";
     "htop".source = link "htop";
     "uv".source = link "uv";
+    "umbriel".source = link "umbriel";   # config.toml + scripts, hot-reloaded
   }
   # COSMIC's settings, linked per folder: COSMIC Settings keeps writing into dotfiles/cosmic/,
   # so changes made in the app show up in git (commit them). Theme.* is what COSMIC reads;
