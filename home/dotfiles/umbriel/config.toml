@@ -9,6 +9,9 @@
 [general]
 autostart = ["noctalia", "spotlight daemon"]   # noctalia: bar + notifications (modules/umbriel.nix)
 
+[layout]
+mode = "dwindle"   # default for every workspace, as in hyprland-rune (Umbriel's default: scrolling)
+
 [appearance]
 prefer_no_csd = true   # ask apps to leave their title bar to Umbriel
 border_width = 0       # no window borders; the title bar marks the window
@@ -27,7 +30,7 @@ mode = "2560x1600@165.002"
 # ---------------------------------------------------------------------------------------------
 
 [appearance.title_bar]
-mode = "on"                 # unless the app draws its own
+mode = "forced"             # on every window, even apps that draw their own (they get two)
 title_align = "center"      # window.label.text.justify: center
 button_position = "right"
 buttons = ["minimize", "maximize", "close"]
@@ -52,17 +55,6 @@ minimize_glyph = "#1B1B2EFF"
 close_glyph_hover    = "#7E5A93FF"   # deeper #bfa4cd
 maximize_glyph_hover = "#4F7A40FF"   # deeper #93ba84
 minimize_glyph_hover = "#B8467AFF"   # deeper #f3adcd
-
-# runeterm asks for no decorations (window-decoration = false, which COSMIC needs): force the
-# bar here only. Apps with their own header bar (COSMIC/GTK) are left alone, or they'd get two.
-# Noctalia's settings window floats
-[[window_rule]]
-match.app_id = "^dev.noctalia.Noctalia$"
-default_floating = true
-
-[[window_rule]]
-match.app_id = "^runeterm$"
-title_bar = "forced"
 
 # ---------------------------------------------------------------------------------------------
 # Keybinds (Mod = Super)
