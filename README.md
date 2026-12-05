@@ -5,15 +5,21 @@ NixOS config for `lenovoLaptop` (Legion Slim 5 16ARP9, RTX 4070, dGPU only): a f
 
 | Path | What |
 |---|---|
-| `flake.nix` | nixpkgs 26.11 + home-manager, output `nixosConfigurations.lenovoLaptop` |
-| `hosts/lenovoLaptop/` | host settings and the generated hardware config |
+| `flake.nix` | inputs (nixpkgs 26.11, home-manager, my repos spotlight and cosmic-applets-rune, Pond's artwork); every module gets them as `inputs` |
+| `hosts/lenovoLaptop/` | what's particular to this machine: hostname, locale, user, the generated hardware config |
+| `modules/` | NixOS, one file per area, all listed in `modules/default.nix` |
+| `modules/nix.nix` | flakes, unfree, store optimisation, weekly GC |
+| `modules/boot.nix` | Limine menu in Pond's look, Plymouth splash, quiet boot |
 | `modules/nvidia.nix` | open driver, suspend/resume services, S0ix |
 | `modules/python.nix` | nix-ld libraries (uv Pythons, torch CUDA wheels, `~/.local/bin` binaries), CUDA cache |
-| `modules/desktop.nix` | COSMIC and its login screen, audio, Bluetooth, power profiles, flatpak, fonts |
-| `modules/system.nix` | zsh, NetworkManager + iwd, zram, lid, gpg agent, Vial/QMK udev, qemu |
-| `home/adi.nix` | home-manager: user packages, git, links to `home/dotfiles` |
+| `modules/system.nix` | zsh, zram, lid, fstrim, gpg agent, Vial/QMK udev, qemu |
+| `modules/network.nix` | NetworkManager + iwd, and the Wi-Fi boot race fix |
+| `modules/desktop.nix` | COSMIC, my panel applets, audio, Bluetooth, power profiles, printing, flatpak, fonts |
+| `modules/gdm.nix` | GDM login screen with the COSMIC wallpaper |
+| `modules/scripts.nix` | `gens`: pick old generations in fzf and delete them |
+| `home/` | home-manager, one file per area, imported by `home/default.nix`: packages, dotfiles links, spotlight, runeterm, git |
 | `home/dotfiles/` | real config files, linked out of the store: edit them in place, no rebuild needed |
-| `home/dotfiles/cosmic/` | COSMIC theme (colours, window border, gaps) and keyboard shortcuts; COSMIC Settings writes here, so commit what it changes |
+| `home/dotfiles/cosmic/` | COSMIC theme, shortcuts, window manager and panel settings; COSMIC Settings writes here, so commit what it changes |
 
 ## Apply
 

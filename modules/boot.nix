@@ -1,9 +1,10 @@
 # Boot: a Limine menu dressed in Pond's boot-menu artwork, then Pond's boot splash until the
-# login screen. Both come from Pond's interface repo (flake input pond-interface, as pond-src);
+# login screen. Both come from Pond's interface repo (flake input pond-interface);
 # nothing else of Pond is installed.
-{ pkgs, pond-src, ... }:
+{ pkgs, inputs, ... }:
 
 let
+  pond-src = inputs.pond-interface;
   # Pond's GRUB theme (pond-interface/grub) as one Limine wallpaper: plum background, the
   # peony bottom left, "Boot Menu / Choose what to start" above the menu. Limine centres its
   # menu, so the heading sits centred above it. Drawn at 2x for the 2560x1600 panel, with
@@ -29,6 +30,7 @@ let
   '';
 in
 {
+  boot.loader.efi.canTouchEfiVariables = true;
   boot.loader.limine = {
     enable = true;
     # each initrd is ~113 MB with NVIDIA in it, on a 1 GB EFI partition

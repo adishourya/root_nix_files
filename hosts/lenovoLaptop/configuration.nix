@@ -1,18 +1,12 @@
-{ pkgs, ... }:
+# lenovoLaptop: Legion Slim 5 16ARP9. What's particular to this machine and its user; the rest is
+# in modules/ (one file per area, listed in modules/default.nix).
+{ ... }:
 
 {
   imports = [
     ./hardware-configuration.nix
-    ../../modules/nvidia.nix
-    ../../modules/python.nix
-    ../../modules/desktop.nix
-    ../../modules/system.nix
-    ../../modules/boot.nix
-    ../../modules/scripts.nix
+    ../../modules
   ];
-
-  # boot loader: Limine, styled like Pond (modules/boot.nix)
-  boot.loader.efi.canTouchEfiVariables = true;
 
   networking.hostName = "lenovoLaptop";
 
@@ -34,19 +28,6 @@
     isNormalUser = true;
     description = "adi";
     extraGroups = [ "networkmanager" "wheel" "kvm" ];
-  };
-
-  nixpkgs.config.allowUnfree = true;
-
-  nix.settings = {
-    experimental-features = [ "nix-command" "flakes" ];
-    trusted-users = [ "root" "adi" ];
-    auto-optimise-store = true;
-  };
-  nix.gc = {
-    automatic = true;
-    dates = "weekly";
-    options = "--delete-older-than 30d";
   };
 
   # First version installed; never change (see `man configuration.nix`).
