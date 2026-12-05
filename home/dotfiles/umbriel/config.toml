@@ -81,6 +81,9 @@ title_bar = "forced"
 "Mod+Comma" = "spawn noctalia msg settings-toggle"
 "Mod+S"     = "spawn noctalia msg panel-toggle control-center"
 
+# reload this file (Umbriel also reloads on save)
+"Mod+Shift+R" = { action = "config-reload", repeat = false }
+
 # session
 "Mod+Shift+E" = { action = "session-quit", repeat = false }
 
