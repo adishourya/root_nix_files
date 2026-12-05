@@ -2,3 +2,5 @@ result
 result-*
 *.hm-bak
 home/dotfiles/helix/runtime/
+# written by the Caelestia shell (its colour scheme); hypr/look.lua falls back to default.lua
+home/dotfiles/hypr/scheme/current.lua
