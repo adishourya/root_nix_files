@@ -1,5 +1,5 @@
-# Hyprland (nixpkgs), the main session at the GDM login (COSMIC stays as the other), added
-# 2026-12-05: its default config (home/dotfiles/hypr/hyprland.lua, linked in home/dotfiles.nix)
+# Hyprland (nixpkgs), the session at the GDM login (COSMIC, the other one, was removed the same
+# day), added 2026-12-05: its default config (home/dotfiles/hypr/hyprland.lua, linked in home/dotfiles.nix)
 # with my binds and monitors, starting the cykler-caelestia shell (flake input caelestia).
 # Replaced Umbriel and its rune quickshell bar the same day.
 { inputs, pkgs, ... }:
@@ -26,6 +26,9 @@ in
     pkgs.slurp
     pkgs.wl-clipboard
     pkgs.libnotify
+    # Files, the shell's file manager (general.apps.explorer in home/dotfiles/caelestia/shell.json);
+    # it stayed when the COSMIC desktop went
+    pkgs.cosmic-files
     # the bongo cat's key presses (`libinput debug-events`; needs the input group, see the host)
     pkgs.libinput
   ];

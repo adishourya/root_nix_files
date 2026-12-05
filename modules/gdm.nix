@@ -1,5 +1,5 @@
 # The login screen: GDM (no GNOME desktop installed; only its login screen). It came back on
-# 2026-12-05 in place of cosmic-greeter. Its background is the workation picture, like the boot screen.
+# 2026-12-05 in place of COSMIC's greeter. Its background is the workation picture, like the boot screen.
 { pkgs, ... }:
 
 let

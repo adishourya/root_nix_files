@@ -7,10 +7,9 @@
     ./python.nix    # nix-ld for uv Pythons, CUDA wheels and ~/.local/bin binaries
     ./system.nix    # zsh, zram, lid, gpg, Vial/QMK, tools
     ./network.nix   # NetworkManager + iwd, Wi-Fi boot race fix
-    ./desktop.nix   # audio, Bluetooth, power, printing, fonts: for every session
+    ./desktop.nix   # audio, Bluetooth, power, printing, keyring, portals, fonts
     ./gdm.nix       # login screen with the workation picture
-    ./hyprland.nix  # Hyprland session + cykler-caelestia shell (main)
-    ./cosmic.nix    # COSMIC session (fallback) + my panel applets
+    ./hyprland.nix  # Hyprland session + cykler-caelestia shell
     ./scripts.nix   # gens
   ];
 }

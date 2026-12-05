@@ -1,0 +1,207 @@
+{
+    "appearance": {
+        "font": {
+            "body": {
+                "family": "Martian Grotesk"
+            },
+            "clock": "Martian Grotesk",
+            "headline": {
+                "family": "Martian Grotesk"
+            },
+            "label": {
+                "family": "Martian Grotesk"
+            },
+            "title": {
+                "family": "Martian Grotesk"
+            },
+            "workspaces": "Martian Grotesk"
+        },
+        "transparency": {
+            "enabled": false
+        }
+    },
+    "background": {
+        "desktopIcons": {
+            "apps": [
+                "ai.storyteller.artcraft-launcher"
+            ],
+            "enabled": false
+        },
+        "desktopWidgets": {
+            "enabled": true,
+            "entries": [
+            ],
+            "githubUser": ""
+        },
+        "floorEqualizer": {
+            "enabled": false
+        }
+    },
+    "bar": {
+        "position": "Bottom"
+    },
+    "border": {
+        "notifBadge": true
+    },
+    "dashboard": {
+        "align": "Center",
+        "edge": "Top"
+    },
+    "general": {
+        "apps": {
+            "browser": [
+                "firefox",
+                "--name",
+                "firefox"
+            ],
+            "explorer": [
+                "cosmic-files"
+            ],
+            "terminal": [
+                "/home/adi/.local/bin/runeterm"
+            ]
+        }
+    },
+    "hotCorners": {
+        "bottomLeft": "None",
+        "bottomRight": "Screenshot"
+    },
+    "lock": {
+        "dinoGame": true,
+        "elements": [
+            {
+                "anchor": "c",
+                "enabled": true,
+                "h": 0.7,
+                "id": "panel",
+                "opacity": 1,
+                "options": {
+                    "colour": "surface",
+                    "radius": 42
+                },
+                "rotation": 0,
+                "scale": 1,
+                "showOn": "always",
+                "w": 0.7,
+                "x": 0.5,
+                "y": 0.5
+            },
+            {
+                "anchor": "tl",
+                "enabled": true,
+                "h": 0.655,
+                "id": "widgets",
+                "opacity": 1,
+                "options": {
+                    "widgets": [
+                        "weather",
+                        "fetch",
+                        "media"
+                    ]
+                },
+                "rotation": 0,
+                "scale": 1,
+                "showOn": "always",
+                "w": 0.2,
+                "x": 0.1625,
+                "y": 0.172
+            },
+            {
+                "anchor": "tr",
+                "enabled": true,
+                "h": 0.655,
+                "id": "widgets",
+                "opacity": 1,
+                "options": {
+                    "widgets": [
+                        "resources",
+                        "battery",
+                        "notifs"
+                    ]
+                },
+                "rotation": 0,
+                "scale": 1,
+                "showOn": "always",
+                "w": 0.2,
+                "x": 0.8375,
+                "y": 0.172
+            },
+            {
+                "anchor": "t",
+                "enabled": true,
+                "h": 0,
+                "id": "clock",
+                "opacity": 1,
+                "options": {
+                    "face": "classic"
+                },
+                "rotation": 0,
+                "scale": 0.73,
+                "showOn": "always",
+                "w": 0,
+                "x": 0.4981536865234375,
+                "y": 0.234375
+            },
+            {
+                "anchor": "t",
+                "enabled": true,
+                "h": 0,
+                "id": "date",
+                "opacity": 1,
+                "options": {
+                    "format": "dddd • d MMM",
+                    "size": "title",
+                    "uppercase": true,
+                    "weight": "bold"
+                },
+                "rotation": 0,
+                "scale": 1,
+                "showOn": "always",
+                "w": 0,
+                "x": 0.5,
+                "y": 0.39
+            },
+            {
+                "anchor": "t",
+                "enabled": true,
+                "h": 0,
+                "id": "greeting",
+                "opacity": 1,
+                "options": {
+                },
+                "rotation": 0,
+                "scale": 1,
+                "showOn": "always",
+                "w": 0,
+                "x": 0.5,
+                "y": 0.62
+            },
+            {
+                "anchor": "t",
+                "enabled": true,
+                "h": 0,
+                "id": "password",
+                "opacity": 1,
+                "options": {
+                    "width": 360
+                },
+                "rotation": 0,
+                "scale": 1,
+                "showOn": "always",
+                "w": 0,
+                "x": 0.5,
+                "y": 0.68
+            }
+        ]
+    },
+    "plugins": {
+        "supergfxctl": {
+            "enabled": false
+        }
+    },
+    "services": {
+        "defaultPlayer": "Mozilla firefox",
+        "smartScheme": true,
+        "weatherLocation": ""
+    }
+}

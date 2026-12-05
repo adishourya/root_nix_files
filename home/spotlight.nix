@@ -1,6 +1,6 @@
-# spotlight, my launcher (~/code/spotlight, flake input spotlight): Super+A or Space apps,
-# C clipboard, T files, D dict, Q calc (the keys are in
-# dotfiles/cosmic/com.system76.CosmicSettings.Shortcuts/v1/custom).
+# spotlight, my launcher (~/code/spotlight, flake input spotlight). Its keys are in
+# dotfiles/hypr/binds.lua, and hyprland.lua starts it at login (`spotlight daemon`), waiting
+# hidden so they open it instantly.
 { lib, pkgs, inputs, ... }:
 
 let
@@ -8,15 +8,6 @@ let
 in
 {
   home.packages = [ spotlight ];
-
-  # waits hidden from login, so its keys open it instantly
-  home.file.".config/autostart/spotlight.desktop".text = ''
-    [Desktop Entry]
-    Type=Application
-    Name=spotlight
-    Exec=spotlight daemon
-    NoDisplay=true
-  '';
 
   # spotlight stays running, and every key press goes to the running one: after a rebuild that
   # changes it, stop the old one, or the keys keep talking to old code (2026-12-04). The next

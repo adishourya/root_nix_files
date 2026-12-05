@@ -29,27 +29,10 @@ in
     "htop".source = link "htop";
     "uv".source = link "uv";
     "hypr".source = link "hypr";   # Hyprland: its default config + the caelestia shell
-  }
-  # COSMIC's settings, linked per folder: COSMIC Settings keeps writing into dotfiles/cosmic/,
-  # so changes made in the app show up in git (commit them). Theme.* is what COSMIC reads;
-  # Theme.*.Builder is what Settings edits and regenerates it from.
-  # force: these replace the real folders COSMIC made before they were linked.
-  // builtins.listToAttrs (map (name: {
-    name = "cosmic/${name}";
-    value = { source = link "cosmic/${name}"; force = true; };
-  }) [
-    "com.system76.CosmicTheme.Dark"         # accent and window border colour, gaps
-    "com.system76.CosmicTheme.Dark.Builder"
-    "com.system76.CosmicTheme.Light"
-    "com.system76.CosmicTheme.Light.Builder"
-    "com.system76.CosmicTheme.Mode"         # light/dark
-    "com.system76.CosmicSettings.Shortcuts" # keyboard shortcuts (spotlight's keys)
-    "com.system76.CosmicComp"               # window manager: tiling, keyboard repeat, ...
-    "com.system76.CosmicPanel"              # which panels exist
-    "com.system76.CosmicPanel.Panel"        # the top panel and its applets (workspace dots)
-    "com.system76.CosmicPanel.Dock"         # the dock (off)
-    "com.system76.CosmicAppletBattery"      # battery: the percentage as a number
-  ]);
+    # Caelestia's settings (shell.json, written by its settings window too) and its saved monitor
+    # layout; the whole folder, since the shell rewrites the files in place of any link
+    "caelestia".source = link "caelestia";
+  };
 
   # NixOS's fontconfig reads ~/.local/share/fonts, not ~/.fonts: point one at the other
   # (Martian Mono VF and the other fonts copied over from Arch live in ~/.fonts)

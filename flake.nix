@@ -15,11 +15,6 @@
       url = "git+file:///home/adi/code/spotlight";
       flake = false;
     };
-    # ~/code/cosmic-applets-rune: COSMIC panel applets (workspace dots); modules/cosmic.nix
-    cosmic-applets-rune = {
-      url = "git+file:///home/adi/code/cosmic-applets-rune";
-      flake = false;
-    };
     # Hyprland's shell: cykler-caelestia (Caelestia fork, quickshell); modules/hyprland.nix.
     # Its own nixpkgs and quickshell, as its flake pins them.
     caelestia.url = "github:cykler01/cykler-caelestia";

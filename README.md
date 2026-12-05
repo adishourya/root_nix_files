@@ -5,7 +5,7 @@ NixOS config for `lenovoLaptop` (Legion Slim 5 16ARP9, RTX 4070, dGPU only): a f
 
 | Path | What |
 |---|---|
-| `flake.nix` | inputs (nixpkgs 26.11, home-manager, my repos spotlight and cosmic-applets-rune); every module gets them as `inputs` |
+| `flake.nix` | inputs (nixpkgs 26.11, home-manager, my repo spotlight, the cykler-caelestia shell); every module gets them as `inputs` |
 | `hosts/lenovoLaptop/` | what's particular to this machine: hostname, locale, user, the generated hardware config |
 | `modules/` | NixOS, one file per area, all listed in `modules/default.nix` |
 | `modules/nix.nix` | flakes, unfree, store optimisation, weekly GC |
@@ -14,14 +14,15 @@ NixOS config for `lenovoLaptop` (Legion Slim 5 16ARP9, RTX 4070, dGPU only): a f
 | `modules/python.nix` | nix-ld libraries (uv Pythons, torch CUDA wheels, `~/.local/bin` binaries), CUDA cache |
 | `modules/system.nix` | zsh, zram, lid, fstrim, gpg agent, Vial/QMK udev, qemu |
 | `modules/network.nix` | NetworkManager + iwd, and the Wi-Fi boot race fix |
-| `modules/desktop.nix` | for every session: audio, Bluetooth, power profiles, printing, flatpak, fonts |
+| `modules/desktop.nix` | audio, Bluetooth, power profiles, printing, keyring, file portals, flatpak, fonts |
 | `modules/gdm.nix` | GDM login screen with the workation picture |
-| `modules/hyprland.nix` | Hyprland (main session) + the cykler-caelestia shell; config in `home/dotfiles/hypr` |
-| `modules/cosmic.nix` | COSMIC (fallback session) and my panel applets |
+| `modules/hyprland.nix` | Hyprland + the cykler-caelestia shell, with my bongo-cat patch (`patches/`) |
 | `modules/scripts.nix` | `gens`: pick old generations in fzf and delete them |
 | `home/` | home-manager, one file per area, imported by `home/default.nix`: packages, dotfiles links, spotlight, runeterm, git |
 | `home/dotfiles/` | real config files, linked out of the store: edit them in place, no rebuild needed |
-| `home/dotfiles/cosmic/` | COSMIC theme, shortcuts, window manager and panel settings; COSMIC Settings writes here, so commit what it changes |
+| `home/dotfiles/hypr/` | Hyprland: monitors, my binds, Caelestia's look (`look.lua`), window and workspace rules, lid |
+| `home/dotfiles/caelestia/` | the shell's settings; its settings window writes here, so commit what it changes |
+| `patches/caelestia-bongo.patch` | the bongo cat for Caelestia, from [adishourya/cykler-caelestia](https://github.com/adishourya/cykler-caelestia) (branch `bongo`) |
 
 ## Apply
 
@@ -32,8 +33,8 @@ rebuild        # = nixos-rebuild switch --flake ~/root_nix_files#lenovoLaptop --
 New files must be `git add`ed before a rebuild (flakes ignore untracked files).
 Update: `nix flake update`, then `rebuild`. Roll back: pick an older generation in the boot menu.
 
-Two inputs are local repos on this machine (`git+file:///home/adi/code/...`): spotlight and
-cosmic-applets-rune. Elsewhere the flake won't build until those point at their GitHub copies.
+One input is a local repo on this machine (`git+file:///home/adi/code/spotlight`). Elsewhere the
+flake won't build until it points at its GitHub copy.
 
 ## Fonts
 
