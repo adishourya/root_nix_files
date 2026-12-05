@@ -15,7 +15,7 @@
       url = "git+file:///home/adi/code/spotlight";
       flake = false;
     };
-    # ~/code/cosmic-applets-rune: COSMIC panel applets (workspace dots); modules/desktop.nix
+    # ~/code/cosmic-applets-rune: COSMIC panel applets (workspace dots); modules/cosmic.nix
     cosmic-applets-rune = {
       url = "git+file:///home/adi/code/cosmic-applets-rune";
       flake = false;
@@ -28,7 +28,6 @@
   # Every module (NixOS and home-manager) gets the inputs as `inputs`.
   outputs = inputs@{ nixpkgs, home-manager, ... }: {
     nixosConfigurations.lenovoLaptop = nixpkgs.lib.nixosSystem {
-      system = "x86_64-linux";
       specialArgs = { inherit inputs; };
       modules = [
         ./hosts/lenovoLaptop/configuration.nix

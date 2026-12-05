@@ -14,8 +14,10 @@ NixOS config for `lenovoLaptop` (Legion Slim 5 16ARP9, RTX 4070, dGPU only): a f
 | `modules/python.nix` | nix-ld libraries (uv Pythons, torch CUDA wheels, `~/.local/bin` binaries), CUDA cache |
 | `modules/system.nix` | zsh, zram, lid, fstrim, gpg agent, Vial/QMK udev, qemu |
 | `modules/network.nix` | NetworkManager + iwd, and the Wi-Fi boot race fix |
-| `modules/desktop.nix` | COSMIC, my panel applets, audio, Bluetooth, power profiles, printing, flatpak, fonts |
+| `modules/desktop.nix` | for every session: audio, Bluetooth, power profiles, printing, flatpak, fonts |
 | `modules/gdm.nix` | GDM login screen with the workation picture |
+| `modules/hyprland.nix` | Hyprland (main session) + the cykler-caelestia shell; config in `home/dotfiles/hypr` |
+| `modules/cosmic.nix` | COSMIC (fallback session) and my panel applets |
 | `modules/scripts.nix` | `gens`: pick old generations in fzf and delete them |
 | `home/` | home-manager, one file per area, imported by `home/default.nix`: packages, dotfiles links, spotlight, runeterm, git |
 | `home/dotfiles/` | real config files, linked out of the store: edit them in place, no rebuild needed |

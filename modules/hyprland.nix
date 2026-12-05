@@ -14,10 +14,7 @@ in
 
   environment.systemPackages = [
     caelestia
-    # what the default config's keys run: Super+R launcher, brightness and media keys
-    # (Super+Q's kitty is already installed; Super+E's dolphin is not, it pulls in KDE)
-    pkgs.hyprlauncher
-    pkgs.brightnessctl
+    # the media keys (binds.lua)
     pkgs.playerctl
     # what hypr/scripts run: screenshots, their clipboard copy, and the volume/brightness pop-ups
     pkgs.grim

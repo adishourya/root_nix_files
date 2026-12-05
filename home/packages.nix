@@ -16,7 +16,6 @@
     rsync
     wget
     openssl # zshrc vault functions
-    wl-clipboard
     cava
     # editors and language tools
     kakoune

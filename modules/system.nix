@@ -1,4 +1,4 @@
-# Base system: zsh, zram, lid, fstrim, gpg agent, Vial/QMK keyboards, and a few tools.
+# Base system: zsh, zram, lid, fstrim, gpg agent (installs gnupg), Vial/QMK keyboards, and a few tools.
 { pkgs, ... }:
 
 {
@@ -32,9 +32,7 @@
   services.udev.packages = [ pkgs.vial ];
 
   environment.systemPackages = with pkgs; [
-    gnupg
     git
-    wget
     curl
     file
     pciutils

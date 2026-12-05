@@ -11,7 +11,6 @@
       zstd
       openssl
       glib
-      libGL
       libglvnd
       libxkbcommon
       fontconfig

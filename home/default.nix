@@ -10,11 +10,8 @@
     ./git.nix
   ];
 
-  home.username = "adi";
-  home.homeDirectory = "/home/adi";
+  # username and home folder come from users.users.adi (home-manager's NixOS module)
   home.stateVersion = "26.11";
 
   home.sessionVariables.EDITOR = "hx";
-
-  programs.home-manager.enable = true;
 }
