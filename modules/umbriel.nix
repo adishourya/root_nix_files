@@ -11,6 +11,14 @@
   # installs it, registers the session and sets up xdg-desktop-portal-umbriel
   programs.umbriel.enable = true;
 
+  # Umbriel with SVG title-bar buttons ([appearance.title_bar.icons], Openbox-style), our own patch
+  # (patches/umbriel-svg-buttons.patch, made in ~/code/umbriel-svg on branch svg-buttons). It is
+  # built here instead of coming from cachix; `nix flake update umbriel` may need the patch rebased.
+  programs.umbriel.package = inputs.umbriel.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs (o: {
+    patches = (o.patches or [ ]) ++ [ ../patches/umbriel-svg-buttons.patch ];
+    buildInputs = o.buildInputs ++ [ pkgs.librsvg ];
+  });
+
   # the project's prebuilt binaries (that's why the input does not follow our nixpkgs)
   nix.settings = {
     substituters = [ "https://noctalia.cachix.org" ];
