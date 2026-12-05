@@ -1,0 +1,553 @@
+diff --git a/modules/bar/Bar.qml b/modules/bar/Bar.qml
+index 05d289d1..1a8d92f2 100644
+--- a/modules/bar/Bar.qml
++++ b/modules/bar/Bar.qml
+@@ -158,11 +158,27 @@ ColumnLayout {
+ 
+     spacing: Tokens.spacing.medium
+ 
++    // NOTE(bongo): one object, so the model sees the same entry each time it's rebuilt
++    readonly property var bongoEntry: ({
++            id: "bongo",
++            enabled: true
++        })
++
+     Repeater {
+         id: repeater
+ 
+         model: ScriptModel {
+-            values: root.Config.bar.entries.values.filter(e => e.enabled)
++            // NOTE(bongo): the bongo cat's entry goes in above the clock unless the config lists it
++            // (the default entries are compiled into the plugin, which the patch can't reach)
++            values: {
++                const all = root.Config.bar.entries.values;
++                const shown = all.filter(e => e.enabled);
++                if (all.some(e => e.id === "bongo"))
++                    return shown;
++                const clock = shown.findIndex(e => e.id === "clock");
++                const at = clock >= 0 ? clock : shown.length;
++                return [...shown.slice(0, at), root.bongoEntry, ...shown.slice(at)];
++            }
+         }
+ 
+         DelegateChooser {
+@@ -252,6 +268,17 @@ ColumnLayout {
+                     }
+                 }
+             }
++            DelegateChoice {
++                roleValue: "bongo"
++                delegate: EntryWrapper {
++                    // NOTE(bongo): the bongo cat while it's docked (modules/bongo)
++                    shown: Bongo.docked
++
++                    BongoChip {
++                        objectName: "taskbarBongo"
++                    }
++                }
++            }
+             DelegateChoice {
+                 roleValue: "clock"
+                 delegate: EntryWrapper {
+diff --git a/modules/bar/HBar.qml b/modules/bar/HBar.qml
+index 318b571a..535eb2d5 100644
+--- a/modules/bar/HBar.qml
++++ b/modules/bar/HBar.qml
+@@ -175,11 +175,27 @@ RowLayout {
+ 
+     spacing: Tokens.spacing.medium
+ 
++    // NOTE(bongo): one object, so the model sees the same entry each time it's rebuilt
++    readonly property var bongoEntry: ({
++            id: "bongo",
++            enabled: true
++        })
++
+     Repeater {
+         id: repeater
+ 
+         model: ScriptModel {
+-            values: root.Config.bar.entries.values.filter(e => e.enabled)
++            // NOTE(bongo): the bongo cat's entry goes in above the clock unless the config lists it
++            // (the default entries are compiled into the plugin, which the patch can't reach)
++            values: {
++                const all = root.Config.bar.entries.values;
++                const shown = all.filter(e => e.enabled);
++                if (all.some(e => e.id === "bongo"))
++                    return shown;
++                const clock = shown.findIndex(e => e.id === "clock");
++                const at = clock >= 0 ? clock : shown.length;
++                return [...shown.slice(0, at), root.bongoEntry, ...shown.slice(at)];
++            }
+         }
+ 
+         DelegateChooser {
+@@ -269,6 +285,18 @@ RowLayout {
+                     }
+                 }
+             }
++            DelegateChoice {
++                roleValue: "bongo"
++                delegate: EntryWrapper {
++                    // NOTE(bongo): the bongo cat while it's docked (modules/bongo)
++                    shown: Bongo.docked
++
++                    BongoChip {
++                        objectName: "taskbarBongo"
++                        horizontal: true
++                    }
++                }
++            }
+             DelegateChoice {
+                 roleValue: "clock"
+                 delegate: EntryWrapper {
+diff --git a/modules/bar/components/BongoChip.qml b/modules/bar/components/BongoChip.qml
+new file mode 100644
+index 00000000..80cddafe
+--- /dev/null
++++ b/modules/bar/components/BongoChip.qml
+@@ -0,0 +1,59 @@
++import QtQuick
++import QtQuick.Layouts
++import Caelestia.Config
++import qs.components
++import qs.services
++import qs.modules.bongo
++
++// NOTE(bongo): the bongo cat docked in the bar (right-click the floating cat to put it here): a
++// small cat and your typing speed in words per minute, stacked in the side bar and in a row in a
++// top/bottom bar (horizontal). Click it to set the cat floating again.
++StyledRect {
++    id: root
++
++    property bool horizontal: false
++    readonly property color colour: Colours.palette.m3tertiary
++    readonly property int padding: Tokens.padding.small
++
++    implicitWidth: horizontal ? layout.implicitWidth + padding * 2 : Tokens.sizes.bar.innerWidth
++    implicitHeight: horizontal ? Tokens.sizes.bar.innerWidth : layout.implicitHeight + Tokens.padding.medium * 2
++
++    color: "transparent"
++    radius: Tokens.rounding.full
++
++    StateLayer {
++        radius: Tokens.rounding.full
++        onClicked: Bongo.setDocked(false)
++    }
++
++    GridLayout {
++        id: layout
++
++        anchors.centerIn: parent
++        flow: root.horizontal ? GridLayout.LeftToRight : GridLayout.TopToBottom
++        columns: root.horizontal ? 3 : 1
++        rowSpacing: 0
++        columnSpacing: Tokens.spacing.small
++
++        BongoCat {
++            Layout.alignment: Qt.AlignCenter
++            Layout.bottomMargin: root.horizontal ? 0 : Tokens.spacing.extraSmall
++            // In a row it's as tall as the bar allows; stacked, as wide
++            implicitWidth: root.horizontal ? (root.implicitHeight - root.padding) / aspect : Tokens.sizes.bar.innerWidth - root.padding * 2
++        }
++
++        StyledText {
++            Layout.alignment: Qt.AlignCenter
++            text: Bongo.available ? Bongo.wpm : "–"
++            font: Tokens.font.body.builders.small.scale(1.1).build()
++            color: root.colour
++        }
++
++        StyledText {
++            Layout.alignment: root.horizontal ? Qt.AlignVCenter : Qt.AlignHCenter
++            text: "wpm"
++            font: Tokens.font.label.builders.small.scale(0.8).build()
++            color: Colours.palette.m3onSurfaceVariant
++        }
++    }
++}
+diff --git a/modules/bongo/BongoCat.qml b/modules/bongo/BongoCat.qml
+new file mode 100644
+index 00000000..1bbce9bb
+--- /dev/null
++++ b/modules/bongo/BongoCat.qml
+@@ -0,0 +1,90 @@
++import QtQuick
++import qs.services
++import qs.utils
++
++// NOTE(bongo): the cat itself, drawn from the dashboard's bongocat.gif. The gif has two frames,
++// one paw down in each; every key press (services/Bongo.qml) swaps paws, and a moment after the
++// last one both paws go up: the left half of one frame next to the right half of the other.
++Item {
++    id: root
++
++    // Swap paws on each key press; off for a still cat (the bar's)
++    property bool live: true
++    property int pose: -1 // -1 resting, 0 or 1 a paw down
++
++    readonly property string source: Paths.absolutePath("root:/assets/bongocat.gif")
++    readonly property real aspect: 126 / 200
++
++    implicitWidth: 120
++    implicitHeight: implicitWidth * aspect
++
++    component Frame: AnimatedImage {
++        required property int frame
++
++        width: root.width
++        height: root.height
++        source: root.source
++        fillMode: Image.PreserveAspectFit
++        smooth: true
++        playing: true
++        paused: true
++        onStatusChanged: {
++            if (status === AnimatedImage.Ready)
++                currentFrame = frame;
++        }
++    }
++
++    Connections {
++        target: root.live ? Bongo : null
++
++        function onKeyPressed(): void {
++            root.pose = root.pose === 0 ? 1 : 0;
++            rest.restart();
++        }
++    }
++
++    Timer {
++        id: rest
++
++        interval: 220
++        onTriggered: root.pose = -1
++    }
++
++    Frame {
++        frame: 0
++        visible: root.pose === 0
++    }
++
++    Frame {
++        frame: 1
++        visible: root.pose === 1
++    }
++
++    // Resting: both paws up
++    Item {
++        anchors.fill: parent
++        visible: root.pose === -1
++
++        Item {
++            width: root.width / 2
++            height: root.height
++            clip: true
++
++            Frame {
++                frame: 0
++            }
++        }
++
++        Item {
++            x: root.width / 2
++            width: root.width / 2
++            height: root.height
++            clip: true
++
++            Frame {
++                x: -root.width / 2
++                frame: 1
++            }
++        }
++    }
++}
+diff --git a/modules/bongo/BongoWindow.qml b/modules/bongo/BongoWindow.qml
+new file mode 100644
+index 00000000..750de687
+--- /dev/null
++++ b/modules/bongo/BongoWindow.qml
+@@ -0,0 +1,89 @@
++pragma ComponentBehavior: Bound
++
++import QtQuick
++import Quickshell
++import Quickshell.Wayland
++import qs.components.containers
++import qs.services
++
++// NOTE(bongo): the floating bongo cat. It sits above windows on the first screen and bangs the
++// keyboard while you type (BongoCat.qml). Drag it with the left button to move it; right-click
++// docks it in the bar, where it shows your typing speed (modules/bar/components/BongoChip.qml) and a
++// click brings it back. Where it sits and whether it's docked survive restarts (services/Bongo.qml).
++Variants {
++    model: Screens.screens.length > 0 ? [Screens.screens[0]] : []
++
++    StyledWindow {
++        id: win
++
++        required property ShellScreen modelData
++
++        readonly property int pad: 6
++        readonly property real defaultX: (win.screen?.width ?? 1920) - implicitWidth - 40
++        readonly property real defaultY: (win.screen?.height ?? 1080) - implicitHeight - 120
++        property real dragX: Bongo.x >= 0 ? Bongo.x : defaultX
++        property real dragY: Bongo.y >= 0 ? Bongo.y : defaultY
++
++        function clampX(x: real): real {
++            return Math.max(0, Math.min((win.screen?.width ?? 1920) - implicitWidth, x));
++        }
++
++        function clampY(y: real): real {
++            return Math.max(0, Math.min((win.screen?.height ?? 1080) - implicitHeight, y));
++        }
++
++        name: "bongo"
++        screen: modelData
++        visible: !Bongo.docked
++
++        WlrLayershell.layer: WlrLayer.Top
++        WlrLayershell.exclusionMode: ExclusionMode.Ignore
++        WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
++
++        anchors.top: true
++        anchors.left: true
++        margins.left: win.clampX(win.dragX)
++        margins.top: win.clampY(win.dragY)
++
++        implicitWidth: cat.implicitWidth + win.pad * 2
++        implicitHeight: cat.implicitHeight + win.pad * 2
++
++        BongoCat {
++            id: cat
++
++            anchors.centerIn: parent
++        }
++
++        MouseArea {
++            property real pressX
++            property real pressY
++            property bool moved
++
++            anchors.fill: parent
++            acceptedButtons: Qt.LeftButton | Qt.RightButton
++            cursorShape: pressed ? Qt.ClosedHandCursor : Qt.OpenHandCursor
++
++            onPressed: mouse => {
++                pressX = mouse.x;
++                pressY = mouse.y;
++                moved = false;
++            }
++            onPositionChanged: mouse => {
++                if (!(pressedButtons & Qt.LeftButton))
++                    return;
++                // The window moves under the pointer, so the offset from the press point is the step
++                win.dragX = win.clampX(win.margins.left + mouse.x - pressX);
++                win.dragY = win.clampY(win.margins.top + mouse.y - pressY);
++                moved = true;
++            }
++            onReleased: mouse => {
++                if (mouse.button === Qt.LeftButton && moved)
++                    Bongo.setPosition(win.dragX, win.dragY);
++            }
++            onClicked: mouse => {
++                if (mouse.button === Qt.RightButton)
++                    Bongo.setDocked(true);
++            }
++        }
++    }
++}
+diff --git a/services/Bongo.qml b/services/Bongo.qml
+new file mode 100644
+index 00000000..0e0978f4
+--- /dev/null
++++ b/services/Bongo.qml
+@@ -0,0 +1,167 @@
++pragma Singleton
++
++import QtQuick
++import Quickshell
++import Quickshell.Io
++import qs.utils
++
++// NOTE(bongo): the bongo cat that types along with you (modules/bongo). This holds what the
++// floating cat and its bar entry share: key presses, the typing speed, whether the cat is docked
++// in the bar, and where it floats.
++//
++// Key presses come from `libinput debug-events`, which reads the keyboards themselves (Wayland
++// gives a client no keys but its own window's), so it needs read access to /dev/input: the user
++// in the `input` group. libinput hides which key it was unless asked with --show-keycodes, so
++// only "a key went down" ever reaches the shell. Without that access the process exits at once;
++// it's tried again every 30 s, so joining the group and logging in again is all it takes.
++Singleton {
++    id: root
++
++    readonly property string storePath: `${Paths.state}/bongo.json`
++
++    // Typing
++    signal keyPressed
++    property bool available: true
++    property int wpm: 0
++    property var presses: [] // timestamps (ms) of the key presses in the last minute
++    property real typingSince: 0 // when the current run of typing began (no 5 s gap)
++
++    // The cat
++    property bool docked: false
++    property real x: -1 // -1: not placed yet, the window puts it in the bottom-right corner
++    property real y: -1
++
++    function setDocked(value: bool): void {
++        if (root.docked === value)
++            return;
++        root.docked = value;
++        root.save();
++    }
++
++    function setPosition(x: real, y: real): void {
++        root.x = Math.round(x);
++        root.y = Math.round(y);
++        root.save();
++    }
++
++    // Words per minute, a word being five key presses (the usual typing-test measure). Over the
++    // last minute, or over the time since typing began when that's shorter, so it climbs quickly
++    // instead of starting at a fifth of the real speed.
++    function updateWpm(): void {
++        const now = Date.now();
++        const recent = root.presses.filter(t => now - t < 60000);
++        root.presses = recent;
++        if (recent.length === 0) {
++            root.wpm = 0;
++            return;
++        }
++        const span = Math.max(10000, Math.min(60000, now - root.typingSince));
++        root.wpm = Math.round(recent.length / 5 * (60000 / span));
++    }
++
++    function press(): void {
++        const now = Date.now();
++        const last = root.presses.length > 0 ? root.presses[root.presses.length - 1] : 0;
++        if (now - last > 5000)
++            root.typingSince = now;
++        root.presses.push(now);
++        root.keyPressed();
++    }
++
++    function save(): void {
++        const data = JSON.stringify({
++            version: 1,
++            docked: root.docked,
++            x: root.x,
++            y: root.y
++        });
++        Qt.callLater(() => storage.setText(data));
++    }
++
++    function load(text: string): void {
++        try {
++            const data = JSON.parse(text);
++            if (data && typeof data === "object") {
++                root.docked = data.docked === true;
++                if (typeof data.x === "number")
++                    root.x = data.x;
++                if (typeof data.y === "number")
++                    root.y = data.y;
++            }
++        } catch (e) {
++            console.warn(lc, `Unable to parse the bongo state: ${e}`);
++        }
++    }
++
++    // `caelestia-shell ipc call bongo dock|float|toggle`
++    IpcHandler {
++        function dock(): void {
++            root.setDocked(true);
++        }
++
++        function float(): void {
++            root.setDocked(false);
++        }
++
++        function toggle(): void {
++            root.setDocked(!root.docked);
++        }
++
++        target: "bongo"
++    }
++
++    LoggingCategory {
++        id: lc
++
++        name: "caelestia.qml.services.bongo"
++        defaultLogLevel: LoggingCategory.Warning
++    }
++
++    Process {
++        id: keys
++
++        running: true
++        command: ["libinput", "debug-events"]
++        stdout: SplitParser {
++            onRead: line => {
++                if (line.includes("KEYBOARD_KEY") && line.includes("pressed"))
++                    root.press();
++            }
++        }
++        onRunningChanged: {
++            if (running)
++                root.available = true;
++        }
++        onExited: code => {
++            root.available = false;
++            console.warn(lc, `libinput debug-events exited (${code}): is the user in the input group?`);
++            retry.start();
++        }
++    }
++
++    Timer {
++        id: retry
++
++        interval: 30000
++        onTriggered: keys.running = true
++    }
++
++    Timer {
++        interval: 1000
++        running: true
++        repeat: true
++        onTriggered: root.updateWpm()
++    }
++
++    FileView {
++        id: storage
++
++        printErrors: false
++        path: root.storePath
++        onLoaded: root.load(text())
++        onLoadFailed: err => {
++            if (err !== FileViewError.FileNotFound)
++                console.warn(lc, `Unable to load the bongo state: ${err}`);
++        }
++    }
++}
+diff --git a/shell.qml b/shell.qml
+index b59a83f8..4cf5de51 100644
+--- a/shell.qml
++++ b/shell.qml
+@@ -16,6 +16,7 @@ import "modules/todopopout"
+ import "modules/notepadpopout"
+ import "modules/lock"
+ import "modules/lockeditor"
++import "modules/bongo"
+ import QtQuick
+ import Quickshell
+ import Caelestia
+@@ -86,6 +87,8 @@ ShellRoot {
+     }
+     // NOTE(fork): the lock screen layout editor, opened from Nexus
+     LockEditor {}
++    // NOTE(bongo): the bongo cat that types along with you; see modules/bongo
++    BongoWindow {}
+ 
+     // Daemons
+     Shortcuts {}

@@ -5,8 +5,13 @@
 { inputs, pkgs, ... }:
 
 let
-  # the shell, with the caelestia CLI on its PATH; its fonts come with it
-  caelestia = inputs.caelestia.packages.${pkgs.stdenv.hostPlatform.system}.with-cli;
+  # the shell, with the caelestia CLI on its PATH; its fonts come with it. Patched with the bongo
+  # cat (patches/caelestia-bongo.patch, made in ~/code/caelestia-bongo, branch bongo): a cat that
+  # bangs the keyboard as you type, floating or docked in the bar with your words per minute.
+  # Being patched, it builds locally; `nix flake update caelestia` may need the patch rebased.
+  caelestia = inputs.caelestia.packages.${pkgs.stdenv.hostPlatform.system}.with-cli.overrideAttrs (o: {
+    patches = (o.patches or [ ]) ++ [ ../patches/caelestia-bongo.patch ];
+  });
 in
 {
   # Hyprland, its session file and xdg-desktop-portal-hyprland
@@ -21,5 +26,7 @@ in
     pkgs.slurp
     pkgs.wl-clipboard
     pkgs.libnotify
+    # the bongo cat's key presses (`libinput debug-events`; needs the input group, see the host)
+    pkgs.libinput
   ];
 }

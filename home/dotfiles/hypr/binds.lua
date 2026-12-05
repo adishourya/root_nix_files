@@ -50,7 +50,7 @@ hl.bind(key("SHIFT + E"), exec("command -v hyprshutdown >/dev/null 2>&1 && hyprs
 ------------------------------
 
 hl.bind("Print",               exec(scripts .. "/screenshot.sh region"), { desc = "Screenshot: Region" })
-hl.bind(key("SHIFT + P"),      exec(scripts .. "/screenshot.sh region"), { desc = "Screenshot: Region" })
+hl.bind(key("SHIFT + P"),      hl.dsp.global("caelestia:screenshot"),    { desc = "Screenshot: Caelestia's tool" })
 hl.bind("CTRL + Print",        exec(scripts .. "/screenshot.sh screen"), { desc = "Screenshot: Full Screen" })
 hl.bind("XF86Launch1",         exec(scripts .. "/screenshot.sh region"), { desc = "Screenshot: Region" })
 hl.bind("CTRL + XF86Launch1",  exec(scripts .. "/screenshot.sh screen"), { desc = "Screenshot: Full Screen" })

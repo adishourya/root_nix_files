@@ -27,7 +27,9 @@
   users.users.adi = {
     isNormalUser = true;
     description = "adi";
-    extraGroups = [ "networkmanager" "wheel" "kvm" ];
+    # input: read access to the keyboards, for the Caelestia bongo cat's key presses
+    # (modules/hyprland.nix). It lets any program I run read raw key events, accepted 2026-12-05.
+    extraGroups = [ "networkmanager" "wheel" "kvm" "input" ];
   };
 
   # First version installed; never change (see `man configuration.nix`).
