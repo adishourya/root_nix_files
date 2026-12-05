@@ -98,6 +98,7 @@ in
     "com.system76.CosmicTheme.Light.Builder"
     "com.system76.CosmicTheme.Mode"
     "com.system76.CosmicSettings.Shortcuts"
+    "com.system76.CosmicComp"
   ]);
 
   xdg.dataFile = {

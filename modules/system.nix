@@ -51,7 +51,6 @@
   services.udev.packages = [ pkgs.vial ];
 
   environment.systemPackages = with pkgs; [
-    libnotify
     gnupg
     git
     wget
