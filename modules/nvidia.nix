@@ -30,8 +30,11 @@
   # option above only stops NixOS adding it), and then has no /proc/driver/nvidia/suspend, so
   # nvidia-sleep.sh exits at once and the services do nothing: the second sleep (2026-12-05)
   # hung the same way, nvidia-suspend done in 30 ms.
+  # No NVreg_EnableS0ixPowerManagement=1 (driver default 0, as on Arch): with it, the third and
+  # fourth sleeps (2026-12-05/06) went to sleep fine but froze on wake. pm_trace put the hang in
+  # the resume of 0000:01:00.0, the GPU (LED went solid, fan blipped, screen stayed black).
   boot.extraModprobeConfig = ''
-    options nvidia NVreg_EnableS0ixPowerManagement=1 NVreg_TemporaryFilePath=/var/tmp NVreg_UseKernelSuspendNotifiers=0
+    options nvidia NVreg_TemporaryFilePath=/var/tmp NVreg_UseKernelSuspendNotifiers=0
   '';
 
   environment.sessionVariables = {
