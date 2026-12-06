@@ -18,6 +18,11 @@
     # Hyprland's shell: cykler-caelestia (Caelestia fork, quickshell); modules/hyprland.nix.
     # Its own nixpkgs and quickshell, as its flake pins them.
     caelestia.url = "github:cykler01/cykler-caelestia";
+    # loaf, a terminal file manager; home/loaf.nix
+    loaf = {
+      url = "github:m-uvex/loaf-fm";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   # Every module (NixOS and home-manager) gets the inputs as `inputs`.

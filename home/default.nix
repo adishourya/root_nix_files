@@ -8,6 +8,7 @@
     ./spotlight.nix  # the launcher (~/code/spotlight)
     ./runeterm.nix   # the terminal's launcher entry (~/.local/bin/runeterm)
     ./git.nix
+    ./loaf.nix
   ];
 
   # username and home folder come from users.users.adi (home-manager's NixOS module)

@@ -45,6 +45,24 @@
         "type": "github"
       }
     },
+    "flake-utils": {
+      "inputs": {
+        "systems": "systems"
+      },
+      "locked": {
+        "lastModified": 1791914995,
+        "narHash": "sha256-Zf/xfQEAasnwnmEfHqW/4hjDE/s44yn2hD4RuVIZRjA=",
+        "owner": "numtide",
+        "repo": "flake-utils",
+        "rev": "b7a79d3fea1e214f6d668d521cecec0c01e26544",
+        "type": "github"
+      },
+      "original": {
+        "owner": "numtide",
+        "repo": "flake-utils",
+        "type": "github"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -63,6 +81,27 @@
         "owner": "nix-community",
         "ref": "release-26.11",
         "repo": "home-manager",
+        "type": "github"
+      }
+    },
+    "loaf": {
+      "inputs": {
+        "flake-utils": "flake-utils",
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796567823,
+        "narHash": "sha256-TPwZ3yp9zY+o6r6hF99tYuuwMFHhPyRHFnr2Adgd64Y=",
+        "owner": "m-uvex",
+        "repo": "loaf-fm",
+        "rev": "ed6dd96712821a43b230d39b0ae75725d006720f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "m-uvex",
+        "repo": "loaf-fm",
         "type": "github"
       }
     },
@@ -145,6 +184,7 @@
       "inputs": {
         "caelestia": "caelestia",
         "home-manager": "home-manager",
+        "loaf": "loaf",
         "nixpkgs": "nixpkgs_2",
         "spotlight": "spotlight"
       }
@@ -163,6 +203,21 @@
       "original": {
         "type": "git",
         "url": "file:///home/adi/code/spotlight"
+      }
+    },
+    "systems": {
+      "locked": {
+        "lastModified": 1681028828,
+        "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
+        "owner": "nix-systems",
+        "repo": "default",
+        "rev": "da67096a3b9bf56a91d16901293e51ba5b49a27e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-systems",
+        "repo": "default",
+        "type": "github"
       }
     }
   },
