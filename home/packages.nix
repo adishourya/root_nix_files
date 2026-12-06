@@ -37,6 +37,7 @@
     zig
     nodejs
     uv
+    python3 # scripts outside uv projects (e.g. ~/code/claude_blogs/build.sh)
     # apps
     kitty
     chromium
