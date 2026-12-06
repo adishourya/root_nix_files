@@ -1,210 +1,213 @@
 {
-  "appearance": {
-    "font": {
-      "body": {
-        "family": "Martian Grotesk"
-      },
-      "clock": "Martian Grotesk",
-      "headline": {
-        "family": "Martian Grotesk"
-      },
-      "label": {
-        "family": "Martian Grotesk"
-      },
-      "title": {
-        "family": "Martian Grotesk"
-      },
-      "workspaces": "Martian Grotesk"
+    "appearance": {
+        "font": {
+            "body": {
+                "family": "Martian Grotesk"
+            },
+            "clock": "Martian Grotesk",
+            "headline": {
+                "family": "Martian Grotesk"
+            },
+            "label": {
+                "family": "Martian Grotesk"
+            },
+            "title": {
+                "family": "Martian Grotesk"
+            },
+            "workspaces": "Martian Grotesk"
+        },
+        "transparency": {
+            "enabled": false
+        }
     },
-    "transparency": {
-      "enabled": false
-    }
-  },
-  "background": {
-    "desktopIcons": {
-      "apps": [
-        "ai.storyteller.artcraft-launcher"
-      ],
-      "enabled": false
+    "background": {
+        "desktopIcons": {
+            "apps": [
+                "ai.storyteller.artcraft-launcher"
+            ],
+            "enabled": false
+        },
+        "desktopWidgets": {
+            "enabled": true,
+            "entries": [
+            ],
+            "githubUser": ""
+        },
+        "floorEqualizer": {
+            "enabled": false
+        }
     },
-    "desktopWidgets": {
-      "enabled": true,
-      "entries": [],
-      "githubUser": ""
+    "bar": {
+        "clock": {
+            "background": false,
+            "showDate": false,
+            "showIcon": false
+        },
+        "hideMiddleOnDesktop": true,
+        "position": "Top",
+        "workspaces": {
+            "occupiedBg": false,
+            "showUnoccupied": true,
+            "shown": 10,
+            "specialWorkspaces": false,
+            "windowActions": false
+        }
     },
-    "floorEqualizer": {
-      "enabled": false
+    "border": {
+        "notifBadge": true,
+        "rounding": 20
+    },
+    "dashboard": {
+        "align": "Center",
+        "edge": "Top"
+    },
+    "general": {
+        "apps": {
+            "browser": [
+                "firefox",
+                "--name",
+                "firefox"
+            ],
+            "explorer": [
+                "cosmic-files"
+            ],
+            "terminal": [
+                "/home/adi/.local/bin/runeterm"
+            ]
+        }
+    },
+    "hotCorners": {
+        "bottomLeft": "Sidebar",
+        "bottomRight": "None",
+        "topRight": "None"
+    },
+    "launcher": {
+        "align": "Start",
+        "edge": "Top",
+        "enableClipboard": true,
+        "useFuzzy": {
+            "wallpapers": true
+        }
+    },
+    "lock": {
+        "dinoGame": true,
+        "elements": [
+            {
+                "anchor": "tr",
+                "enabled": true,
+                "h": 0,
+                "id": "status",
+                "opacity": 1,
+                "options": {
+                },
+                "rotation": 0,
+                "scale": 0.9,
+                "showOn": "always",
+                "w": 0,
+                "x": 0.9625,
+                "y": 0.0667
+            },
+            {
+                "anchor": "c",
+                "enabled": true,
+                "h": 0.3031250000000001,
+                "id": "panel",
+                "opacity": 1,
+                "options": {
+                    "border": true,
+                    "colour": "surface",
+                    "radius": 20,
+                    "titleBar": true
+                },
+                "rotation": 0,
+                "scale": 1,
+                "showOn": "always",
+                "w": 0.44765625,
+                "x": 0.5,
+                "y": 0.448119212962963
+            },
+            {
+                "anchor": "tl",
+                "enabled": true,
+                "h": 0,
+                "id": "terminal",
+                "opacity": 1,
+                "options": {
+                    "banner": true,
+                    "date": true,
+                    "facts": false
+                },
+                "rotation": 0,
+                "scale": 1,
+                "showOn": "always",
+                "w": 0,
+                "x": 0.293,
+                "y": 0.35
+            },
+            {
+                "anchor": "tl",
+                "enabled": true,
+                "h": 0,
+                "id": "password",
+                "opacity": 1,
+                "options": {
+                    "label": "Password:",
+                    "width": 560
+                },
+                "rotation": 0,
+                "scale": 1,
+                "showOn": "always",
+                "w": 0,
+                "x": 0.293,
+                "y": 0.5
+            },
+            {
+                "anchor": "t",
+                "enabled": true,
+                "h": 0,
+                "id": "session",
+                "opacity": 1,
+                "options": {
+                },
+                "rotation": 0,
+                "scale": 0.9,
+                "showOn": "always",
+                "w": 0,
+                "x": 0.5,
+                "y": 0.77
+            }
+        ]
+    },
+    "nexus": {
+        "hideUnnamedBluetoothDevices": true
+    },
+    "notifs": {
+        "edge": "Top",
+        "side": "Right"
+    },
+    "plugins": {
+        "supergfxctl": {
+            "enabled": false
+        }
+    },
+    "services": {
+        "defaultPlayer": "Mozilla firefox",
+        "smartScheme": true,
+        "weatherLocation": "50.8652,5.8320"
+    },
+    "session": {
+        "side": "Right"
+    },
+    "sidebar": {
+        "side": "Left"
+    },
+    "utilities": {
+        "bottomText": {
+            "enabled": false
+        },
+        "toasts": {
+            "edge": "Bottom",
+            "side": "Right"
+        }
     }
-  },
-  "bar": {
-    "position": "Bottom"
-  },
-  "border": {
-    "notifBadge": true
-  },
-  "dashboard": {
-    "align": "Center",
-    "edge": "Top"
-  },
-  "general": {
-    "apps": {
-      "browser": [
-        "firefox",
-        "--name",
-        "firefox"
-      ],
-      "explorer": [
-        "cosmic-files"
-      ],
-      "terminal": [
-        "/home/adi/.local/bin/runeterm"
-      ]
-    }
-  },
-  "hotCorners": {
-    "bottomLeft": "None",
-    "bottomRight": "Screenshot"
-  },
-  "lock": {
-    "dinoGame": true,
-    "elements": [
-      {
-        "anchor": "c",
-        "enabled": true,
-        "h": 0.7,
-        "id": "panel",
-        "opacity": 1,
-        "options": {
-          "colour": "surface",
-          "radius": 42
-        },
-        "rotation": 0,
-        "scale": 1,
-        "showOn": "always",
-        "w": 0.7,
-        "x": 0.5,
-        "y": 0.5
-      },
-      {
-        "anchor": "tl",
-        "enabled": true,
-        "h": 0.655,
-        "id": "widgets",
-        "opacity": 1,
-        "options": {
-          "widgets": [
-            "weather",
-            "fetch",
-            "media"
-          ]
-        },
-        "rotation": 0,
-        "scale": 1,
-        "showOn": "always",
-        "w": 0.2,
-        "x": 0.1625,
-        "y": 0.172
-      },
-      {
-        "anchor": "tr",
-        "enabled": true,
-        "h": 0.655,
-        "id": "widgets",
-        "opacity": 1,
-        "options": {
-          "widgets": [
-            "resources",
-            "battery",
-            "notifs"
-          ]
-        },
-        "rotation": 0,
-        "scale": 1,
-        "showOn": "always",
-        "w": 0.2,
-        "x": 0.8375,
-        "y": 0.172
-      },
-      {
-        "anchor": "t",
-        "enabled": true,
-        "h": 0,
-        "id": "clock",
-        "opacity": 1,
-        "options": {
-          "face": "classic"
-        },
-        "rotation": 0,
-        "scale": 0.73,
-        "showOn": "always",
-        "w": 0,
-        "x": 0.4981536865234375,
-        "y": 0.234375
-      },
-      {
-        "anchor": "t",
-        "enabled": true,
-        "h": 0,
-        "id": "date",
-        "opacity": 1,
-        "options": {
-          "format": "dddd • d MMM",
-          "size": "title",
-          "uppercase": true,
-          "weight": "bold"
-        },
-        "rotation": 0,
-        "scale": 1,
-        "showOn": "always",
-        "w": 0,
-        "x": 0.5,
-        "y": 0.39
-      },
-      {
-        "anchor": "t",
-        "enabled": true,
-        "h": 0,
-        "id": "greeting",
-        "opacity": 1,
-        "options": {},
-        "rotation": 0,
-        "scale": 1,
-        "showOn": "always",
-        "w": 0,
-        "x": 0.5,
-        "y": 0.62
-      },
-      {
-        "anchor": "t",
-        "enabled": true,
-        "h": 0,
-        "id": "password",
-        "opacity": 1,
-        "options": {
-          "width": 360
-        },
-        "rotation": 0,
-        "scale": 1,
-        "showOn": "always",
-        "w": 0,
-        "x": 0.5,
-        "y": 0.68
-      }
-    ]
-  },
-  "plugins": {
-    "supergfxctl": {
-      "enabled": false
-    }
-  },
-  "services": {
-    "defaultPlayer": "Mozilla firefox",
-    "smartScheme": true,
-    "weatherLocation": ""
-  },
-  "utilities": {
-    "bottomText": {
-      "enabled": false
-    }
-  }
 }

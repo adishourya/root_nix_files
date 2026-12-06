@@ -15,10 +15,10 @@ hl.config({
         layout          = "dwindle",
         allow_tearing   = false,
 
-        gaps_workspaces = 20,
-        gaps_in         = 4,
+        gaps_workspaces = 0,
+        gaps_in         = 2,
         gaps_out        = 10,
-        border_size     = 1,
+        border_size     = 4,
 
         col = {
             active_border   = activeBorder,
@@ -27,7 +27,7 @@ hl.config({
     },
 
     decoration = {
-        rounding       = 15,
+        rounding       = 10,
         rounding_power = 2,
 
         blur = {
