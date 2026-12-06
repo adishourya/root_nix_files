@@ -405,39 +405,45 @@ index 00000000..2c4a31db
 +    }
 +}
 diff --git a/modules/bar/Bar.qml b/modules/bar/Bar.qml
-index 05d289d1..1a8d92f2 100644
+index 05d289d1..26621307 100644
 --- a/modules/bar/Bar.qml
 +++ b/modules/bar/Bar.qml
-@@ -158,11 +158,27 @@ ColumnLayout {
+@@ -158,11 +158,33 @@ ColumnLayout {
  
      spacing: Tokens.spacing.medium
  
-+    // NOTE(bongo): one object, so the model sees the same entry each time it's rebuilt
-+    readonly property var bongoEntry: ({
++    // NOTE(bongo): entries of ours, put in above the clock unless the config lists them; one object
++    // each, so the model sees the same entry each time it's rebuilt
++    readonly property var extraEntries: [
++        {
 +            id: "bongo",
 +            enabled: true
-+        })
++        },
++        {
++            id: "laptopKeyboard",
++            enabled: true
++        }
++    ]
 +
      Repeater {
          id: repeater
  
          model: ScriptModel {
 -            values: root.Config.bar.entries.values.filter(e => e.enabled)
-+            // NOTE(bongo): the bongo cat's entry goes in above the clock unless the config lists it
-+            // (the default entries are compiled into the plugin, which the patch can't reach)
++            // NOTE(bongo): our entries (extraEntries) go in above the clock unless the config lists
++            // them (the default entries are compiled into the plugin, which the patch can't reach)
 +            values: {
 +                const all = root.Config.bar.entries.values;
 +                const shown = all.filter(e => e.enabled);
-+                if (all.some(e => e.id === "bongo"))
-+                    return shown;
++                const extra = root.extraEntries.filter(x => !all.some(e => e.id === x.id));
 +                const clock = shown.findIndex(e => e.id === "clock");
 +                const at = clock >= 0 ? clock : shown.length;
-+                return [...shown.slice(0, at), root.bongoEntry, ...shown.slice(at)];
++                return [...shown.slice(0, at), ...extra, ...shown.slice(at)];
 +            }
          }
  
          DelegateChooser {
-@@ -252,6 +268,17 @@ ColumnLayout {
+@@ -252,6 +274,28 @@ ColumnLayout {
                      }
                  }
              }
@@ -452,43 +458,60 @@ index 05d289d1..1a8d92f2 100644
 +                    }
 +                }
 +            }
++            DelegateChoice {
++                roleValue: "laptopKeyboard"
++                delegate: EntryWrapper {
++                    // NOTE(bongo): the laptop keyboard switch, while an external keyboard is there
++                    shown: LaptopKeyboard.external || LaptopKeyboard.laptopOff
++
++                    LaptopKeyboardChip {
++                        objectName: "taskbarLaptopKeyboard"
++                    }
++                }
++            }
              DelegateChoice {
                  roleValue: "clock"
                  delegate: EntryWrapper {
 diff --git a/modules/bar/HBar.qml b/modules/bar/HBar.qml
-index 318b571a..535eb2d5 100644
+index 318b571a..18db44de 100644
 --- a/modules/bar/HBar.qml
 +++ b/modules/bar/HBar.qml
-@@ -175,11 +175,27 @@ RowLayout {
+@@ -175,11 +175,33 @@ RowLayout {
  
      spacing: Tokens.spacing.medium
  
-+    // NOTE(bongo): one object, so the model sees the same entry each time it's rebuilt
-+    readonly property var bongoEntry: ({
++    // NOTE(bongo): entries of ours, put in above the clock unless the config lists them; one object
++    // each, so the model sees the same entry each time it's rebuilt
++    readonly property var extraEntries: [
++        {
 +            id: "bongo",
 +            enabled: true
-+        })
++        },
++        {
++            id: "laptopKeyboard",
++            enabled: true
++        }
++    ]
 +
      Repeater {
          id: repeater
  
          model: ScriptModel {
 -            values: root.Config.bar.entries.values.filter(e => e.enabled)
-+            // NOTE(bongo): the bongo cat's entry goes in above the clock unless the config lists it
-+            // (the default entries are compiled into the plugin, which the patch can't reach)
++            // NOTE(bongo): our entries (extraEntries) go in above the clock unless the config lists
++            // them (the default entries are compiled into the plugin, which the patch can't reach)
 +            values: {
 +                const all = root.Config.bar.entries.values;
 +                const shown = all.filter(e => e.enabled);
-+                if (all.some(e => e.id === "bongo"))
-+                    return shown;
++                const extra = root.extraEntries.filter(x => !all.some(e => e.id === x.id));
 +                const clock = shown.findIndex(e => e.id === "clock");
 +                const at = clock >= 0 ? clock : shown.length;
-+                return [...shown.slice(0, at), root.bongoEntry, ...shown.slice(at)];
++                return [...shown.slice(0, at), ...extra, ...shown.slice(at)];
 +            }
          }
  
          DelegateChooser {
-@@ -269,6 +285,18 @@ RowLayout {
+@@ -269,6 +291,29 @@ RowLayout {
                      }
                  }
              }
@@ -501,6 +524,17 @@ index 318b571a..535eb2d5 100644
 +                    BongoChip {
 +                        objectName: "taskbarBongo"
 +                        horizontal: true
++                    }
++                }
++            }
++            DelegateChoice {
++                roleValue: "laptopKeyboard"
++                delegate: EntryWrapper {
++                    // NOTE(bongo): the laptop keyboard switch, while an external keyboard is there
++                    shown: LaptopKeyboard.external || LaptopKeyboard.laptopOff
++
++                    LaptopKeyboardChip {
++                        objectName: "taskbarLaptopKeyboard"
 +                    }
 +                }
 +            }
@@ -570,6 +604,43 @@ index 00000000..80cddafe
 +            font: Tokens.font.label.builders.small.scale(0.8).build()
 +            color: Colours.palette.m3onSurfaceVariant
 +        }
++    }
++}
+diff --git a/modules/bar/components/LaptopKeyboardChip.qml b/modules/bar/components/LaptopKeyboardChip.qml
+new file mode 100644
+index 00000000..0781b54c
+--- /dev/null
++++ b/modules/bar/components/LaptopKeyboardChip.qml
+@@ -0,0 +1,31 @@
++import QtQuick
++import Caelestia.Config
++import qs.components
++import qs.services
++
++// NOTE(bongo): the laptop keyboard switch (services/LaptopKeyboard.qml), shown while an external
++// keyboard is connected. Click to turn the laptop keyboard off or on; lit while it's off.
++Item {
++    id: root
++
++    implicitWidth: icon.implicitHeight + Tokens.padding.small
++    implicitHeight: icon.implicitHeight + Tokens.padding.small
++
++    StateLayer {
++        anchors.fill: undefined
++        anchors.centerIn: parent
++        implicitWidth: implicitHeight
++        implicitHeight: icon.implicitHeight + Tokens.padding.small
++        radius: Tokens.rounding.full
++        onClicked: LaptopKeyboard.toggle()
++    }
++
++    MaterialIcon {
++        id: icon
++
++        anchors.centerIn: parent
++        text: LaptopKeyboard.laptopOff ? "keyboard_off" : "keyboard"
++        color: LaptopKeyboard.laptopOff ? Colours.palette.m3primary : Colours.palette.m3onSurfaceVariant
++        fill: LaptopKeyboard.laptopOff ? 1 : 0
 +    }
 +}
 diff --git a/modules/bongo/BongoCat.qml b/modules/bongo/BongoCat.qml
@@ -905,6 +976,150 @@ index 00000000..33027df7
 +            if (err !== FileViewError.FileNotFound)
 +                console.warn(lc, `Unable to load the bongo state: ${err}`);
 +        }
++    }
++}
+diff --git a/services/LaptopKeyboard.qml b/services/LaptopKeyboard.qml
+new file mode 100644
+index 00000000..5a222576
+--- /dev/null
++++ b/services/LaptopKeyboard.qml
+@@ -0,0 +1,138 @@
++pragma Singleton
++
++import QtQuick
++import Quickshell
++import Quickshell.Io
++import qs.services
++
++// NOTE(bongo): the laptop's own keyboard on/off, for resting an external keyboard on top of it
++// (modules/bar/components/LaptopKeyboardChip.qml). Ported from the rune bar.
++//
++// - It only turns the laptop keyboard off while an external keyboard is connected, and turns it
++//   back on by itself when the last external keyboard goes, so you can't end up with none.
++// - Hyprland doesn't report whether a device is enabled, so this keeps track itself: the laptop
++//   keyboard is turned on when the shell starts, and turned off again after a config reload
++//   (which forgets devices set with `hyprctl eval`).
++// - The Legion's keyboard is two devices: the PS/2 one (most keys) and an ITE USB controller
++//   (some Fn keys, plus a pointer half listed as a mouse), all switched together.
++// - `caelestia-shell ipc call laptopKeyboard toggle|on|off`.
++Singleton {
++    id: root
++
++    // Built-in keyboards, by Hyprland device name
++    readonly property var internalMatch: [/^at-translated-set-2-keyboard$/, /^ite-tech\.-inc\.-ite-device\(8176\)-keyboard(-1)?$/]
++    // Devices listed as keyboards that aren't typing keyboards (buttons, hotkey chips, mice)
++    readonly property var notATypingKeyboard: /power button|sleep button|lid switch|video bus|extra buttons|wireless radio|consumer control|system control|mouse|touchpad|headphone|hdmi|ite device/i
++
++    property var internalNames: []
++    property bool external: false // an external keyboard is connected
++    property var externalNames: []
++    property bool laptopOff: false
++
++    function isInternal(name: string): bool {
++        return root.internalMatch.some(re => re.test(name));
++    }
++
++    function parse(text: string): void {
++        let devices;
++        try {
++            devices = JSON.parse(text);
++        } catch (e) {
++            return;
++        }
++        const all = [...(devices.keyboards ?? []), ...(devices.mice ?? [])].map(d => d.name);
++        root.internalNames = [...new Set(all.filter(n => root.isInternal(n)))];
++        // Hyprland's names are dashed ("power-button"); the filter is written with spaces
++        root.externalNames = (devices.keyboards ?? []).map(d => d.name).filter(n => !root.isInternal(n) && !root.notATypingKeyboard.test(n.replace(/-/g, " ")));
++        root.external = root.externalNames.length > 0;
++        if (root.laptopOff && !root.external)
++            root.setLaptop(true);
++    }
++
++    function apply(on: bool): void {
++        for (const name of root.internalNames)
++            Quickshell.execDetached(["hyprctl", "eval", `hl.device({ name = ${JSON.stringify(name)}, enabled = ${on} })`]);
++    }
++
++    function setLaptop(on: bool): void {
++        if (!on && !root.external)
++            return;
++        root.apply(on);
++        root.laptopOff = !on;
++    }
++
++    function toggle(): void {
++        root.setLaptop(root.laptopOff);
++    }
++
++    function refresh(): void {
++        if (!query.running)
++            query.running = true;
++    }
++
++    Component.onCompleted: {
++        // Start from a known state: on
++        startup.running = true;
++    }
++
++    Process {
++        id: startup
++
++        command: ["hyprctl", "devices", "-j"]
++        stdout: StdioCollector {
++            onStreamFinished: {
++                root.parse(text);
++                root.apply(true);
++            }
++        }
++    }
++
++    Process {
++        id: query
++
++        command: ["hyprctl", "devices", "-j"]
++        stdout: StdioCollector {
++            onStreamFinished: root.parse(text)
++        }
++    }
++
++    // Keyboards come and go (Bluetooth ones especially) without an event of their own
++    Timer {
++        interval: 3000
++        running: true
++        repeat: true
++        onTriggered: root.refresh()
++    }
++
++    Connections {
++        function onConfigReloaded(): void {
++            if (root.laptopOff)
++                reapply.restart();
++        }
++
++        target: Hypr
++    }
++
++    Timer {
++        id: reapply
++
++        interval: 300
++        onTriggered: root.apply(false)
++    }
++
++    IpcHandler {
++        function toggle(): void {
++            root.toggle();
++        }
++
++        function on(): void {
++            root.setLaptop(true);
++        }
++
++        function off(): void {
++            root.setLaptop(false);
++        }
++
++        target: "laptopKeyboard"
 +    }
 +}
 diff --git a/shell.qml b/shell.qml
