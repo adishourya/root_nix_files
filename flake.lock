@@ -3,11 +3,11 @@
     "bongobar": {
       "flake": false,
       "locked": {
-        "lastModified": 1796831990,
-        "narHash": "sha256-4jRKkEwNTJ7zSEjdlMilwRhnNTNQh9TEH2q8xhcAK/4=",
+        "lastModified": 1796836521,
+        "narHash": "sha256-dF9g0O8Ch/FRLTCWmNw0z6RbffNPsBfepZ4il9Rrpkg=",
         "ref": "refs/heads/master",
-        "rev": "3ed93634647776318557f1e5b69208dfd9d790f7",
-        "revCount": 3,
+        "rev": "6eaf155ed91fcff2ef9b40c1d589e1950076ba2a",
+        "revCount": 6,
         "type": "git",
         "url": "file:///home/adi/code/bongobar"
       },
