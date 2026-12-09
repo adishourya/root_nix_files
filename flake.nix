@@ -15,10 +15,11 @@
       url = "git+file:///home/adi/code/spotlight";
       flake = false;
     };
-    # ~/code/bongobar: Hyprland's bar, notifications and bongo cats (Rust, drawn on the CPU);
-    # home/bongobar.nix. Replaced the Caelestia shell 2026-12-09.
+    # bongobar (github.com/adishourya/bongobar, worked on in ~/code/bongobar): Hyprland's bar,
+    # notifications, bongo cats and the roaming cat (Rust, drawn on the CPU); home/bongobar.nix.
+    # Replaced the Caelestia shell 2026-12-09. Push bongobar first, then `nix flake update bongobar`.
     bongobar = {
-      url = "git+file:///home/adi/code/bongobar";
+      url = "github:adishourya/bongobar";
       flake = false;
     };
     # loaf, a terminal file manager; home/loaf.nix

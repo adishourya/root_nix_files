@@ -1,7 +1,7 @@
 # root_nix_files
 
-My NixOS setup: **Hyprland** with **bongobar** (`~/code/bongobar`), my own
-bar, and a bongo cat that types along with me. One flake with home-manager, for a Legion Slim 5
+My NixOS setup: **Hyprland** with **[bongobar](https://github.com/adishourya/bongobar)**, my own
+bar, with bongo cats that type along with me and an orange cat that roams the desktop. One flake with home-manager, for a Legion Slim 5
 16ARP9 (RTX 4070, dGPU only).
 
 ## The bar

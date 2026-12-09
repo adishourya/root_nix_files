@@ -1,5 +1,6 @@
-# bongobar, Hyprland's bar (~/code/bongobar, flake input bongobar): workspaces, clock, the bongo
-# cat, Wi-Fi, battery, the notification server and its centre, and the floating critters.
+# bongobar, Hyprland's bar (github.com/adishourya/bongobar, flake input bongobar): workspaces,
+# clock, the bongo cats, Wi-Fi, battery, the notification server and its centre, the floating
+# critters and the roaming cat.
 # hyprland.lua starts it; `bongobar ipc …` talks to the running one (binds.lua).
 { lib, pkgs, inputs, ... }:
 

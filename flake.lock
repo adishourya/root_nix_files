@@ -3,17 +3,17 @@
     "bongobar": {
       "flake": false,
       "locked": {
-        "lastModified": 1796837779,
-        "narHash": "sha256-ZnmoeDWoxYd5FtyFBjsUc8ohjATGQNQKW0BkJz5oafc=",
-        "ref": "refs/heads/master",
-        "rev": "9fafc8f87fe2e27357e35a638f47254312e9d166",
-        "revCount": 7,
-        "type": "git",
-        "url": "file:///home/adi/code/bongobar"
+        "lastModified": 1796839063,
+        "narHash": "sha256-6b3P95Q2L2B0ORReJT1VU6qnkqBquRy6C6eWnBNoetU=",
+        "owner": "adishourya",
+        "repo": "bongobar",
+        "rev": "6f30b371af1de87639b5895ff77ab840f6ce4a35",
+        "type": "github"
       },
       "original": {
-        "type": "git",
-        "url": "file:///home/adi/code/bongobar"
+        "owner": "adishourya",
+        "repo": "bongobar",
+        "type": "github"
       }
     },
     "flake-utils": {
