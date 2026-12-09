@@ -1,9 +1,9 @@
 -- Keybindings, from ~/code/hyprland-rune/hypr/binds.lua (2026-12-05), for Hyprland on NixOS:
 -- the rune bar's launcher became spotlight, media keys use playerctl, and the
 -- rune bar / dunst keys (Super+Y files, Super+N notices) and the window screenshot are left out
--- until the new shell has its own. scripts/ holds volume, mic, keyboard light and
--- screenshots. Volume, mic and brightness show Caelestia's on-screen sliders; osd.sh's
--- notification is left only for the keyboard light, which Caelestia has no slider for.
+-- until the new shell has its own. scripts/ holds volume, mic, brightness, keyboard light and
+-- screenshots; each change shows a notification with a meter (scripts/osd.sh), which bongobar
+-- replaces in place.
 -- Bind descriptions mirror niri's hotkey-overlay titles.
 
 ---------------------
@@ -36,6 +36,9 @@ hl.bind(key("q"),     exec("spotlight toggle calc"),   { desc = "Calculator" })
 hl.bind(key("d"), exec("spotlight toggle dict"),   { desc = "Dictionary" })
 -- hl.bind(key("R"),      exec(menu),                     { desc = "Application Launcher" })
 hl.bind(key("C"),         exec("spotlight toggle clip"),   { desc = "Clipboard History" })
+-- bongobar's notification centre (Esc closes it) and do-not-disturb
+hl.bind(key("N"),         exec("bongobar ipc panel"),      { desc = "Notifications" })
+hl.bind(key("SHIFT + N"), exec("bongobar ipc dnd"),        { desc = "Do Not Disturb" })
 -- hl.bind("CTRL + ALT + Delete", exec(ghostty .. " -e sh -c 'btop || htop || top'"), { desc = "Task Manager" })
 
 
@@ -43,6 +46,8 @@ hl.bind(key("C"),         exec("spotlight toggle clip"),   { desc = "Clipboard H
 ---- SESSION & POWER ---------
 ------------------------------
 
+-- Lock: hypridle hears it and runs hyprlock (hypridle.conf)
+hl.bind(key("Escape"),    exec("loginctl lock-session"), { desc = "Lock Screen" })
 hl.bind(key("SHIFT + E"), exec("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"), { desc = "Quit Hyprland" })
 
 
@@ -51,7 +56,6 @@ hl.bind(key("SHIFT + E"), exec("command -v hyprshutdown >/dev/null 2>&1 && hyprs
 ------------------------------
 
 hl.bind("Print",               exec(scripts .. "/screenshot.sh region"), { desc = "Screenshot: Region" })
-hl.bind(key("SHIFT + P"),      hl.dsp.global("caelestia:screenshot"),    { desc = "Screenshot: Caelestia's tool" })
 hl.bind("CTRL + Print",        exec(scripts .. "/screenshot.sh screen"), { desc = "Screenshot: Full Screen" })
 hl.bind("XF86Launch1",         exec(scripts .. "/screenshot.sh region"), { desc = "Screenshot: Region" })
 hl.bind("CTRL + XF86Launch1",  exec(scripts .. "/screenshot.sh screen"), { desc = "Screenshot: Full Screen" })
@@ -77,10 +81,9 @@ hl.bind("XF86AudioPrev",  exec("playerctl previous"),  { locked = true })
 ---- DISPLAY & MONITORS ------
 ------------------------------
 
--- Through Caelestia, so its on-screen slider shows (it sets the backlight with brightnessctl,
--- through logind, and wouldn't notice a change made any other way).
-hl.bind("XF86MonBrightnessUp",   exec("caelestia-shell ipc call brightness set +5%"), { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessDown", exec("caelestia-shell ipc call brightness set 5%-"), { locked = true, repeating = true })
+-- brightnessctl (through logind, no root), with a meter (scripts/brightness.sh).
+hl.bind("XF86MonBrightnessUp",   exec(scripts .. "/brightness.sh up"),   { locked = true, repeating = true })
+hl.bind("XF86MonBrightnessDown", exec(scripts .. "/brightness.sh down"), { locked = true, repeating = true })
 -- Laptop keyboard light off / back on (scripts/kbd-light.sh, through logind too).
 hl.bind(key("B"),            exec(scripts .. "/kbd-light.sh toggle"), { desc = "Keyboard Light" })
 hl.bind("XF86KbdLightOnOff", exec(scripts .. "/kbd-light.sh toggle"), { locked = true })

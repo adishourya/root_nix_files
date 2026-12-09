@@ -32,7 +32,7 @@ hl.monitor({
     output   = "",
     mode     = "highres",
     position = "auto",
-    scale    = "auto",
+    scale    = 1.33,
 })
 
 
@@ -61,10 +61,12 @@ local menu        = "hyprlauncher"
 --   hl.exec_cmd("waybar & hyprpaper & firefox")
 -- end)
 
--- From Hyprland's default config (~/root_nix_files, modules/hyprland.nix), starting the
--- cykler-caelestia shell (bar, launcher, notifications, wallpaper).
+-- What the session runs (packages in modules/hyprland.nix and home/bongobar.nix). Locking and
+-- idle are hypridle's (a systemd user service, hypridle.conf), which runs hyprlock.
 hl.on("hyprland.start", function ()
-  hl.exec_cmd("caelestia-shell")
+  hl.exec_cmd("bongobar")           -- bar, notifications, bongo cats (~/code/bongobar)
+  hl.exec_cmd("swaybg -m fill -i " .. os.getenv("HOME") .. "/Pictures/Wallpapers/workatation.png")
+  hl.exec_cmd("polkit-agent")       -- password prompts for pkexec and friends
   hl.exec_cmd("spotlight daemon")   -- my launcher, waiting hidden so its keys (binds.lua) open it at once
 end)
 

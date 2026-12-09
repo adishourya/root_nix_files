@@ -1,11 +1,9 @@
 -- The Caelestia look, from its dotfiles (github:caelestia-dots/caelestia, hypr/hyprland/
 -- {general,decoration,group,misc,animations}.lua and variables.lua), 2026-12-05: thin border in
 -- the shell's accent, gaps, rounding, blur, shadow and its animations. Colours come from
--- scheme/current.lua, which the shell writes when the scheme or wallpaper changes;
--- scheme/default.lua (Caelestia's default) stands in until it has.
+-- colours.lua (the grey scheme Caelestia last used, kept when bongobar replaced it 2026-12-09).
 
-local ok, scheme = pcall(require, "scheme.current")
-if not ok then scheme = require("scheme.default") end
+local scheme = require("colours")
 
 local activeBorder   = "rgba(" .. scheme.primary .. "e6)"
 local inactiveBorder = "rgba(" .. scheme.onSurfaceVariant .. "11)"
@@ -17,7 +15,7 @@ hl.config({
 
         gaps_workspaces = 0,
         gaps_in         = 2,
-        gaps_out        = 10,
+        gaps_out        = 8,
         border_size     = 4,
 
         col = {
@@ -27,7 +25,7 @@ hl.config({
     },
 
     decoration = {
-        rounding       = 10,
+        rounding       = 20,
         rounding_power = 2,
 
         blur = {

@@ -11,7 +11,7 @@ local external_connected = monitors.external_connected
 
 -- The built-in panel, as hyprland.lua sets it up (found by name: eDP-1, eDP-2, LVDS-1, …).
 -- `disabled = false` matters: a rule that only sets the mode doesn't bring a disabled output back.
--- Its scale is the one it had before going off (Caelestia's Displays page may have changed it).
+-- Its scale is the one it had before going off (hyprctl may have changed it).
 local scale = 1
 local function panel()
     for _, m in ipairs(hl.get_monitors() or {}) do

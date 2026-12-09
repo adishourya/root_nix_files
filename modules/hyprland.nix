@@ -1,37 +1,24 @@
 # Hyprland (nixpkgs), the session at the GDM login (COSMIC, the other one, was removed the same
 # day), added 2026-12-05: its default config (home/dotfiles/hypr/hyprland.lua, linked in home/dotfiles.nix)
-# with my binds and monitors, starting the cykler-caelestia shell (flake input caelestia).
-# Replaced Umbriel and its rune quickshell bar the same day.
-{ config, inputs, pkgs, ... }:
+# with my binds and monitors. The bar is bongobar (home/bongobar.nix), which replaced the
+# Caelestia shell on 2026-12-09; what else Caelestia did is here: hyprlock + hypridle (lock and
+# idle), swaybg (wallpaper) and polkit-gnome (password prompts). Every one but hyprlock draws on
+# the CPU, so none of them loads the NVIDIA GL driver for the whole session; hyprlock runs only
+# while the screen is locked.
+{ config, pkgs, ... }:
 
 let
-  # the shell, with the caelestia CLI on its PATH; its fonts come with it. Patched with the bongo
-  # cat (patches/caelestia-bongo.patch, made in ~/code/caelestia-bongo, branch bongo): a cat that
-  # bangs the keyboard as you type, floating or docked in the bar with your words per minute.
-  # Being patched, it builds locally; `nix flake update caelestia` may need the patch rebased.
-  caelestia = inputs.caelestia.packages.${pkgs.stdenv.hostPlatform.system}.with-cli.overrideAttrs (o: {
-    patches = (o.patches or [ ]) ++ [ ../patches/caelestia-bongo.patch ];
-  });
-
-  # the cat's key reader (bongo-keys/ in the patch, Rust): key presses and words per minute,
-  # never which key; built from the same patched source
-  bongoSrc = pkgs.applyPatches {
-    name = "caelestia-bongo-src";
-    src = inputs.caelestia;
-    patches = [ ../patches/caelestia-bongo.patch ];
-  };
-  bongo-keys = pkgs.rustPlatform.buildRustPackage {
-    pname = "bongo-keys";
-    version = "0.1.0";
-    src = "${bongoSrc}/bongo-keys";
-    # changes only with bongo-keys/Cargo.lock (its dependencies)
-    cargoHash = "sha256-0ZZvO3x4kYW5kl3LR+S/v/BSKfPZ5TlVw++ddTOdWCg=";
-    meta.mainProgram = "bongo-keys";
-  };
+  # the polkit agent under a short name, for hyprland.lua to start
+  polkit-agent = pkgs.writeShellScriptBin "polkit-agent"
+    "exec ${pkgs.polkit_gnome}/libexec/polkit-gnome-authentication-agent-1";
 in
 {
   # Hyprland, its session file and xdg-desktop-portal-hyprland
   programs.hyprland.enable = true;
+
+  # hyprlock with its PAM entry; it also turns on hypridle, a systemd user service on
+  # graphical-session.target that reads ~/.config/hypr/hypridle.conf
+  programs.hyprlock.enable = true;
 
   # Waking from sleep, the NVIDIA GPU comes back but Hyprland never redraws the panel: the
   # screen stays black while the session runs underneath (2026-12-06). A VT switch fixed it
@@ -58,21 +45,23 @@ in
     '';
 
   environment.systemPackages = [
-    caelestia
+    pkgs.swaybg
+    polkit-agent
     # the media keys (binds.lua)
     pkgs.playerctl
-    # how Caelestia reads and sets the backlight (its brightness slider; binds.lua's keys go
-    # through it); it works through logind, so no root or video group
+    # the backlight keys (hypr/scripts/brightness.sh); it works through logind, so no root or
+    # video group
     pkgs.brightnessctl
-    # what hypr/scripts run: screenshots, their clipboard copy, the keyboard light's pop-up
+    # what hypr/scripts run: screenshots, their clipboard copy, the meters' notifications
     pkgs.grim
     pkgs.slurp
     pkgs.wl-clipboard
     pkgs.libnotify
-    # Files, the shell's file manager (general.apps.explorer in home/dotfiles/caelestia/shell.json);
-    # it stayed when the COSMIC desktop went
     # pkgs.cosmic-files
-    # the bongo cat's key presses (needs the input group, see the host)
-    bongo-keys
+    # COSMIC's Settings for Wi-Fi/networks and Bluetooth, which I preferred to Caelestia's own
+    # (2026-12-07): `cosmic-settings wireless|network|bluetooth` opens a page. It talks to
+    # NetworkManager and BlueZ over D-Bus, so it works outside COSMIC; its desktop entries say
+    # OnlyShowIn=COSMIC, so launchers may hide them.
+    pkgs.cosmic-settings
   ];
 }

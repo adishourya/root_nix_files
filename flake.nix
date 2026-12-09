@@ -15,13 +15,21 @@
       url = "git+file:///home/adi/code/spotlight";
       flake = false;
     };
-    # Hyprland's shell: cykler-caelestia (Caelestia fork, quickshell); modules/hyprland.nix.
-    # Its own nixpkgs and quickshell, as its flake pins them.
-    caelestia.url = "github:cykler01/cykler-caelestia";
+    # ~/code/bongobar: Hyprland's bar, notifications and bongo cats (Rust, drawn on the CPU);
+    # home/bongobar.nix. Replaced the Caelestia shell 2026-12-09.
+    bongobar = {
+      url = "git+file:///home/adi/code/bongobar";
+      flake = false;
+    };
     # loaf, a terminal file manager; home/loaf.nix
     loaf = {
       url = "github:m-uvex/loaf-fm";
       inputs.nixpkgs.follows = "nixpkgs";
+    };
+    # pdfterm, a PDF viewer for Kitty-protocol terminals (Rust, no flake); home/pdfterm.nix
+    pdfterm = {
+      url = "github:jrf/pdfterm";
+      flake = false;
     };
   };
 

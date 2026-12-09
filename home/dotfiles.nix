@@ -28,10 +28,9 @@ in
     "zed".source = link "zed";
     "htop".source = link "htop";
     "uv".source = link "uv";
-    "hypr".source = link "hypr";   # Hyprland: its default config + the caelestia shell
-    # Caelestia's settings (shell.json, written by its settings window too) and its saved monitor
-    # layout; the whole folder, since the shell rewrites the files in place of any link
-    "caelestia".source = link "caelestia";
+    "hypr".source = link "hypr";   # Hyprland, hyprlock and hypridle
+    # bongobar's settings (config.toml); it reloads the moment the file is saved
+    "bongobar".source = link "bongobar";
   };
 
   # NixOS's fontconfig reads ~/.local/share/fonts, not ~/.fonts: point one at the other

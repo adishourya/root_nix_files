@@ -4,8 +4,7 @@
 { pkgs, ... }:
 
 {
-  # power modes (Caelestia's battery menu); drives the Lenovo platform profile (Fn+Q
-  # follows it)
+  # power modes (`powerprofilesctl`); drives the Lenovo platform profile (Fn+Q follows it)
   services.power-profiles-daemon.enable = true;
   services.upower.enable = true;
 

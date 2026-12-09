@@ -4,11 +4,13 @@
 {
   imports = [
     ./packages.nix   # user programs
-    ./dotfiles.nix   # links into home/dotfiles (zsh, editors, terminals, Hyprland, Caelestia), fonts
+    ./dotfiles.nix   # links into home/dotfiles (zsh, editors, terminals, Hyprland), fonts
     ./spotlight.nix  # the launcher (~/code/spotlight)
     ./runeterm.nix   # the terminal's launcher entry (~/.local/bin/runeterm)
     ./git.nix
     ./loaf.nix
+    ./pdfterm.nix  # PDF viewer in the terminal
+    ./bongobar.nix # Hyprland's bar and notifications
   ];
 
   # username and home folder come from users.users.adi (home-manager's NixOS module)
