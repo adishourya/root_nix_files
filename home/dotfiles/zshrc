@@ -3,9 +3,6 @@
 # Plain zsh, no framework. Plugins come from nixpkgs through home-manager, which writes
 # ~/.config/zsh-nix/plugins.zsh (see home/dotfiles.nix). The prompt is in ~/.config/zsh/prompt.zsh.
 
-# >>> lig pre >>>
-[[ -x $HOME/.local/bin/lig ]] && eval "$("$HOME/.local/bin/lig" init zsh pre)"
-# <<< lig pre <<<
 
 # ---- path -------------------------------------------------------------------
 # Personal dirs first, then whatever NixOS set up (system, per-user profile, wrappers).
@@ -161,9 +158,6 @@ reveal() {
 # ---- local, untracked additions ---------------------------------------------
 [[ -r $HOME/.zshrc.local ]] && source $HOME/.zshrc.local
 
-# >>> lig post >>>
-[[ -x $HOME/.local/bin/lig ]] && eval "$("$HOME/.local/bin/lig" init zsh post)"
-# <<< lig post <<<
 
 # ---- plugins (last: syntax highlighting must wrap every widget above) -------
 # autosuggestions: grey hint from history, → or ctrl-e accepts, alt-f takes one word

@@ -139,6 +139,7 @@ cursor-style   = bar
 
 # 0 hides it (for a shader that draws its own).
 cursor-opacity = 1
+# background-opacity=0.1
 
 # Glide between cells instead of jumping; long jumps, like a paste, still
 # jump. Alt+P, "Smooth cursor on or off" switches it.

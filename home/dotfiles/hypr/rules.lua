@@ -79,8 +79,8 @@ hl.window_rule({
 ---------------------------
 ---- WORKSPACE RULES ------
 ---------------------------
--- Workspaces 1–5 live on the external monitor, whichever one is plugged in, and 6–10 on the
--- laptop screen. Nothing is tied to a particular monitor: each time a monitor is added or
+-- Workspaces 1–5 live on the laptop,and 6–10 on the
+-- monitor screen, whichever is plugged in. Nothing is tied to a particular monitor: each time a monitor is added or
 -- removed (and on every config load) the rules are rewritten for what's connected, and
 -- existing workspaces are moved where they belong. With no external monitor, all ten are
 -- on the laptop.
@@ -101,7 +101,8 @@ local function external_monitor()
 end
 
 local function home_of(i, external)
-    if i <= 5 and external then return external.name end
+    -- [6,0] -> monitor and [1,5] -> laptop
+    if i >= 6 and external then return external.name end
     return laptop
 end
 
@@ -116,7 +117,7 @@ local function arrange_workspaces()
         hl.workspace_rule({
             workspace = tostring(i),
             monitor   = home_of(i, external),
-            default   = (i == 1 and external ~= nil) or i == 6,
+            default   = (i == 6 and external ~= nil) or i == 1,
         })
     end
 
