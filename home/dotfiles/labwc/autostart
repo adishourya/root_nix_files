@@ -1,0 +1,31 @@
+# Run by labwc (sh) once it's up, with the environment file's variables. The same programs as the
+# Hyprland session (hypr/hyprland.lua); packages in modules/labwc.nix and modules/hyprland.nix.
+
+# Every monitor at its highest resolution and the highest refresh rate at it, scale 4/3, as
+# hyprland.lua sets them ("highres"); labwc has no output settings of its own. Others go to the
+# right of the panel. First, so everything below starts at the right scale.
+x=0
+for o in $(wlr-randr --json | jq -r 'sort_by(.name | startswith("eDP") | not) | .[].name'); do
+    mode=$(wlr-randr --json | jq -r --arg o "$o" '.[] | select(.name == $o) | .modes
+        | max_by([.width * .height, .refresh])
+        | "\(.width)x\(.height)" + (if .refresh > 0 then "@\(.refresh)Hz" else "" end)')
+    wlr-randr --output "$o" --mode "$mode" >/dev/null 2>&1
+    wlr-randr --output "$o" --scale 1.333333 --pos "$x,0" >/dev/null 2>&1
+    x=$((x + ${mode%%x*} * 3 / 4))
+done
+
+bongobar >/dev/null 2>&1 &          # bar, notifications, bongo cats, the roaming cat
+swaybg -m fill -i ~/Pictures/Wallpapers/workatation.png >/dev/null 2>&1 &
+polkit-agent >/dev/null 2>&1 &      # password prompts for pkexec and friends
+spotlight daemon >/dev/null 2>&1 &  # the launcher, waiting hidden for its keys (rc.xml)
+
+# Idle and lock, as hypridle does under Hyprland (hypr/hypridle.conf): lock after 5 minutes,
+# panel off a minute later, lock before sleep. `loginctl lock-session` (Super+Escape) reaches
+# swayidle's lock, which runs hyprlock. After a wake the panel is turned off and on again: under
+# Hyprland the NVIDIA GPU left it black until that (modules/hyprland.nix).
+swayidle -w \
+    timeout 300 'loginctl lock-session' \
+    timeout 360 'wlopm --off "*"' resume 'wlopm --on "*"' \
+    lock 'pidof hyprlock || hyprlock' \
+    before-sleep 'loginctl lock-session' \
+    after-resume 'sleep 2; wlopm --off "*"; sleep 1; wlopm --on "*"' >/dev/null 2>&1 &

@@ -1,0 +1,197 @@
+<?xml version="1.0"?>
+<!--
+  labwc, the other session at the GDM login (modules/labwc.nix), set up like the Hyprland one
+  (hypr/*.lua): the same keys where labwc has the action, the same programs (autostart), the
+  same greys (the "bongo" theme, home/dotfiles/labwc-theme), but with titlebars. Every window floats here; Super+Shift+H/J/K/L
+  snaps it to a half or a quarter of the screen. Reference: labwc-config(5), labwc-actions(5),
+  /run/current-system/sw/share/doc/labwc/rc.xml.all. Apply after editing: `labwc -r`.
+
+  Left out, with no labwc equivalent: dwindle's pseudo-tiling and split (Super+P, Super+W), the
+  three-finger workspace swipe, and lid.lua's panel-off while docked.
+-->
+<labwc_config>
+
+  <core>
+    <decoration>server</decoration>
+    <gap>8</gap>
+  </core>
+
+  <placement>
+    <policy>automatic</policy>
+  </placement>
+
+  <theme>
+    <!-- labwc-theme/labwc: the greys, no border, the button icons -->
+    <name>bongo</name>
+    <titlebar>
+      <layout>icon:iconify,max,close</layout>
+      <showTitle>yes</showTitle>
+    </titlebar>
+    <cornerRadius>12</cornerRadius>
+    <keepBorder>yes</keepBorder>
+    <dropShadows>yes</dropShadows>
+    <font place="ActiveWindow"><name>Martian Grotesk</name><size>10</size><weight>bold</weight></font>
+    <font place="InactiveWindow"><name>Martian Grotesk</name><size>10</size><weight>bold</weight></font>
+    <font place="MenuItem"><name>Martian Grotesk</name><size>10</size></font>
+    <font place="MenuHeader"><name>Martian Grotesk</name><size>10</size><weight>bold</weight></font>
+    <font place="OnScreenDisplay"><name>Martian Grotesk</name><size>10</size></font>
+  </theme>
+
+  <!-- 1–10 like Hyprland's; named by number, so bongobar's strip numbers them the same.
+       No pop-up on switching: the bar shows it. -->
+  <desktops>
+    <popupTime>0</popupTime>
+    <names>
+      <name>1</name>
+      <name>2</name>
+      <name>3</name>
+      <name>4</name>
+      <name>5</name>
+      <name>6</name>
+      <name>7</name>
+      <name>8</name>
+      <name>9</name>
+      <name>10</name>
+    </names>
+  </desktops>
+
+  <!-- focus follows clicks, not the pointer (Hyprland's follow_mouse = 0) -->
+  <focus>
+    <followMouse>no</followMouse>
+  </focus>
+
+  <keyboard>
+    <!-- labwc's own: Alt+Tab, Super+arrows snap, Alt+Space the window menu, … -->
+    <default />
+    <layoutScope>global</layoutScope>
+
+    <!-- apps and launchers: spotlight (~/code/spotlight) -->
+    <keybind key="W-Return"><action name="Execute" command="~/.local/bin/runeterm" /></keybind>
+    <keybind key="W-a"><action name="Execute" command="spotlight toggle apps" /></keybind>
+    <keybind key="W-t"><action name="Execute" command="spotlight toggle files" /></keybind>
+    <keybind key="W-q"><action name="Execute" command="spotlight toggle calc" /></keybind>
+    <keybind key="W-d"><action name="Execute" command="spotlight toggle dict" /></keybind>
+    <keybind key="W-c"><action name="Execute" command="spotlight toggle clip" /></keybind>
+
+    <!-- bongobar's notification centre, and do-not-disturb -->
+    <keybind key="W-n"><action name="Execute" command="bongobar ipc panel" /></keybind>
+    <keybind key="W-S-n"><action name="Execute" command="bongobar ipc dnd" /></keybind>
+
+    <!-- session: lock (swayidle runs hyprlock, autostart), quit -->
+    <keybind key="W-Escape"><action name="Execute" command="loginctl lock-session" /></keybind>
+    <keybind key="W-S-e"><action name="Exit" /></keybind>
+
+    <!-- screenshots -->
+    <keybind key="Print"><action name="Execute" command="~/.config/hypr/scripts/screenshot.sh region" /></keybind>
+    <keybind key="C-Print"><action name="Execute" command="~/.config/hypr/scripts/screenshot.sh screen" /></keybind>
+    <keybind key="XF86Launch1"><action name="Execute" command="~/.config/hypr/scripts/screenshot.sh region" /></keybind>
+    <keybind key="C-XF86Launch1"><action name="Execute" command="~/.config/hypr/scripts/screenshot.sh screen" /></keybind>
+
+    <!-- audio and media, also while locked; each shows a meter (scripts/osd.sh) -->
+    <keybind key="XF86AudioRaiseVolume" allowWhenLocked="yes"><action name="Execute" command="~/.config/hypr/scripts/volume.sh up" /></keybind>
+    <keybind key="XF86AudioLowerVolume" allowWhenLocked="yes"><action name="Execute" command="~/.config/hypr/scripts/volume.sh down" /></keybind>
+    <keybind key="XF86AudioMute" allowWhenLocked="yes"><action name="Execute" command="~/.config/hypr/scripts/volume.sh mute" /></keybind>
+    <keybind key="XF86AudioMicMute" allowWhenLocked="yes"><action name="Execute" command="~/.config/hypr/scripts/mic.sh mute" /></keybind>
+    <keybind key="XF86AudioPlay" allowWhenLocked="yes"><action name="Execute" command="playerctl play-pause" /></keybind>
+    <keybind key="XF86AudioPause" allowWhenLocked="yes"><action name="Execute" command="playerctl play-pause" /></keybind>
+    <keybind key="XF86AudioNext" allowWhenLocked="yes"><action name="Execute" command="playerctl next" /></keybind>
+    <keybind key="XF86AudioPrev" allowWhenLocked="yes"><action name="Execute" command="playerctl previous" /></keybind>
+
+    <!-- backlight and keyboard light -->
+    <keybind key="XF86MonBrightnessUp" allowWhenLocked="yes"><action name="Execute" command="~/.config/hypr/scripts/brightness.sh up" /></keybind>
+    <keybind key="XF86MonBrightnessDown" allowWhenLocked="yes"><action name="Execute" command="~/.config/hypr/scripts/brightness.sh down" /></keybind>
+    <keybind key="W-b"><action name="Execute" command="~/.config/hypr/scripts/kbd-light.sh toggle" /></keybind>
+    <keybind key="XF86KbdLightOnOff" allowWhenLocked="yes"><action name="Execute" command="~/.config/hypr/scripts/kbd-light.sh toggle" /></keybind>
+
+    <!-- monitors: focus the one to that side -->
+    <keybind key="W-C-h"><action name="FocusOutput" direction="left" /></keybind>
+    <keybind key="W-C-j"><action name="FocusOutput" direction="down" /></keybind>
+    <keybind key="W-C-k"><action name="FocusOutput" direction="up" /></keybind>
+    <keybind key="W-C-l"><action name="FocusOutput" direction="right" /></keybind>
+
+    <!-- windows -->
+    <keybind key="W-x"><action name="Close" /></keybind>
+    <keybind key="W-f"><action name="ToggleFullscreen" /></keybind>
+    <keybind key="W-S-f"><action name="ToggleMaximize" /></keybind>
+    <!-- Hyprland's toggle-floating: every window floats here, so this keeps one on top -->
+    <keybind key="W-S-t"><action name="ToggleAlwaysOnTop" /></keybind>
+    <!-- focus: labwc has no focus by direction, so H/K and J/L step back and forth through
+         the windows on this workspace, without the switcher -->
+    <keybind key="W-h"><action name="PreviousWindowImmediate" /></keybind>
+    <keybind key="W-k"><action name="PreviousWindowImmediate" /></keybind>
+    <keybind key="W-j"><action name="NextWindowImmediate" /></keybind>
+    <keybind key="W-l"><action name="NextWindowImmediate" /></keybind>
+    <!-- move: snap to that half of the screen; twice in a row combines into a quarter
+         (Super+Shift+H then Super+Shift+K: top-left) -->
+    <keybind key="W-S-h"><action name="SnapToEdge" direction="left" combine="yes" /></keybind>
+    <keybind key="W-S-j"><action name="SnapToEdge" direction="down" combine="yes" /></keybind>
+    <keybind key="W-S-k"><action name="SnapToEdge" direction="up" combine="yes" /></keybind>
+    <keybind key="W-S-l"><action name="SnapToEdge" direction="right" combine="yes" /></keybind>
+    <!-- to the monitor beside -->
+    <keybind key="W-C-S-h"><action name="MoveToOutput" direction="left" /></keybind>
+    <keybind key="W-C-S-l"><action name="MoveToOutput" direction="right" /></keybind>
+
+    <!-- workspaces 1–10 (Super+0 is 10); with Shift the window goes there, and so do you -->
+    <keybind key="W-1"><action name="GoToDesktop" to="1" /></keybind>
+    <keybind key="W-S-1"><action name="SendToDesktop" to="1" follow="yes" /></keybind>
+    <keybind key="W-2"><action name="GoToDesktop" to="2" /></keybind>
+    <keybind key="W-S-2"><action name="SendToDesktop" to="2" follow="yes" /></keybind>
+    <keybind key="W-3"><action name="GoToDesktop" to="3" /></keybind>
+    <keybind key="W-S-3"><action name="SendToDesktop" to="3" follow="yes" /></keybind>
+    <keybind key="W-4"><action name="GoToDesktop" to="4" /></keybind>
+    <keybind key="W-S-4"><action name="SendToDesktop" to="4" follow="yes" /></keybind>
+    <keybind key="W-5"><action name="GoToDesktop" to="5" /></keybind>
+    <keybind key="W-S-5"><action name="SendToDesktop" to="5" follow="yes" /></keybind>
+    <keybind key="W-6"><action name="GoToDesktop" to="6" /></keybind>
+    <keybind key="W-S-6"><action name="SendToDesktop" to="6" follow="yes" /></keybind>
+    <keybind key="W-7"><action name="GoToDesktop" to="7" /></keybind>
+    <keybind key="W-S-7"><action name="SendToDesktop" to="7" follow="yes" /></keybind>
+    <keybind key="W-8"><action name="GoToDesktop" to="8" /></keybind>
+    <keybind key="W-S-8"><action name="SendToDesktop" to="8" follow="yes" /></keybind>
+    <keybind key="W-9"><action name="GoToDesktop" to="9" /></keybind>
+    <keybind key="W-S-9"><action name="SendToDesktop" to="9" follow="yes" /></keybind>
+    <keybind key="W-0"><action name="GoToDesktop" to="10" /></keybind>
+    <keybind key="W-S-0"><action name="SendToDesktop" to="10" follow="yes" /></keybind>
+  </keyboard>
+
+  <mouse>
+    <default />
+    <!-- Super+drag moves, Super+right-drag resizes; Super+scroll changes workspace -->
+    <context name="Frame">
+      <mousebind button="W-Left" action="Drag"><action name="Move" /></mousebind>
+      <mousebind button="W-Right" action="Drag"><action name="Resize" /></mousebind>
+      <mousebind direction="W-Down" action="Scroll"><action name="GoToDesktop" to="right" wrap="no" /></mousebind>
+      <mousebind direction="W-Up" action="Scroll"><action name="GoToDesktop" to="left" wrap="no" /></mousebind>
+    </context>
+  </mouse>
+
+  <libinput>
+    <device category="touchpad">
+      <naturalScroll>yes</naturalScroll>
+      <tap>yes</tap>
+    </device>
+  </libinput>
+
+  <windowRules>
+    <!-- a titlebar on every window, also on apps that draw their own (GTK, Firefox, Electron):
+         labwc's then takes over -->
+    <windowRule identifier="*" serverDecoration="yes" />
+
+    <!-- from hypr/rules.lua -->
+    <!-- Firefox picture-in-picture: on top, on every workspace, in the bottom-right corner -->
+    <windowRule identifier="firefox" title="Picture-in-Picture">
+      <action name="ToggleAlwaysOnTop" />
+      <action name="ToggleOmnipresent" />
+      <action name="ResizeTo" width="640" height="360" />
+      <action name="MoveToEdge" direction="right" snapWindows="no" />
+      <action name="MoveToEdge" direction="down" snapWindows="no" />
+    </windowRule>
+    <!-- Ghostty opens maximized -->
+    <windowRule identifier="com.mitchellh.ghostty">
+      <action name="Maximize" />
+    </windowRule>
+    <!-- Steam's notification toasts don't take focus -->
+    <windowRule identifier="steam" title="notificationtoasts_*_desktop" ignoreFocusRequest="yes" />
+  </windowRules>
+
+</labwc_config>

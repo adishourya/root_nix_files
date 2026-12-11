@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- labwc's menu on the desktop (right or left click on the wallpaper), labwc-menu(5) -->
+<openbox_menu>
+  <menu id="root-menu" label="">
+    <item label="Terminal"><action name="Execute" command="~/.local/bin/runeterm" /></item>
+    <item label="Apps"><action name="Execute" command="spotlight toggle apps" /></item>
+    <item label="Firefox"><action name="Execute" command="firefox" /></item>
+    <separator />
+    <menu id="client-list-combined-menu" />
+    <separator />
+    <item label="Notifications"><action name="Execute" command="bongobar ipc panel" /></item>
+    <item label="Wi-Fi"><action name="Execute" command="cosmic-settings wireless" /></item>
+    <item label="Bluetooth"><action name="Execute" command="cosmic-settings bluetooth" /></item>
+    <separator />
+    <item label="Reload config"><action name="Reconfigure" /></item>
+    <item label="Lock"><action name="Execute" command="loginctl lock-session" /></item>
+    <item label="Log out"><action name="Exit" /></item>
+  </menu>
+</openbox_menu>

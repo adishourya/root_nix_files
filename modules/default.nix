@@ -10,6 +10,7 @@
     ./desktop.nix   # audio, Bluetooth, power, printing, keyring, portals, fonts
     ./gdm.nix       # login screen with the workation picture
     ./hyprland.nix  # Hyprland session, lock, idle, wallpaper, polkit (the bar: home/bongobar.nix)
+    ./labwc.nix     # labwc session, the other one at the login: titlebars, same keys and bar
     ./scripts.nix   # gens
   ];
 }

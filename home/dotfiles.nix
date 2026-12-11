@@ -29,9 +29,13 @@ in
     "htop".source = link "htop";
     "uv".source = link "uv";
     "hypr".source = link "hypr";   # Hyprland, hyprlock and hypridle
+    "labwc".source = link "labwc"; # labwc: keys, theme, autostart (modules/labwc.nix)
     # bongobar's settings (config.toml); it reloads the moment the file is saved
     "bongobar".source = link "bongobar";
   };
+
+  # labwc's theme, "bongo" (rc.xml): colours and titlebar buttons
+  xdg.dataFile."themes/bongo".source = link "labwc-theme";
 
   # NixOS's fontconfig reads ~/.local/share/fonts, not ~/.fonts: point one at the other
   # (Martian Mono VF and the other fonts copied over from Arch live in ~/.fonts)

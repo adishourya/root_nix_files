@@ -1,0 +1,19 @@
+# labwc's environment (labwc-config(5)): read before autostart and on every reconfigure. No shell
+# here: one VAR=value per line, $VAR and ~ expanded; no FOO=$FOO:bar (it'd grow on each reload).
+# The same as the Hyprland session's (hypr/hyprland.lua).
+
+# bongobar takes its workspaces from ext-workspace-v1 when this doesn't say Hyprland; the portal
+# config picks xdg-desktop-portal-wlr for "wlroots"
+XDG_CURRENT_DESKTOP=labwc:wlroots
+
+XCURSOR_SIZE=24
+
+# native Wayland, so apps scale sharply instead of being upscaled through XWayland
+ELECTRON_OZONE_PLATFORM_HINT=auto
+QT_QPA_PLATFORM=wayland;xcb
+QT_AUTO_SCREEN_SCALE_FACTOR=1
+GDK_BACKEND=wayland,x11,*
+SDL_VIDEODRIVER=wayland
+
+# If the pointer ever goes missing or flickers on the NVIDIA GPU:
+# WLR_NO_HARDWARE_CURSORS=1

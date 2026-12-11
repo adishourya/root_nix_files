@@ -1,0 +1,52 @@
+# "bongo", labwc's theme (labwc-theme(5); rc.xml picks it, home/dotfiles.nix links this folder to
+# ~/.local/share/themes/bongo): the greys of bongobar and the Hyprland borders
+# (hypr/colours.lua), a dark titlebar and no border. The buttons are the SVGs beside this file:
+# line icons, light on the focused window and dim on the rest, on a soft disc under the pointer
+# (close's is red). The titlebar font is in rc.xml.
+
+border.width: 0
+window.active.border.color: #c7c7c7
+window.inactive.border.color: #2a2a2a
+
+window.titlebar.padding.width: 8
+window.titlebar.padding.height: 5
+window.active.title.bg.color: #242424
+window.inactive.title.bg.color: #1a1a1a
+window.active.label.text.color: #e6e6e6
+window.inactive.label.text.color: #767676
+window.label.text.justify: center
+
+window.button.width: 26
+window.button.height: 26
+window.button.spacing: 4
+# the hover discs are in the icons themselves
+window.button.hover.bg.color: #00000000
+window.active.button.unpressed.image.color: #c7c7c7
+window.inactive.button.unpressed.image.color: #5f5f5f
+
+window.active.shadow.size: 30
+window.inactive.shadow.size: 18
+window.active.shadow.color: #00000070
+window.inactive.shadow.color: #00000040
+
+menu.border.width: 1
+menu.border.color: #404040
+menu.items.bg.color: #1a1a1a
+menu.items.text.color: #e6e6e6
+menu.items.active.bg.color: #404040
+menu.items.active.text.color: #ffffff
+menu.items.padding.x: 10
+menu.items.padding.y: 6
+menu.separator.color: #404040
+menu.title.bg.color: #242424
+menu.title.text.color: #c7c7c7
+
+osd.bg.color: #1a1a1a
+osd.border.color: #404040
+osd.label.text.color: #e6e6e6
+osd.window-switcher.style-classic.item.active.border.color: #c7c7c7
+osd.window-switcher.style-classic.item.active.bg.color: #333333
+osd.window-switcher.preview.border.color: #c7c7c7
+
+snapping.overlay.region.bg.color: #c7c7c733
+snapping.overlay.edge.bg.color: #c7c7c733
