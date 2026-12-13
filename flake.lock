@@ -3,11 +3,11 @@
     "bongobar": {
       "flake": false,
       "locked": {
-        "lastModified": 1797164368,
-        "narHash": "sha256-3LipNpk+k5rk330Q8Cc7s0XAudFSizGZkVmYCnSPajw=",
+        "lastModified": 1797168280,
+        "narHash": "sha256-5iPK1mQY6jkyk3FtN8yLZoKowwH7yKZvhS43zwMOYek=",
         "owner": "adishourya",
         "repo": "bongobar",
-        "rev": "8afe52ecc2cfe2d453351cda04775209340fc03f",
+        "rev": "84e0c902a9040eac41c84e691496fa11b9a3cbe0",
         "type": "github"
       },
       "original": {
