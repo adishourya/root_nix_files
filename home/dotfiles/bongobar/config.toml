@@ -16,7 +16,7 @@ padding = 8             # from the screen edges to the first and last item
 text_size = 12          # battery %, hover details
 # a band in the bar's colour along the other screen edges, rounded on the inside
 frame = true
-frame_width = 8
+frame_width = 12
 frame_radius = 20
 
 [layout]
@@ -54,35 +54,34 @@ date_on_hover = true
 # colour = "#e5e5e5"        # default: colours.text
 
 [workspaces]
-# A starting point for what the slots show; the keys below change any part of it:
-#   "numbers"  numbers, the active one on an accent pill
-#   "dots"     a dot for the active and busy ones, a ring for empty ones
-#   "dashes"   a long accent dash for the active one, dashes for busy ones, dots for empty ones
-#   "nixos"    the NixOS logo for the active one, numbers for busy ones, dots for empty ones
-#   "pacman"   Pac-Man for the active one (he chomps as you type), ghosts for busy ones, pellets
-#              for empty ones
-style = "dashes"
-icon_size = 16          # shapes and pictures
-
-# What each slot shows: "number", "dot", "ring", "pellet", "pacman", "ghost", "nixos",
-# "nixos-mono" (the logo in the slot's colour), "none", any text ("●", "★", a Nerd Font glyph),
-# or the path of an .svg or .png
-# active_icon   = "number"
-# occupied_icon = "number"  # has windows
-# empty_icon    = "number"
-pill = false              # the pill behind the active one
-# icon_font = "Symbols Nerd Font"   # for text icons the main font doesn't have
-#
 shown = 10              # always shown; higher ones appear while in use
-slot_width = 24
-active_width = 36
-size = 16
+spacing = 14            # added to each slot's length: the room between neighbours
+animate = 160           # milliseconds a slot takes to change its look; 0: at once
+# hover = "#202020"     # the pill behind the hovered slot, "none" for none; default: colours.pill
 
-active      = "#c7c7c7"   # the active pill; default: colours.accent
-# active_text = "#404040"   # the active one's icon; default: colours.on_accent on a pill,
-#                           #   colours.accent without (pacman: yellow)
-# occupied    = "#e5e5e5"   # has windows; default: colours.text
-# empty       = "#767676"   # default: colours.text_faint
+# Each state is a rounded rectangle with a label over it (`bongobar --default-config` lists every
+# key and some looks to copy: dots, numbers on a pill, Pac-Man, NixOS):
+#   length, thickness   along and across the bar
+#   radius              corners (99: fully round); outline: 0 filled, else a ring this thick
+#   colour              "none": no shape; label: "", "number", text, "pacman", "ghost", "nixos", a file
+
+[workspaces.active]         # a long accent dash
+length = 20
+thickness = 4
+radius = 99
+# colour = "#88c0d0"        # default: colours.accent
+
+[workspaces.occupied]       # has windows: a short dash
+length = 11
+thickness = 4
+radius = 99
+# colour = "#e5e5e5"        # default: colours.text
+
+[workspaces.empty]          # a dot
+length = 4
+thickness = 4
+radius = 99
+# colour = "#767676"        # default: colours.text_faint
 
 [battery]
 low_at = 30             # percent, on battery, at or below which it turns `low`
