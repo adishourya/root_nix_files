@@ -14,6 +14,10 @@ position = "top"        # "top", "bottom", "left" or "right"
 # width = 44            # thickness on the left or right
 padding = 8             # from the screen edges to the first and last item
 text_size = 12          # battery %, hover details
+# a band in the bar's colour along the other screen edges, rounded on the inside
+frame = true
+frame_width = 8
+frame_radius = 20
 
 [layout]
 # What sits where, in order, from: workspaces, clock, critters, wifi, battery, notifications.
