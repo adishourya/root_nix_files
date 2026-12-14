@@ -30,7 +30,7 @@ frame_radius = 20
 #
 left = ["notifications","workspaces"]
 centre = ["clock"]
-right = ["critters", "wifi", "battery"]
+right = ["critters", "laptop_keyboard", "wifi", "battery"]
 
 gap = 5                 # extra space between neighbouring items
 
