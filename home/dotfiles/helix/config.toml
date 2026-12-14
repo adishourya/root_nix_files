@@ -16,6 +16,7 @@ shade-comment-rows=false # default true
 continue-comments=true # default true
 # gutters = ["diff","line-numbers","spacer","diagnostics","spacer"]
 gutters = ["diff","line-numbers","spacer"] # hate when the gutter gets really big
+# gutters = ["diff","spacer"] # hate when the gutter gets really big
 # gutters = ["diff","diagnostics","line-numbers","spacer"] # hate when the gutter gets really big
 auto-completion=true
 path-completion=true
@@ -33,7 +34,8 @@ atomic-save=true # keep this true
 trim-final-newlines=false # default false
 trim-trailing-whitespace=true # default false
 color-modes = true
-enable-diagnostics = false #default true
+enable-diagnostics = true #default true (underlines, scrollbar markers, statusline counts)
+enable-diagnostics-messages = false # default true; -,d toggles the message text
 # popup-border = "all"
 end-of-line-diagnostics = "disable"
 # inline-diagnostics.cursor-line = "disable"
@@ -119,7 +121,7 @@ v = ":vsplit"
 h = ":hsplit"
 c = {o =":config-open", r = ":config-reload"}
 g = [":vsplit-new", ":insert-output lazygit", ":buffer-close!", ":redraw"]
-d = [":toggle-option enable-diagnostics"]
+d = [":toggle-option enable-diagnostics-messages"]
 
 # notebooks (.ipynb and # %% cells)
 [keys.normal."-".n]
@@ -133,6 +135,20 @@ c = "notebook_clear_outputs"
 q = ":kernel-shutdown"
 j = "goto_next_cell"
 k = "goto_prev_cell"
+
+[keys.normal.space]
+z = ":zen" # centered, dimmed focus mode
+
+[editor.zen]
+  width = 80   # width of the centered column
+  dim = true    # dim everything outsid
+
+[editor.completion-menu]
+keys = "vscode"      # first item highlighted, Enter accepts, Tab/S-Tab cycle ("helix" for the old keys)
+icons = "nerd-font"  # or "letters" / "none"
+# ghost-text = true  # grey rest of the highlighted item after the cursor
+# detail = true      # type/signature after the label
+# max-width = 60
 
 [keys.insert]
 "C-tab" = ["completion"]
@@ -177,3 +193,10 @@ timeout=1000 # ms since the last edit (default 3000)
 images = "always"
 # below 1.0 draws LaTeX outputs smaller than the terminal text
 latex-scale = 0.6
+
+# Resolve the live Wayland socket on every call (survives Hyprland restarts).
+[editor.clipboard-provider.custom]
+yank = { command = "wl-live", args = ["wl-paste", "--no-newline"] }
+paste = { command = "wl-live", args = ["wl-copy", "--type", "text/plain"] }
+yank-primary = { command = "wl-live", args = ["wl-paste", "--no-newline", "--primary"] }
+paste-primary = { command = "wl-live", args = ["wl-copy", "--type", "text/plain", "--primary"] }

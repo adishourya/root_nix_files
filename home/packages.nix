@@ -33,7 +33,7 @@
     pkg-config
     gcc-arm-embedded
     blueprint-compiler
-    rustup
+    # rustup: in rust.nix, with its toolchain setup
     zig
     nodejs
     uv

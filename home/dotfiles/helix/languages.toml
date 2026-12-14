@@ -133,3 +133,9 @@ userDictPath = "/home/adi/.config/harper/dict.txt"
 
 [language-server.harper-ls.config.harper-ls.linters]
 SentenceCapitalization = false
+
+# Stable's rust-analyzer for every project, also those pinning an older toolchain without the
+# component (cargo still uses the project's toolchain). rust.nix installs it.
+[language-server.rust-analyzer]
+command = "rustup"
+args = ["run", "stable", "rust-analyzer"]

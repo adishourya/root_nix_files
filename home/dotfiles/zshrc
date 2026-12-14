@@ -155,6 +155,18 @@ reveal() {
     && rm -f "$enc" && echo "🔓 $enc -> $out"
 }
 
+# ---- wayland socket ---------------------------------------------------------
+# After a Hyprland restart the socket name changes (wayland-0 -> wayland-1) and old
+# shells keep the stale WAYLAND_DISPLAY. Before each prompt, if the socket is gone,
+# take the current value from the systemd user env (Hyprland keeps it updated).
+autoload -Uz add-zsh-hook
+_refresh_wayland_display() {
+  [[ -n $WAYLAND_DISPLAY && -S ${XDG_RUNTIME_DIR:-/run/user/$UID}/$WAYLAND_DISPLAY ]] && return
+  local wd=${${(M)${(f)"$(systemctl --user show-environment 2>/dev/null)"}:#WAYLAND_DISPLAY=*}#WAYLAND_DISPLAY=}
+  [[ -n $wd ]] && export WAYLAND_DISPLAY=$wd
+}
+add-zsh-hook precmd _refresh_wayland_display
+
 # ---- local, untracked additions ---------------------------------------------
 [[ -r $HOME/.zshrc.local ]] && source $HOME/.zshrc.local
 
@@ -163,3 +175,6 @@ reveal() {
 # autosuggestions: grey hint from history, → or ctrl-e accepts, alt-f takes one word
 [[ -r $HOME/.config/zsh-nix/plugins.zsh ]] && source $HOME/.config/zsh-nix/plugins.zsh
 
+
+# opencode
+export PATH=/home/adi/.opencode/bin:$PATH

@@ -8,6 +8,7 @@
     ./spotlight.nix  # the launcher (~/code/spotlight)
     ./runeterm.nix   # the terminal's launcher entry (~/.local/bin/runeterm)
     ./git.nix
+    ./rust.nix     # rustup, its default toolchain and rust-analyzer
     ./loaf.nix
     ./pdfterm.nix  # PDF viewer in the terminal
     ./bongobar.nix # Hyprland's bar and notifications
