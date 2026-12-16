@@ -92,11 +92,10 @@ plugged  = "#a3be8c"      # on power but not charging (full); default: colours.t
 low      = "#bf616a"      # default: colours.urgent
 
 [critters]
-bar_size = 36         # width of a critter docked in the bar
+bar_size = 36         # width of a tabby docked in the bar
 show_wpm = true
-# keyboard = true         # a keyboard to bang on; the key under the paw lights up
-# keyboard_colour = "#3a3a3c"
-key_lit = "#fc9aa4"
+slam_wpm = 25           # from this typing speed the paws slam and bang instead of tapping
+nap_after = 20          # seconds without a key press before it falls asleep
 
 [notifications]
 position = "left"      # or "left": where toasts and the panel appear
@@ -104,11 +103,3 @@ timeout = 8             # seconds, when the sender doesn't say
 max_toasts = 3
 toast_width = 360
 centre_width = 380
-
-[cat]
-# The orange cat over your windows. `bongobar ipc cat hide|show|toggle|wake`.
-enabled = true
-size = 220              # width of its picture
-speed = 260             # running, pixels a second
-sleepiness = 0.8        # 0 to 1: how long it naps (20 s up to about 4 min)
-chase = 0.1             # 0 to 1: how often it goes after the pointer on waking
