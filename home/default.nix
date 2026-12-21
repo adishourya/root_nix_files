@@ -12,6 +12,7 @@
     ./loaf.nix
     ./pdfterm.nix  # PDF viewer in the terminal
     ./bongobar.nix # Hyprland's bar and notifications
+    ./claude-launch.nix # the home screen `claude` opens
     ./launcher-entries.nix # Piantor Remap/Typing, COSMIC Settings
   ];
 

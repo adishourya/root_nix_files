@@ -22,6 +22,14 @@
       url = "github:adishourya/bongobar";
       flake = false;
     };
+    # claude-launch (github.com/adishourya/claude-launch, private, worked on in
+    # ~/code/claude-launch): the home screen `claude` opens (accounts, usage, conversations;
+    # Rust + ratatui); home/claude-launch.nix. git+https, not github:, because the repo is private:
+    # git fetches it with the gh login (`rebuild` evaluates as adi, not root).
+    claude-launch = {
+      url = "git+https://github.com/adishourya/claude-launch?ref=master";
+      flake = false;
+    };
     # loaf, a terminal file manager; home/loaf.nix
     loaf = {
       url = "github:m-uvex/loaf-fm";

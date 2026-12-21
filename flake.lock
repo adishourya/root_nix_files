@@ -16,6 +16,23 @@
         "type": "github"
       }
     },
+    "claude-launch": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797882512,
+        "narHash": "sha256-2GvY30bGa9sQjwq7wQKiY1LSL/Uc1xbNDwkMeVhvQaY=",
+        "ref": "master",
+        "rev": "9cea1096d7116cca7f682d8c5b99b616768bf0ed",
+        "revCount": 3,
+        "type": "git",
+        "url": "https://github.com/adishourya/claude-launch"
+      },
+      "original": {
+        "ref": "master",
+        "type": "git",
+        "url": "https://github.com/adishourya/claude-launch"
+      }
+    },
     "flake-utils": {
       "inputs": {
         "systems": "systems"
@@ -111,6 +128,7 @@
     "root": {
       "inputs": {
         "bongobar": "bongobar",
+        "claude-launch": "claude-launch",
         "home-manager": "home-manager",
         "loaf": "loaf",
         "nixpkgs": "nixpkgs",

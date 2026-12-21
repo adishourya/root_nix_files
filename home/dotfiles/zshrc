@@ -171,6 +171,10 @@ add-zsh-hook precmd _refresh_wayland_display
 [[ -r $HOME/.zshrc.local ]] && source $HOME/.zshrc.local
 
 
+# ---- claude: the home screen, claude-launch (claude, claude_personal, claude_work) ------
+[[ -r $HOME/.config/zsh/claude.zsh ]] && source $HOME/.config/zsh/claude.zsh
+
+
 # ---- plugins (last: syntax highlighting must wrap every widget above) -------
 # autosuggestions: grey hint from history, → or ctrl-e accepts, alt-f takes one word
 [[ -r $HOME/.config/zsh-nix/plugins.zsh ]] && source $HOME/.config/zsh-nix/plugins.zsh
