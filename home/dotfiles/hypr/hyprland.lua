@@ -77,8 +77,7 @@ end)
 
 -- See https://wiki.hypr.land/configuring/core/environment-variables/
 
-hl.env("XCURSOR_SIZE", "24")
-hl.env("HYPRCURSOR_SIZE", "24")
+require("cursor")   -- the cat paw cursors: theme, size, two toes up on right click
 
 -- From hyprland-rune: ~/.local/bin (runeterm, the Super+Return terminal) on PATH; GDM's session
 -- doesn't have it.

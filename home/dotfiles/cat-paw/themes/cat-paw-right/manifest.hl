@@ -1,0 +1,4 @@
+name = cat-paw-right
+description = The same with two toes up, while the right button is down
+version = 1.0
+cursors_directory = hyprcursors

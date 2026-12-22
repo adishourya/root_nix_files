@@ -6,7 +6,8 @@
 # config picks xdg-desktop-portal-wlr for "wlroots"
 XDG_CURRENT_DESKTOP=labwc:wlroots
 
-XCURSOR_SIZE=24
+XCURSOR_THEME=cat-paw
+XCURSOR_SIZE=48
 
 # native Wayland, so apps scale sharply instead of being upscaled through XWayland
 ELECTRON_OZONE_PLATFORM_HINT=auto

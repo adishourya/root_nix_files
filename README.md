@@ -49,6 +49,7 @@ NixOS: copy it to `~/.config/hypr`.
 | `rules.lua` | window rules; workspaces 1–5 on an external monitor and 6–10 on the laptop, rearranged when monitors come and go |
 | `lid.lua` | docked: closing the lid turns the laptop panel off (its workspaces move over) instead of sleeping |
 | `solo.lua` | no border on a lone window while the laptop has no external monitor |
+| `cursor.lua` | the cat paw cursors (`home/dotfiles/cat-paw`, SVGs drawn by its `make.py`): theme, size, and two toes up while the right button is down |
 | `scripts/` | volume, mic, brightness, keyboard light and screenshots; each change shows a notification with a meter (`osd.sh`) |
 
 Things you'll want to change: the monitor in `hyprland.lua` (`eDP-1`, 2560x1600), the terminal

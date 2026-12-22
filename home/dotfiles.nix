@@ -37,6 +37,15 @@ in
   # labwc's theme, "bongo" (rc.xml): colours and titlebar buttons
   xdg.dataFile."themes/bongo".source = link "labwc-theme";
 
+  # The cat paw cursors (dotfiles/cat-paw, drawn by its make.py). hypr/cursor.lua and
+  # labwc/environment choose them; GTK apps go by the dconf setting.
+  xdg.dataFile."icons/cat-paw".source = link "cat-paw/themes/cat-paw";
+  xdg.dataFile."icons/cat-paw-right".source = link "cat-paw/themes/cat-paw-right";
+  dconf.settings."org/gnome/desktop/interface" = {
+    cursor-theme = "cat-paw";
+    cursor-size = 48;
+  };
+
   # NixOS's fontconfig reads ~/.local/share/fonts, not ~/.fonts: point one at the other
   # (Martian Mono VF and the other fonts copied over from Arch live in ~/.fonts)
   xdg.dataFile."fonts".source =
