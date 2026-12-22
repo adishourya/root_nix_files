@@ -44,6 +44,8 @@ fps=150
 scrollbar=true
 # latex-scale=0.7
 
+terminal-block-cursor = true # fork: the terminal draws the block, so runeterm's cursor shader can animate it; false: helix paints it (ui.cursor)
+
 [editor.smooth-scroll]
 enable=true
 
@@ -170,7 +172,7 @@ j = ["extend_line_down", "extend_to_line_bounds"]
 
 [editor.cursor-shape]
 insert = "bar"
-normal = "bar"
+normal = "block"
 select = "underline"
 
 [editor.file-picker]

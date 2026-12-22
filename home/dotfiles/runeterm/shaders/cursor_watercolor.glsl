@@ -9,13 +9,14 @@
 //     custom-shader-animation = false
 
 // --- CONFIGURATION ---
-const float WASH_OPACITY = 0.85;  // lower is fainter. 0: no wash
+const float WASH_OPACITY = 0.65;  // lower is fainter. 0: no wash
 const float WASH_SIZE    = 1.0;   // how tall the wash is
-const float ECHO         = 2.0;   // cells the wash reaches back while typing. 0: only the last one
+const float WASH_LENGTH  = 0.7;   // the longest it gets on a jump, in line heights (0.7 is about 3 letters)
+const float ECHO         = 0.5;   // cells the wash reaches back while typing. 0: only the last one
 
 const float GLIDE     = 30.0;  // glide speed; 30 is runeterm's own smooth-cursor. Lower floats more
 const float BEND      = 0.45;  // most sideways bend, in line heights. 0: always upright
-const float STRETCH   = 0.90;  // most lengthening on vertical moves. 0: none
+const float STRETCH   = 0.10;  // most lengthening on vertical moves. 0: none
 const float EASY      = 0.60;  // lower bends more on small moves, like typing
 const float SWAY      = 26.0;  // how fast it sways, radians a second
 const float DAMPING   = 11.0;  // lower sways for longer
@@ -71,6 +72,8 @@ float washAt(vec2 p, vec2 from, vec2 to, float line, float t) {
     // A single step sideways is typing: the steps before it are gone from memory,
     // so reach back as if they had come at a steady pace.
     float first = dist < 0.345 * line && abs(path.y) < 1.0 ? -ECHO : 0.0;
+    // A long move only leaves its last stretch, next to the caret.
+    first = max(first, 1.0 - WASH_LENGTH * line / dist);
 
     vec2 q = p - from;
     float along = dot(q, dir);
