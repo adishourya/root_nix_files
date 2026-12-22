@@ -170,7 +170,7 @@ j = ["extend_line_down", "extend_to_line_bounds"]
 
 [editor.cursor-shape]
 insert = "bar"
-normal = "block"
+normal = "bar"
 select = "underline"
 
 [editor.file-picker]

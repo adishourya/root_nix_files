@@ -138,7 +138,7 @@ accent-colors = #a3be8c, #5e81ac, #d08770, #ebcb8b, #b48ead, #bf616a, #81a1c1
 cursor-style   = bar
 
 # 0 hides it (for a shader that draws its own).
-cursor-opacity = 1
+cursor-opacity = 0
 # background-opacity=0.1
 
 # Glide between cells instead of jumping; long jumps, like a paste, still
@@ -151,10 +151,10 @@ smooth-cursor  = true
 # ============================================================================
 
 # Ghostty/Shadertoy GLSL, paths relative to this folder.
-# custom-shader = shaders/cursor_glide.glsl
+custom-shader = shaders/cursor_watercolor.glsl
 
 # true: animate while focused; always: always; false: only when something changes.
-# custom-shader-animation = true
+custom-shader-animation = false
 
 
 # ============================================================================
