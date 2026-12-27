@@ -5,7 +5,7 @@
 //     custom-shader           = shaders/cursor_caret.glsl
 //     custom-shader-animation = false
 //
-// The animation can stay off: runeterm keeps drawing for a second after the
+// The animation can stay off: dinoterm keeps drawing for a second after the
 // cursor moves, which is longer than a glide, and then goes idle.
 
 // --- CONFIGURATION ---

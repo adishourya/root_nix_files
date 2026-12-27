@@ -6,7 +6,8 @@
     ./packages.nix   # user programs
     ./dotfiles.nix   # links into home/dotfiles (zsh, editors, terminals, Hyprland), fonts
     ./spotlight.nix  # the launcher (~/code/spotlight)
-    ./runeterm.nix   # the terminal's launcher entry (~/.local/bin/runeterm)
+    ./trex.nix       # the terminal's launcher entry (~/.local/bin/trex)
+    ./rex.nix        # the server its sessions live in, and its config
     ./git.nix
     ./rust.nix     # rustup, its default toolchain and rust-analyzer
     ./loaf.nix

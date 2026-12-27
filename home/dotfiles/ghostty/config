@@ -103,10 +103,6 @@ keybind = alt+a=resize_split:left,40
 keybind = alt+s=resize_split:down,40
 keybind = alt+d=resize_split:right,40
 
-# spooky: `spooky new NAME` makes a window a session; windows are plain shells
-# otherwise (needs the ghostty built from ~/code/ghostty)
-spooky-integration = true
-# Ghostty can't see what runs inside a spooky pane, so it would ask on every close
 confirm-close-surface = false
 
 # background-opacity = 0.95

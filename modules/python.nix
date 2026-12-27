@@ -25,7 +25,7 @@
       libxi
       libxcursor
       libxrandr
-      # ~/.local/bin/runeterm (wgpu: loads Vulkan/EGL at runtime)
+      # ~/.local/bin/trex (wgpu: loads Vulkan/EGL at runtime)
       vulkan-loader
       # ~/.local/bin/ghostty (custom build)
       gtk4

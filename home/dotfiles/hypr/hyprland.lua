@@ -79,7 +79,7 @@ end)
 
 require("cursor")   -- the cat paw cursors: theme, size, two toes up on right click
 
--- From hyprland-rune: ~/.local/bin (runeterm, the Super+Return terminal) on PATH; GDM's session
+-- From hyprland-rune: ~/.local/bin (trex, the Super+Return terminal) on PATH; GDM's session
 -- doesn't have it.
 do
     local localbin = os.getenv("HOME") .. "/.local/bin"

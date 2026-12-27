@@ -8,7 +8,7 @@
 //     custom-shader-animation = false
 
 // --- CONFIGURATION ---
-const float GLIDE     = 30.0;  // glide speed; 30 is runeterm's own smooth-cursor. Lower floats more
+const float GLIDE     = 30.0;  // glide speed; 30 is dinoterm's own smooth-cursor. Lower floats more
 const float BEND      = 0.45;  // most sideways bend, in line heights. 0: always upright
 const float STRETCH   = 0.90;  // most lengthening on vertical moves. 0: none
 const float EASY      = 0.60;  // lower bends more on small moves, like typing
@@ -49,7 +49,7 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
     vec2 tail = vec2(0.0);  // how far the tail is behind the rest
     vec2 move = prev.xy - cur.xy;
     if (!still && t < SETTLE) {
-        // The curve of runeterm's smooth-cursor: every moment covers the same
+        // The curve of dinoterm's smooth-cursor: every moment covers the same
         // part of what is left, so it lands softly and never goes past.
         float rest = 1.0 - smoothstep(0.6 * SETTLE, SETTLE, t);
         r = mix(cur, prev, exp(-GLIDE * t) * rest);

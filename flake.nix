@@ -30,6 +30,11 @@
       url = "git+https://github.com/adishourya/claude-launch?ref=master";
       flake = false;
     };
+    # Rex, the terminal server trex's sessions live in (prebuilt releases); home/rex.nix
+    rex = {
+      url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     # loaf, a terminal file manager; home/loaf.nix
     loaf = {
       url = "github:m-uvex/loaf-fm";

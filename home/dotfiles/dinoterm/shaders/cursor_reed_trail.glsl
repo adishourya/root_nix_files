@@ -19,7 +19,7 @@ const float TRAIL_SIZE    = 1.0;
 const float DOT_SIZE      = 0.04;  // radius of the ink dots, in line heights
 const int   ECHO      = 4;     // fainter marks further back while typing. 0: none
 
-const float GLIDE     = 30.0;  // glide speed; 30 is runeterm's own smooth-cursor. Lower floats more
+const float GLIDE     = 30.0;  // glide speed; 30 is dinoterm's own smooth-cursor. Lower floats more
 const float BEND      = 0.45;  // most sideways bend, in line heights. 0: always upright
 const float STRETCH   = 0.90;  // most lengthening on vertical moves. 0: none
 const float EASY      = 0.60;  // lower bends more on small moves, like typing
@@ -174,7 +174,7 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
     vec2 tail = vec2(0.0);  // how far the tail is behind the rest
     vec2 move = prev.xy - cur.xy;
     if (!still && t < SETTLE) {
-        // The curve of runeterm's smooth-cursor: every moment covers the same
+        // The curve of dinoterm's smooth-cursor: every moment covers the same
         // part of what is left, so it lands softly and never goes past.
         float rest = 1.0 - smoothstep(0.6 * SETTLE, SETTLE, t);
         r = mix(cur, prev, exp(-GLIDE * t) * rest);
@@ -207,7 +207,7 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
         mark = trailAt(style, fragCoord, prev.xy - half0 * prev.w, cur.xy - half0 * cur.w, line, t) * TRAIL_OPACITY;
     }
     // The empty grid is the background colour at zero alpha. Take that part
-    // out, but leave letters the weight runeterm shows them with, so they don't
+    // out, but leave letters the weight dinoterm shows them with, so they don't
     // turn bolder while the trail is under them (matters on light themes).
     float room = 1.0 - under.a;
     under.rgb = min(under.rgb, vec3(under.a));

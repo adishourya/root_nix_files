@@ -66,7 +66,7 @@
     <layoutScope>global</layoutScope>
 
     <!-- apps and launchers: spotlight (~/code/spotlight) -->
-    <keybind key="W-Return"><action name="Execute" command="~/.local/bin/runeterm" /></keybind>
+    <keybind key="W-Return"><action name="Execute" command="~/.local/bin/trex" /></keybind>
     <keybind key="W-a"><action name="Execute" command="spotlight toggle apps" /></keybind>
     <keybind key="W-t"><action name="Execute" command="spotlight toggle files" /></keybind>
     <keybind key="W-q"><action name="Execute" command="spotlight toggle calc" /></keybind>

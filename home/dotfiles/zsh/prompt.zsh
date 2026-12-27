@@ -38,7 +38,7 @@ _prompt_precmd() {
 
 # Tell the terminal the working directory (OSC 7), as Ghostty's shell
 # integration does. Ghostty's `title-source = pwd` titles tabs with it,
-# also in spooky panes, where that integration isn't loaded.
+# also in Rex's terminals, where that integration isn't loaded.
 _prompt_report_pwd() {
   print -rn -- $'\e]7;kitty-shell-cwd://'"${HOST//[[:cntrl:]]}${PWD//[[:cntrl:]]}"$'\a'
 }

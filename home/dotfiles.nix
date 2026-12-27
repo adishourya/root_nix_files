@@ -23,7 +23,8 @@ in
     "helix".source = link "helix";
     "kak".source = link "kak";
     "kitty".source = link "kitty";
-    "runeterm".source = link "runeterm";
+    # trex, the terminal, writes its own config; the cursor shaders are shared from here
+    "trex/shaders".source = link "dinoterm/shaders";
     "yazi".source = link "yazi";
     "zed".source = link "zed";
     "htop".source = link "htop";

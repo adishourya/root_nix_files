@@ -1,4 +1,4 @@
-# runeterm config. Same syntax as Ghostty: `key = value`, one per line.
+# dinoterm config. Same syntax as Ghostty: `key = value`, one per line.
 # Alt+R reloads it. Alt+P (the command palette) changes many of these for you
 # and saves them here.
 
@@ -80,6 +80,7 @@ theme = dark
 # The dark theme's colours. The light theme's go in light-background,
 # light-foreground, light-cursor-color and light-palette.
 background   = #101010
+# background   = #050505
 foreground   = #ffffff
 cursor-color = #cccccc
 
@@ -152,6 +153,7 @@ smooth-cursor  = true
 
 # Ghostty/Shadertoy GLSL, paths relative to this folder.
 custom-shader = shaders/cursor_watercolor.glsl
+# custom-shader = shaders/cursor_reed_trail.glsl
 
 # true: animate while focused; always: always; false: only when something changes.
 custom-shader-animation = false
@@ -165,13 +167,13 @@ custom-shader-animation = false
 sidebar            = pinned
 
 # Widths in points, open and closed to its rail.
-sidebar-width      = 300
+sidebar-width      = 280
 sidebar-rail-width = 76
 
 # What shows under the session's name.
 sidebar-clock      = true
 sidebar-battery    = true
-sidebar-host       = false
+sidebar-host       = true
 
 # Its colour in dark and light mode. Unset, the window shows through.
 # sidebar-background       = #1a1b26
@@ -283,3 +285,6 @@ keybind = ctrl+0=reset-font-size
 # No title bar or border from GNOME: move and resize with Super+drag and the keys
 # in ~/root_nix_files/home/gnome.nix.
 window-decoration = false
+sounds = true
+quick-terminal-height = 30
+dark-theme = 

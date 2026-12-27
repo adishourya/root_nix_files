@@ -119,64 +119,6 @@ tabbar tabbox tab button.tab-close-button:hover {
     transform: scale(1.1) rotate(90deg);
 }
 
-/* ---------------------------------------- spooky session name (bar start) */
-.spooky-session {
-    margin: 0 8px 0 10px;
-    padding: 0 12px;
-    border-radius: 12px;
-    background-color: alpha(@green, 0.12);
-    color: @green;
-    font-family: "DankMono Nerd Font";
-    font-size: 20pt;
-    font-weight: bold;
-}
-
-/* The little animal before the session name (Nerd Font icon) */
-.spooky-session .spooky-animal {
-    font-family: "DankMono Nerd Font";
-    font-size: 16pt;
-    font-weight: normal;
-    color: @green;
-    margin-right: 16px;
-    /* idle: sits still, then every 5s does a little hop + wiggle */
-    animation: spooky-idle 5s ease-in-out infinite;
-}
-
-@keyframes spooky-idle {
-    0%, 84%, 100% { transform: translateY(0) rotate(0deg); }
-    87%           { transform: translateY(-4px) rotate(-18deg); }
-    90%           { transform: translateY(0) rotate(14deg); }
-    93%           { transform: translateY(-2px) rotate(-8deg); }
-    96%           { transform: translateY(0) rotate(4deg); }
-}
-
-/* hover the session pill: the animal does a full spin (and keeps spinning
-   while you hover), the pill brightens and bounces */
-@keyframes spooky-spin {
-    from { transform: rotate(0deg) scale(1.15); }
-    to   { transform: rotate(360deg) scale(1.15); }
-}
-
-@keyframes spooky-bounce {
-    0%   { transform: scale(1); }
-    40%  { transform: scale(1.08); }
-    70%  { transform: scale(0.97); }
-    100% { transform: scale(1); }
-}
-
-.spooky-session {
-    transition: background-color 150ms ease-out;
-}
-
-.spooky-session:hover {
-    background-color: alpha(@green, 0.22);
-    animation: spooky-bounce 280ms cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.spooky-session:hover .spooky-animal {
-    animation: spooky-spin 700ms linear infinite;
-}
-
 /* ---------------------------------------------------------- Split borders
    Width, radius and gaps are in the Ghostty config
    (split-border-width, split-border-radius, split-gap). */

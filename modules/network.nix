@@ -17,4 +17,9 @@
     # warnings only by default; INFO shows each connection step, to tell why Wi-Fi didn't come up
     logLevel = "INFO";
   };
+
+  # Tailscale, to reach my other devices from here (trex's Remote Hosts lists them). Sign in
+  # once with `sudo tailscale up`. Letting them reach this machine's terminals is Rex's own
+  # built-in Tailscale: trex, Settings, Server.
+  services.tailscale.enable = true;
 }

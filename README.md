@@ -53,7 +53,7 @@ NixOS: copy it to `~/.config/hypr`.
 | `scripts/` | volume, mic, brightness, keyboard light and screenshots; each change shows a notification with a meter (`osd.sh`) |
 
 Things you'll want to change: the monitor in `hyprland.lua` (`eDP-1`, 2560x1600), the terminal
-in `binds.lua` (`runeterm`, my own), and the launcher keys, which use
+in `binds.lua` (`trex`, my own), and the launcher keys, which use
 [spotlight](https://github.com/adishourya/spotlight), my launcher.
 
 The bar uses Martian Grotesk, which isn't included: install it or set another `font` in
@@ -109,7 +109,7 @@ splash's picture behind the login (`modules/gdm.nix`).
 | `modules/gdm.nix` | GDM login screen with the workation picture |
 | `modules/hyprland.nix` | Hyprland, hyprlock/hypridle, swaybg, polkit-gnome, the NVIDIA wake fix |
 | `modules/scripts.nix` | `gens`: pick old generations in fzf and delete them |
-| `home/` | home-manager, one file per area, imported by `home/default.nix`: packages, dotfiles links, spotlight, bongobar, runeterm, git |
+| `home/` | home-manager, one file per area, imported by `home/default.nix`: packages, dotfiles links, spotlight, bongobar, trex, git |
 | `home/dotfiles/` | real config files, linked out of the store: edit them in place, no rebuild needed |
 | `home/dotfiles/hypr/` | Hyprland (above) |
 | `home/dotfiles/bongobar/` | the bar's settings |
@@ -149,6 +149,4 @@ Prebuilt binaries run through nix-ld. If one fails with a missing `.so`, add its
 at the nix-ld loader so garbage collection can't break it:
 `patchelf --set-interpreter /lib64/ld-linux-x86-64.so.2 --remove-rpath <binary>`.
 
-runeterm: `cd ~/code/rune_ghostty && nix-shell -p cargo rustc pkg-config rustPlatform.bindgenHook libxkbcommon wayland`,
-then `export PKG_CONFIG_PATH_x86_64_unknown_linux_gnu=$PWD/vendor/ghostty-vt/lib/pkgconfig:$PKG_CONFIG_PATH_x86_64_unknown_linux_gnu`
-(the Nix pkg-config wrapper ignores plain `PKG_CONFIG_PATH`), `cargo build --release -p runeterm`, copy and patchelf as above.
+trex: `~/code/trex/install.sh` builds it and puts it there; a GC root keeps its libraries.
