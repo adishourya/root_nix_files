@@ -7,6 +7,10 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
+  "terminal": {
+    "font_weight": 600.0,
+    "font_family": "Martian Mono"
+  },
   "helix_mode": true,
   "telemetry": {
     "diagnostics": true,
@@ -28,7 +32,7 @@
   "theme": {
     "mode": "dark",
     "light": "One Light",
-    "dark": "Gruvbox Dark",
+    "dark": "Ayu Dark",
   },
   "feature_flags": {
     "tabular-data-preview": "on",
