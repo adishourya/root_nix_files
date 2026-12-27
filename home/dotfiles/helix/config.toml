@@ -1,21 +1,31 @@
 theme="blackCurrent" # fork of fleet dark
+# theme="whiteCurrent"
 # theme="everforest_light"
 # theme="fleet_dark"
 # theme="chocolate"
 # theme="jetbrains_dark"
 
 [editor]
+# Cards for popups, menus and pickers, the command palette at the top, the key info card.
+fancy = true
 scrolloff = 0 # leave 1 to see decorator attached and stuff
 mouse = true # but we can still scroll yay!
 middle-click-paste = false # this is the most horrible thing ever...
 scroll-lines=1 # default 3
 line-number = "relative" # or keep absolute..
+# line-number = "absolute" # or keep absolute..
 cursorline = true # default : false
 cursorcolumn=false # default false
 shade-comment-rows=false # default true
 continue-comments=true # default true
 # gutters = ["diff","line-numbers","spacer","diagnostics","spacer"]
-gutters = ["diff","line-numbers","spacer"] # hate when the gutter gets really big
+fold-marker = "⌄" # one character, one column: the mark on folded lines (a space hides it)
+ghost-linenr-marker = "#" # rows without a line number: wrapped rows, notebook output, run buttons, inline diagnostics, the empty last line
+bufferline-tabs = true # tabs sharing the bufferline's width; false: a list of names
+bufferline-tab-numbers = true # "1 demo.rs": the number -1 … -9 (and :buffer-goto N) jump to
+fold-line-count = true # fn a() {⋯ 12}: how many lines a fold hides
+# gutters: see [editor.gutters] below (layout = the list)
+# [editor.gutters.fold] foldable = "⌄" also marks the lines that can be folded (click to toggle)
 # gutters = ["diff","spacer"] # hate when the gutter gets really big
 # gutters = ["diff","diagnostics","line-numbers","spacer"] # hate when the gutter gets really big
 auto-completion=true
@@ -25,9 +35,10 @@ idle-timeout=250 # default 250
 preview-completion-insert=true
 completion-replace=true # default false
 auto-info=true
-completion-trigger-len = 1 # default 2
+completion-trigger-len = 2 # default 2
 completion-timeout=5 # default 250, use 5 for instant
-bufferline = "always" # always, multiple, never
+bufferline = "multiple" # always, multiple, never
+
 # workspace-lsp-roots = []
 insert-final-newline=true # default true
 atomic-save=true # keep this true
@@ -35,16 +46,24 @@ trim-final-newlines=false # default false
 trim-trailing-whitespace=true # default false
 color-modes = true
 enable-diagnostics = true #default true (underlines, scrollbar markers, statusline counts)
-enable-diagnostics-messages = false # default true; -,d toggles the message text
+enable-diagnostics-messages = true # default true; -,d toggles the message text
 # popup-border = "all"
 end-of-line-diagnostics = "disable"
 # inline-diagnostics.cursor-line = "disable"
 breadcrumbs=false
-fps=150
+rainbow-brackets = true # default false; color nested brackets (needs the language's rainbows.scm)
+fps=165 # the laptop panel (eDP-1) refreshes at 165 Hz; more frames than that are never shown
 scrollbar=true
 # latex-scale=0.7
 
-terminal-block-cursor = true # fork: the terminal draws the block, so runeterm's cursor shader can animate it; false: helix paints it (ui.cursor)
+terminal-block-cursor = true # fork: the terminal draws the block, so dinoterm's cursor shader can animate it; false: helix paints it (ui.cursor)
+
+[editor.gutters]
+layout = ["diff","line-numbers","spacer","gutter-line","fold"] # gutter-line: a thin │ (ui.gutter.separator); fold: a spacer, or › when the code is folded
+
+[editor.gutters.line-numbers]
+current = "plain" # the cursor's number in a filled box ("plain": like the others)
+mode-tint = true  # that box blue in insert mode, violet in select (the statusline's colours)
 
 [editor.smooth-scroll]
 enable=true
@@ -64,7 +83,37 @@ render = true
 character = "▏" # Some characters that work well: "▏", "┆", "┊", "⸽"
 # character = "┆" # Some characters that work well: "▏", "┆", "┊", "⸽"
 # character = "⸽" # Some characters that work well: "▏", "┆", "┊", "⸽"
-skip-levels = 0
+skip-levels = 1
+rainbow = false # default false; color each indent level differently
+
+# ── features added in the fork (values below are the defaults) ──────────────
+
+[editor.search]
+highlight-all = true # default true; highlight every match of the last search on screen
+
+[editor.popup]
+shadow = true           # default true; drop shadow under popups, menus, pickers
+selection-accent = true # default true; full-width bar + ▌ accent on the selected row
+
+[editor.separators]
+bufferline = false # default false; underline the bufferline (no extra row) — color: ui.bufferline.separator
+# extra-row=false
+
+[editor.sticky-scroll]
+enable = true # default true; pin the enclosing function/class lines at the top
+max-lines = 3 # default 3
+
+[editor.code-lens]
+enable = true # default true; "▶ Run" etc. above lines (space l or click to run)
+lsp = true    # default true; also show the language servers' lenses
+terminal = ["rex-float"] # default [] = output goes to the [run] split; rex-float = a floating dinoterm/Rex terminal (stays open; a new run replaces it)
+
+[editor.inline-blame]
+show = "never"     # default "never"; "cursor-line" or "all-lines"
+auto-fetch = false # default false; fetch blame in the background
+format = "{author}, {time-ago} • {title} • {commit}"
+
+# ─────────────────────────────────────────────────────────────────────────────
 
 [editor.lsp]
 enable = true
@@ -96,6 +145,9 @@ merge-with-commandline = true
 x = ["select_mode", "extend_to_line_bounds"]
 # Escape the madness! No more fighting with the cursor! Or with multiple cursors!
 esc = ["collapse_selection", "keep_primary_selection"]
+# fork: move the selected lines up/down (default)
+"C-k" = "move_lines_up"
+"C-j" = "move_lines_down"
 
 [keys.normal."]"]
 "]" = ":buffer-next"
@@ -117,6 +169,17 @@ esc = ["collapse_selection", "keep_primary_selection"]
   ':redraw',
 ]
 x = ":buffer-close"
+# -1 … -9: the buffer at that position in the tabs, -0: the last one (:buffer-goto N for more)
+1 = ":buffer-goto 1"
+2 = ":buffer-goto 2"
+3 = ":buffer-goto 3"
+4 = ":buffer-goto 4"
+5 = ":buffer-goto 5"
+6 = ":buffer-goto 6"
+7 = ":buffer-goto 7"
+8 = ":buffer-goto 8"
+9 = ":buffer-goto 9"
+0 = ":buffer-goto 0"
 w = ":w"
 q = {b =":buffer-close!", q = ":qa!", w=":wq"}
 v = ":vsplit"
@@ -124,6 +187,8 @@ h = ":hsplit"
 c = {o =":config-open", r = ":config-reload"}
 g = [":vsplit-new", ":insert-output lazygit", ":buffer-close!", ":redraw"]
 d = [":toggle-option enable-diagnostics-messages"]
+e = { n = "goto_next_problem", p = "goto_prev_problem" } # errors and warnings, the message in a card (also ]w [w)
+p = "peek_definition" # the definition in a card; Enter goes there (also g P)
 
 # notebooks (.ipynb and # %% cells)
 [keys.normal."-".n]
@@ -138,16 +203,44 @@ q = ":kernel-shutdown"
 j = "goto_next_cell"
 k = "goto_prev_cell"
 
-[keys.normal.space]
-z = ":zen" # centered, dimmed focus mode
+# ── keys of the features added in the fork (all are the defaults: change freely) ──
 
-[editor.zen]
-  width = 80   # width of the centered column
-  dim = true    # dim everything outsid
+# folding (z, and the same keys in the sticky Z view mode)
+[keys.normal.z]
+a = "toggle_fold"
+f = "fold"                # the block at the cursor, or the selected lines
+o = "unfold"
+M = "fold_all"
+R = "unfold_all"
+O = "toggle_cell_outputs" # notebooks: fold/unfold the output of the cell
+
+# resize splits: C-w r then h/j/k/l (stays in the mode until esc)
+[keys.normal."C-w".r]
+h = "shrink_view_width"
+l = "grow_view_width"
+j = "shrink_view_height"
+k = "grow_view_height"
+
+[keys.normal.space]
+x = "global_replace" # search & replace in the workspace; edit the lines, :w writes them back
+l = "code_lens"      # run the lens of the line (▶ Run, Run Test, references)
+B = "blame_line"     # who last changed this line
+
+# git hunks
+[keys.normal.space.v]
+p = "preview_hunk" # also says whether it is staged
+H = "preview_hunk"
+s = "stage_hunk"
+u = "unstage_hunk"
+r = "revert_hunk"
+b = "blame_line"
+d = "toggle_inline_diff" # removed lines in red rows, added in green (the default key too)
+
+# ─────────────────────────────────────────────────────────────────────────────
 
 [editor.completion-menu]
-keys = "vscode"      # first item highlighted, Enter accepts, Tab/S-Tab cycle ("helix" for the old keys)
-icons = "nerd-font"  # or "letters" / "none"
+keys = "helix"      # first item highlighted, Enter accepts, Tab/S-Tab cycle ("helix" for the old keys)
+icons = "none"  # or "letters" / "none"
 # ghost-text = true  # grey rest of the highlighted item after the cursor
 # detail = true      # type/signature after the label
 # max-width = 60
@@ -191,7 +284,7 @@ enable=true # save once you stop editing
 timeout=1000 # ms since the last edit (default 3000)
 
 [editor.notebook]
-# "auto" looks at $TERM/$TERM_PROGRAM, which spooky panes don't inherit from ghostty
+# "auto" looks at $TERM/$TERM_PROGRAM, which Rex's terminals set to their own
 images = "always"
 # below 1.0 draws LaTeX outputs smaller than the terminal text
 latex-scale = 0.6

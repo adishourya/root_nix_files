@@ -65,17 +65,39 @@
 #================
 [[language]]
 name = "python"
-language-servers = ["basedpyright", "ruff"]
+language-servers = ["pyrefly", "ruff"]
+# What ▶ Run / ▶ Run test run (default: python3 / python3 -m pytest): the project's uv environment.
+# {file} the file, {path} e.g. TestShapes::test_area; run from the workspace root.
+runnables = { main = "uv run {file}", test = "uv run pytest {file}::{path}" }
 
-[language-server.basedpyright]
-command = "basedpyright-langserver"
-args = ["--stdio"]
-except-features = ["format", "code-action"]
+# pyrefly (Meta, Rust; uv tool install --prerelease allow pyrefly, 2026-12-23): hover, goto, references, rename, inlay hints, semantic tokens,
+# refactor code actions, and a references code lens ("N references" above definitions).
+# Its Run/Test lens is off: helix's own ▶ Run / Run Test lenses already cover that.
+[language-server.pyrefly]
+command = "pyrefly"
+args = ["lsp"]
+except-features = ["format"] # ruff formats
 
-[language-server.basedpyright.config.basedpyright.analysis]
-autoSearchPaths = true
-typeCheckingMode = "basic" # this makes it quick!
-diagnosticMode = "openFilesOnly"
+# Sent at startup (initializationOptions) and, under `python`, when pyrefly asks for its settings.
+[language-server.pyrefly.config.pyrefly]
+supportsReferencesCodeLens = true # pyrefly >= 1.6 (installed: the 1.6.0 pre-release); with referencesCodeLens: "N references" lenses
+typeCheckingMode = "basic" # like basedpyright's "basic" before; a pyrefly.toml / [tool.pyrefly] wins
+referencesCodeLens = true
+runnableCodeLens = false
+[language-server.pyrefly.config.python.pyrefly]
+typeCheckingMode = "basic"
+referencesCodeLens = true
+runnableCodeLens = false
+
+# ===== basedpyright (the python server until 2026-12-23; uninstalled) =====
+# [language-server.basedpyright]
+# command = "basedpyright-langserver"
+# args = ["--stdio"]
+# except-features = ["format", "code-action"]
+# [language-server.basedpyright.config.basedpyright.analysis]
+# autoSearchPaths = true
+# typeCheckingMode = "basic" # this makes it quick!
+# diagnosticMode = "openFilesOnly"
 
 [language-server.ruff]
 command = "ruff"

@@ -66,6 +66,7 @@
 
 # ui specific
 "ui.background" = { bg = "Gray 10" } # .separator
+# "ui.background" = { bg = "Gray 00" } # .separator
 # rows of comment-only lines, between the background and the cursorline (Gray 20)
 # "ui.background.comment" = { bg = "Gray 12" }
 #
@@ -83,8 +84,12 @@
 
 "ui.virtual.indent-guide" = "Gray 20"
 
-"ui.bufferline" = { fg = "Gray 80", bg = "Gray 10"}
-"ui.bufferline.active" = { bg = "Gray 10", fg = "Blue 90" }
+"ui.bufferline" = { fg = "Gray 80", bg = "Gray 15"} # inactive tabs
+"ui.bufferline.active" = { fg = "Gray 10", bg = "Blue 90" } # the current tab
+
+"ui.bufferline.background" = { bg = "Gray 15" } # behind the tabs
+"ui.bufferline.separator" = "Gray 40" # line under the bufferline (editor.separators.bufferline)
+"ui.gutter.separator" = "Gray 30"     # the gutter-line gutter's │
 
 "ui.virtual.jump-label" = {bg = "Blue 20"}
 "ui.picker.header.column" = "Blue 40"
@@ -96,8 +101,8 @@
 "ui.selection.primary" = { bg = "Blue 40" }
 # "ui.selection.primary" = { bg = "Yellow 20"}
 
-# "ui.cursorline" = { bg = "Gray 20" }
-"ui.cursorline" = { bg = "Blue 10" }
+"ui.cursorline" = { bg = "Gray 15" }
+# "ui.cursorline" = { bg = "Blue 10" }
 "ui.linenr" = "Gray 70"
 "ui.linenr.selected" = "Gray 110"
 
@@ -138,7 +143,19 @@
 "ui.breadcrumbs.symbol" = {fg ="Blue 90" }
 "ui.breadcrumbs.separator" = {fg ="gray" }
 
+# rainbow brackets: the palette's hues, desaturated and a step below the text (Gray 120)
+# so nesting reads at a glance without the brackets shouting.
+rainbow-brackets = ["Rainbow Blue", "Rainbow Sand", "Rainbow Violet", "Rainbow Sage", "Rainbow Rose", "Rainbow Teal"]
+# rainbow indent guides (editor.indent-guides.rainbow) default to these hues faded into the
+# background; set rainbow-indents = [...] to pick them yourself.
+
 [palette]
+"Rainbow Blue" = "#8a9fb4"
+"Rainbow Sand" = "#ad9a80"
+"Rainbow Violet" = "#9d93b8"
+"Rainbow Sage" = "#93a487"
+"Rainbow Rose" = "#ad8c93"
+"Rainbow Teal" = "#86a3a1"
 "White" = "#ffffff"
 "Gray 120" = "#d1d1d1"
 "Gray 110" = "#c2c2c2"
@@ -155,6 +172,7 @@
 "Gray 12" = "#161616"
 "Gray 11" = "#141414"
 "Gray 10" = "#101010"
+"Gray 00" = "#050505"
 
 "Black" = "#000000"
 "Blue 110" = "#6daaf7"

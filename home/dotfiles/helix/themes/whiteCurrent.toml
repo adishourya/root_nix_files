@@ -71,8 +71,12 @@
 
 "ui.virtual.indent-guide" = "Gray 30"
 
-"ui.bufferline" = { fg = "Gray 70", bg = "Eggshell" }
-"ui.bufferline.active" = { bg = "Eggshell", fg = "Blue" }
+"ui.bufferline" = { fg = "Gray 70", bg = "Surface" } # inactive tabs (editor.bufferline-tabs)
+# "ui.bufferline.active" = { bg = "Black", fg = "Eggshell" } # the current tab
+"ui.bufferline.active" = { bg = "Blue", fg = "Eggshell" } # or: the editor's own background, so it opens into the view
+"ui.bufferline.background" = { bg = "Surface" } # behind the tabs
+"ui.bufferline.separator" = "Gray 40" # line under the bufferline (editor.separators.bufferline)
+"ui.gutter.separator" = "Gray 30"     # the gutter-line gutter's │
 
 "ui.virtual.jump-label" = { fg = "Eggshell", bg = "Blue" }
 "ui.picker.header.column" = "Blue Light"
@@ -101,6 +105,14 @@
 "ui.virtual.inlay-hint" = { fg = "Gray 70" }
 "ui.virtual.ruler" = { bg = "Surface" }
 
+# rainbow brackets: the palette's hues, desaturated and a step lighter than the text (Gray 120)
+# so nesting reads at a glance without the brackets shouting.
+rainbow-brackets = ["Rainbow Blue", "Rainbow Sand", "Rainbow Violet", "Rainbow Sage", "Rainbow Rose", "Rainbow Teal"]
+# rainbow indent guides (editor.indent-guides.rainbow) default to these hues faded into the
+# background; set rainbow-indents = [...] to pick them yourself. The guide of the block the
+# cursor is in uses ui.virtual.indent-guide.active (default: ui.linenr); folded lines in the
+# fold gutter use ui.gutter.fold.folded (default: ui.linenr.selected).
+
 # Diagnostics
 
 "hint" = "Gray 70"
@@ -125,6 +137,7 @@
 "Cursorline" = "#EBE7DD"
 "Selection" = "#DFE2DD"
 "Selection Primary" = "#D5DFE4"
+"Selection Soft" = "#E4E5DE" # the matching bracket: lighter than a selection
 
 # Warm greys
 
@@ -161,6 +174,7 @@
 
 # Reds
 
+"Red" = "#B45E5C" # errors, removed lines (Red 60)
 "Red 80" = "#C87976"
 "Red 70" = "#BD6966"
 "Red 60" = "#B45E5C"
@@ -191,6 +205,15 @@
 
 "Purple 20" = "#806A9D"
 "Purple 10" = "#907BAA"
+
+# Rainbow brackets: muted, a step lighter than the text
+
+"Rainbow Blue" = "#5E7A8E"
+"Rainbow Sand" = "#8C7552"
+"Rainbow Violet" = "#7D6F96"
+"Rainbow Sage" = "#677D5A"
+"Rainbow Rose" = "#8E6670"
+"Rainbow Teal" = "#587C79"
 
 # Syntax accents
 
