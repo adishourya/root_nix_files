@@ -10,7 +10,8 @@ font = "Martian Grotesk"
 
 [bar]
 height = 42
-position = "top"        # "top", "bottom", "left" or "right"
+# position = "left"         # "top", "bottom", "left" or "right"
+position = "top"         # "top", "bottom", "left" or "right"
 # width = 44            # thickness on the left or right
 padding = 8             # from the screen edges to the first and last item
 text_size = 12          # battery %, hover details
@@ -28,9 +29,9 @@ frame_radius = 20
 # right = ["critters", "wifi", "battery", "notifications"]
 #
 #
-left = ["notifications","workspaces"]
-centre = ["clock"]
-right = ["critters", "laptop_keyboard", "wifi", "battery"]
+left = ["clock"]
+centre = ["window"]
+right = ["critters", "laptop_keyboard", "wifi", "battery", "notifications"]
 
 gap = 5                 # extra space between neighbouring items
 
@@ -55,7 +56,7 @@ date_on_hover = true
 
 [workspaces]
 shown = 10              # always shown; higher ones appear while in use
-spacing = 14            # added to each slot's length: the room between neighbours
+spacing = 10            # added to each slot's length: the room between neighbours
 animate = 160           # milliseconds a slot takes to change its look; 0: at once
 # hover = "#202020"     # the pill behind the hovered slot, "none" for none; default: colours.pill
 
@@ -66,19 +67,19 @@ animate = 160           # milliseconds a slot takes to change its look; 0: at on
 #   colour              "none": no shape; label: "", "number", text, "pacman", "ghost", "nixos", a file
 
 [workspaces.active]         # a long accent dash
-length = 20
-thickness = 4
+length = 50
+thickness = 8
 radius = 99
 # colour = "#88c0d0"        # default: colours.accent
 
 [workspaces.occupied]       # has windows: a short dash
-length = 11
-thickness = 4
+length = 30
+thickness = 8
 radius = 99
 # colour = "#e5e5e5"        # default: colours.text
 
 [workspaces.empty]          # a dot
-length = 4
+length = 30
 thickness = 4
 radius = 99
 # colour = "#767676"        # default: colours.text_faint
@@ -94,12 +95,20 @@ low      = "#bf616a"      # default: colours.urgent
 [critters]
 bar_size = 36         # width of a tabby docked in the bar
 show_wpm = true
-slam_wpm = 25           # from this typing speed the paws slam and bang instead of tapping
-nap_after = 20          # seconds without a key press before it falls asleep
+slam_wpm = 30           # from this typing speed the paws slam and bang instead of tapping
+nap_after = 10          # seconds without a key press before it falls asleep
+
+[sounds]
+# Mechvibes' 11 keyboard packs, and from mechvibes.com: ASMR Programming by luv.sora (Holy
+# Panda, personal use only)
+download = [
+  "all",
+  "https://downloads.mechvibes.com/sound-packs/mv-8ac44d88301f4699b771df00587a9246/r1-f64ee32f.zip",
+]
 
 [notifications]
 position = "left"      # or "left": where toasts and the panel appear
 timeout = 8             # seconds, when the sender doesn't say
-max_toasts = 3
+max_toasts = 5
 toast_width = 360
 centre_width = 380
