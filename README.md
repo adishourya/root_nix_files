@@ -30,7 +30,7 @@ The rest of what a desktop shell does comes from small tools, none of them on th
 lock screen while it's up:
 
 - hyprlock + hypridle: lock after 5 minutes, screen off after 6, lock before sleep;
-- swaybg: the wallpaper;
+- swaybg: the wallpaper, picked in waypaper (`waypaper --restore` brings it back at login);
 - polkit-gnome: password prompts.
 
 ## Use it

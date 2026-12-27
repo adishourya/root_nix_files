@@ -33,6 +33,8 @@ in
     "labwc".source = link "labwc"; # labwc: keys, theme, autostart (modules/labwc.nix)
     # bongobar's settings (config.toml); it reloads the moment the file is saved
     "bongobar".source = link "bongobar";
+    # waypaper, the wallpaper picker: it writes the chosen image back into config.ini
+    "waypaper".source = link "waypaper";
   };
 
   # labwc's theme, "bongo" (rc.xml): colours and titlebar buttons

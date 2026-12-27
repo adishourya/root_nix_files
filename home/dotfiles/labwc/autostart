@@ -15,7 +15,7 @@ for o in $(wlr-randr --json | jq -r 'sort_by(.name | startswith("eDP") | not) | 
 done
 
 bongobar >/dev/null 2>&1 &          # bar, notifications, bongo cats, the roaming cat
-swaybg -m fill -i ~/Pictures/Wallpapers/workatation.png >/dev/null 2>&1 &
+waypaper --restore >/dev/null 2>&1 &  # the wallpaper last picked in waypaper, drawn by swaybg
 polkit-agent >/dev/null 2>&1 &      # password prompts for pkexec and friends
 spotlight daemon >/dev/null 2>&1 &  # the launcher, waiting hidden for its keys (rc.xml)
 

@@ -46,6 +46,8 @@ in
 
   environment.systemPackages = [
     pkgs.swaybg
+    # the wallpaper picker: thumbnails of ~/Pictures/Wallpapers, sets the one clicked through swaybg
+    pkgs.waypaper
     polkit-agent
     # the media keys (binds.lua)
     pkgs.playerctl

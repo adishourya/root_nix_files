@@ -65,7 +65,7 @@ local menu        = "hyprlauncher"
 -- idle are hypridle's (a systemd user service, hypridle.conf), which runs hyprlock.
 hl.on("hyprland.start", function ()
   hl.exec_cmd("bongobar")           -- bar, notifications, bongo cats (~/code/bongobar)
-  hl.exec_cmd("swaybg -m fill -i " .. os.getenv("HOME") .. "/Pictures/Wallpapers/workatation.png")
+  hl.exec_cmd("waypaper --restore") -- the wallpaper last picked in waypaper, drawn by swaybg
   hl.exec_cmd("polkit-agent")       -- password prompts for pkexec and friends
   hl.exec_cmd("spotlight daemon")   -- my launcher, waiting hidden so its keys (binds.lua) open it at once
 end)
