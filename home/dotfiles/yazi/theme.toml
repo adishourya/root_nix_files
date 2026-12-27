@@ -1,0 +1,128 @@
+# Colours from the helix theme (../helix/themes/blackCurrent.toml), on the terminal's own
+# background. File previews are highlighted with blackCurrent.tmTheme, the same colours.
+#:schema https://yazi-rs.github.io/schemas/theme.json
+
+[app]
+overall = { fg = "#d1d1d1" }
+
+[mgr]
+cwd            = { fg = "#87c3ff", bold = true }
+find_keyword   = { fg = "#ebc88d", bold = true, underline = true }
+find_position  = { fg = "#e394dc", bg = "reset", italic = true }
+symlink_target = { fg = "#767676", italic = true }
+
+# the thin line left of files that are selected, copied, cut
+marker_copied   = { fg = "#4ca988" }
+marker_cut      = { fg = "#ec7388" }
+marker_marked   = { fg = "#82d2ce" }
+marker_selected = { fg = "#ebc88d" }
+marker_symbol   = "┃"
+
+# the pill in the header counting them
+count_copied   = { fg = "#101010", bg = "#4ca988", bold = true }
+count_cut      = { fg = "#101010", bg = "#ec7388", bold = true }
+count_selected = { fg = "#101010", bg = "#ebc88d", bold = true }
+
+border_symbol = "│"
+border_style  = { fg = "#333333" }
+syntect_theme = "~/.config/yazi/blackCurrent.tmTheme"
+
+[tabs]
+active    = { fg = "#101010", bg = "#87c3ff", bold = true }
+inactive  = { fg = "#898989", bg = "#212121" }
+sep_inner = { open = "", close = "" }
+sep_outer = { open = "\ue0b6", close = "\ue0b4" }
+
+[mode]
+normal_main = { fg = "#101010", bg = "#87c3ff", bold = true }
+normal_alt  = { fg = "#a0a0a0", bg = "#212121" }
+select_main = { fg = "#101010", bg = "#ebc88d", bold = true }
+select_alt  = { fg = "#a0a0a0", bg = "#212121" }
+unset_main  = { fg = "#101010", bg = "#ec7388", bold = true }
+unset_alt   = { fg = "#a0a0a0", bg = "#212121" }
+
+# The file under the cursor: a rounded pill, bright only in the middle column
+[indicator]
+parent  = { bg = "#212121" }
+current = { fg = "#ffffff", bg = "#194176", bold = true }
+preview = { bg = "#212121" }
+padding = { open = "\ue0b6", close = "\ue0b4" }
+
+[status]
+sep_left        = { open = "\ue0b6", close = "\ue0b4" }
+sep_right       = { open = "\ue0b6", close = "\ue0b4" }
+perm_sep        = { fg = "#484848" }
+perm_type       = { fg = "#87c3ff" }
+perm_read       = { fg = "#898989" }
+perm_write      = { fg = "#898989" }
+perm_exec       = { fg = "#a8cc7c" }
+progress_label  = { fg = "#ffffff", bold = true }
+progress_normal = { fg = "#194176", bg = "#212121" }
+progress_error  = { fg = "#a72a3f", bg = "#212121" }
+
+[which]
+border          = { fg = "#484848" }
+cand            = { fg = "#87c3ff", bold = true }
+rest            = { fg = "#767676" }
+desc            = { fg = "#d1d1d1" }
+separator       = "  "
+separator_style = { fg = "#484848" }
+
+[confirm]
+border  = { fg = "#484848" }
+title   = { fg = "#87c3ff", bold = true }
+btn_yes = { fg = "#101010", bg = "#87c3ff", bold = true }
+btn_no  = { fg = "#898989" }
+
+[spot]
+border   = { fg = "#484848" }
+title    = { fg = "#87c3ff", bold = true }
+tbl_col  = { fg = "#87c3ff" }
+tbl_cell = { fg = "#ffffff", bg = "#194176" }
+
+[notify]
+title_info  = { fg = "#a8cc7c" }
+title_warn  = { fg = "#ebc88d" }
+title_error = { fg = "#ec7388" }
+
+[pick]
+border   = { fg = "#484848" }
+active   = { fg = "#87c3ff", bold = true }
+inactive = { fg = "#a0a0a0" }
+
+[input]
+border   = { fg = "#484848" }
+title    = { fg = "#87c3ff", bold = true }
+value    = { fg = "#ffffff" }
+selected = { bg = "#194176" }
+
+[cmp]
+border   = { fg = "#484848" }
+active   = { fg = "#ffffff", bg = "#194176" }
+inactive = { fg = "#a0a0a0" }
+
+[tasks]
+border  = { fg = "#484848" }
+title   = { fg = "#87c3ff", bold = true }
+hovered = { fg = "#ffffff", bg = "#194176" }
+
+[help]
+border  = { fg = "#484848" }
+chord   = { fg = "#87c3ff" }
+action  = { fg = "#a0a0a0" }
+hovered = { fg = "#ffffff", bg = "#194176", bold = true }
+
+# File names: folders blue, code and text plain, the rest tinted by kind
+[filetype]
+rules = [
+	{ mime = "**/image/*", fg = "#ebc88d" },
+	{ mime = "**/{audio,video}/*", fg = "#af9cff" },
+	{ mime = "**/application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}", fg = "#cc7c8a" },
+	{ mime = "**/application/{pdf,doc,rtf}", fg = "#82d2ce" },
+	{ mime = "vfs/{absent,stale}", fg = "#5d5d5d" },
+	{ url = "*", is = "orphan", fg = "#ec7388", crossed = true },
+	{ url = "*", is = "exec", fg = "#a8cc7c" },
+	{ url = "*", is = "dummy", fg = "#ec7388" },
+	{ url = "*/", is = "dummy", fg = "#ec7388" },
+	{ url = "*/", fg = "#87c3ff" },
+]

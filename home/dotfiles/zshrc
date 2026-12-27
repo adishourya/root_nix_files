@@ -16,7 +16,7 @@ path=(
   $HOME/.npm-global/bin
   $path
 )
-path=($^path(N-/))     # drop dirs that don't exist
+path=($^path(N-/))     # drop dirs that dont exist
 export PATH
 
 export EDITOR=hx VISUAL=hx
@@ -36,6 +36,7 @@ setopt HIST_IGNORE_ALL_DUPS    # a repeated command replaces its older copy
 setopt HIST_IGNORE_SPACE       # a command starting with a space isn't saved
 setopt HIST_REDUCE_BLANKS
 setopt HIST_VERIFY             # !! and friends expand into the line first instead of running
+
 
 # ---- options ----------------------------------------------------------------
 setopt AUTO_CD                 # type a directory name to cd into it
@@ -96,6 +97,7 @@ alias ip='ip -color=auto'
 alias diff='diff --color=auto'
 alias vim=hx
 alias lg=lazygit
+alias yy='YAZI_SOLO=1 yazi'   # only the current folder: no parent or preview column
 alias ..='cd ..'
 alias -g ...='../..'
 
