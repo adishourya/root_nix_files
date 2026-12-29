@@ -20,4 +20,8 @@
   # keys, actions and what restarts after a reboot; `rex config reload` (or Alt+R) reads it again
   xdg.configFile."rex/init.lua".source =
     config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/root_nix_files/home/dotfiles/rex/init.lua";
+
+  # runs a program in a split below, closed with Esc, q or Enter: helix's code lenses
+  home.file.".local/bin/rex-below".source =
+    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/root_nix_files/home/dotfiles/rex/rex-below";
 }

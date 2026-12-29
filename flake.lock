@@ -206,11 +206,11 @@
     "trex": {
       "flake": false,
       "locked": {
-        "lastModified": 1798560496,
-        "narHash": "sha256-7ODKzuiyc0D9g4hkGJwUxW/BL0alaQWOdrh7VigM50E=",
+        "lastModified": 1798562432,
+        "narHash": "sha256-fFHwtPjptSr8MzSB0oVMa+oH5Je1BL07Te+GaBP9Jso=",
         "ref": "refs/heads/main",
-        "rev": "49e0bdba6336e1c75a852e5e3d450013fca5aa62",
-        "revCount": 7,
+        "rev": "12a80f094655801125eabf019277c9d9bca0bda0",
+        "revCount": 8,
         "type": "git",
         "url": "file:///home/adi/code/trex"
       },

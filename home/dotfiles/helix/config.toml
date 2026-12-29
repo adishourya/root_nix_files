@@ -106,7 +106,8 @@ max-lines = 3 # default 3
 [editor.code-lens]
 enable = true # default true; "▶ Run" etc. above lines (space l or click to run)
 lsp = true    # default true; also show the language servers' lenses
-terminal = ["rex-float"] # default [] = output goes to the [run] split; rex-float = a floating dinoterm/Rex terminal (stays open; a new run replaces it)
+# a split below, closed with Esc, q or Enter ("rex-float": a floating one; [] = the [run] split)
+terminal = ["rex-below", "--height", "20", "--font-size", "12"]
 
 [editor.inline-blame]
 show = "never"     # default "never"; "cursor-line" or "all-lines"

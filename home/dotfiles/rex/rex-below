@@ -1,0 +1,84 @@
+#!/usr/bin/env bash
+# rex-below [--height PERCENT] [--font-size POINTS] PROGRAM [ARGS...]: runs a program in a split
+# below this terminal, in Rex. For helix's code lenses:
+#
+#   [editor.code-lens]
+#   terminal = ["rex-below", "--height", "20", "--font-size", "12"]
+#
+# When the program ends, its output stays until Esc, q or Enter; Ctrl+C stops one that runs on.
+# A new run closes the split of the one before. (rex-float does the same in a floating window.)
+set -euo pipefail
+
+# In the split: runs the program, then waits for a key.
+if [[ "${1:-}" == --inside ]]; then
+    shift
+    trap : INT # Ctrl+C is for the program; this stays, to show what it wrote
+    code=0
+    "$@" || code=$?
+    trap - INT
+    stty sane 2>/dev/null || true
+    # What was typed while it ran isn't meant for this.
+    while IFS= read -rsn1 -t 0.01 _; do :; done
+    # On a line of its own: the terminal says which column the cursor is in.
+    printf '\e[6n'
+    IFS='[;' read -rsd R -t 1 _ _ column || column=1
+    [[ "$column" == 1 ]] || echo
+    if [[ $code -eq 0 ]]; then
+        printf '\e[32m✓ done\e[0m'
+    else
+        printf '\e[31m✗ exit %s\e[0m' "$code"
+    fi
+    printf '\e[2m   Esc, q or Enter closes\e[0m'
+    while IFS= read -rsn1 key; do
+        case "$key" in
+            q | '') exit 0 ;; # '' is Enter
+            $'\e')
+                # Arrows and other keys start with an Esc too, with more right behind it.
+                IFS= read -rsn1 -t 0.05 more || exit 0
+                while IFS= read -rsn1 -t 0.01 more; do :; done
+                ;;
+        esac
+    done
+    exit 0
+fi
+
+height=20 size=
+while [[ $# -gt 0 ]]; do
+    case "$1" in
+        --height) height=$2; shift 2 ;;
+        --font-size) size=$2; shift 2 ;;
+        *) break ;;
+    esac
+done
+if [[ $# -eq 0 ]]; then
+    echo "usage: rex-below [--height PERCENT] [--font-size POINTS] PROGRAM [ARGS...]" >&2
+    exit 2
+fi
+if [[ -z "${REX_BLOCK:-}" ]]; then
+    echo "rex-below: not in a Rex terminal (REX_BLOCK is not set)" >&2
+    exit 1
+fi
+
+session=$(rex block inspect "$REX_BLOCK" --json | jq -r .session_id)
+close() {
+    rex api call block.close "$(jq -nc --arg s "$session" --arg b "$1" '{session_id: $s, block_id: $b}')" \
+        >/dev/null 2>&1 || true
+}
+
+# The split of the previous run from this terminal, if it is still there.
+state="${XDG_RUNTIME_DIR:-/tmp}/rex-below-${REX_BLOCK#block:}"
+[[ -f "$state" ]] && close "$(cat "$state")"
+
+block=$(rex split -b "$REX_BLOCK" --split=below --ratio "$height" --cwd "$PWD" --label run \
+    --shell=none --env "PATH=$PATH" --json -- "$(realpath "$0")" --inside "$@" |
+    jq -r '.block_ids[0]')
+echo "$block" >"$state"
+
+# trex can give one split a font size of its own.
+if [[ -n "$size" ]]; then
+    rex client ls --json |
+        jq -r --arg s "$session" '.clients[] | select(.info.name == "trex" and (.session_ids | index($s))) | .client_id' |
+        while read -r client; do
+            rex -C "$client" do client.block.font_size "size=$size" "block_id=$block" >/dev/null || true
+        done
+fi
