@@ -2,7 +2,7 @@
 <!-- labwc's menu on the desktop (right or left click on the wallpaper), labwc-menu(5) -->
 <openbox_menu>
   <menu id="root-menu" label="">
-    <item label="Terminal"><action name="Execute" command="~/.local/bin/trex" /></item>
+    <item label="Terminal"><action name="Execute" command="trex" /></item>
     <item label="Apps"><action name="Execute" command="spotlight toggle apps" /></item>
     <item label="Firefox"><action name="Execute" command="firefox" /></item>
     <separator />

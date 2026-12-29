@@ -1,8 +1,13 @@
 -- The layout: a rounded frame around the columns, a two-tone path in the header and a quiet
--- status line. Colours come from theme.toml, bar the few greys here. It overrides yazi's own
--- components (written against 26.9), so look here first if an update breaks the look.
+-- status line. Colours come from theme.toml, bar the few greys here (beside helix, from its
+-- theme: it sets YAZI_COLORS). It overrides yazi's own components (written against 26.9), so look here first if an update breaks the look.
 
-local BLUE, WHITE, DIM, FAINT = "#87c3ff", "#ffffff", "#898989", "#5d5d5d"
+local GIVEN = {}
+for name, value in (os.getenv("YAZI_COLORS") or ""):gmatch("(%w+)=(%S+)") do
+	GIVEN[name] = value
+end
+local BLUE, WHITE = GIVEN.accent or "#87c3ff", GIVEN.text or "#ffffff"
+local DIM, FAINT = GIVEN.muted or "#898989", GIVEN.faint or "#5d5d5d"
 local LEFT, RIGHT = "\u{e0b6}", "\u{e0b4}" -- the round ends of a pill
 
 local function pill(text, style)
@@ -94,7 +99,13 @@ local PALETTE = {
 	{ 0x87, 0xc3, 0xff }, { 0x82, 0xd2, 0xce }, { 0xa8, 0xcc, 0x7c }, { 0xeb, 0xc8, 0x8d },
 	{ 0xe0, 0x9b, 0x70 }, { 0xcc, 0x7c, 0x8a }, { 0xe3, 0x94, 0xdc }, { 0xaf, 0x9c, 0xff },
 }
-local GREY = "#a0a0a0"
+if GIVEN.palette then
+	PALETTE = {}
+	for r, g, b in GIVEN.palette:gmatch("#(%x%x)(%x%x)(%x%x)") do
+		PALETTE[#PALETTE + 1] = { tonumber(r, 16), tonumber(g, 16), tonumber(b, 16) }
+	end
+end
+local GREY = GIVEN.muted or "#a0a0a0"
 
 local function hue(r, g, b)
 	local max, min = math.max(r, g, b), math.min(r, g, b)
@@ -121,9 +132,10 @@ local function soften(colour)
 	if h then
 		local least = 360
 		for _, p in ipairs(PALETTE) do
-			local d = math.abs(hue(p[1], p[2], p[3]) - h)
+			local at = hue(p[1], p[2], p[3])
+			local d = at and math.abs(at - h) or 360
 			d = math.min(d, 360 - d)
-			if d < least then
+			if at and d < least then
 				least, best = d, string.format("#%02x%02x%02x", p[1], p[2], p[3])
 			end
 		end
@@ -141,15 +153,19 @@ function Entity:icon()
 	return ui.Line(ui.Span(icon.text .. "  "):fg(fg))
 end
 
--- Right of each file: its size, and when it changed if the column is wide enough
+-- Right of each file: its size, and when it changed if the column is wide enough; in a very
+-- narrow one (beside helix) nothing, for the names
 local current_redraw = Current.redraw
 function Current:redraw()
-	Linemode._wide = self._area.w >= 48
+	Linemode._wide, Linemode._narrow = self._area.w >= 48, self._area.w < 30
 	return current_redraw(self)
 end
 
 function Linemode:details()
-	local fg = self._file.is_hovered and "#d1d1d1" or FAINT
+	if Linemode._narrow then
+		return ""
+	end
+	local fg = self._file.is_hovered and (GIVEN.hovered or "#d1d1d1") or FAINT
 	local text = self:size()
 	if Linemode._wide then
 		local time, date = math.floor(self._file.cha.mtime or 0), ""
@@ -180,6 +196,12 @@ function Status:name()
 	end
 	local link = h.link_to and " \u{2192} " .. ui.printable(tostring(h.link_to)) or ""
 	return ui.Line { "  ", ui.Span(ui.printable(h.name)), ui.Span(link):fg(FAINT) }
+end
+
+-- Permissions: only where they don't run into the left side
+local status_perm = Status.perm
+function Status:perm()
+	return self._area.w >= 40 and status_perm(self) or ""
 end
 
 function Status:percent() return "  " end

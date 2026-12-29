@@ -283,6 +283,18 @@ focus-lost=true # save when switching away from the terminal
 enable=true # save once you stop editing
 timeout=1000 # ms since the last edit (default 3000)
 
+# One helix per project: the first `hx` starts it, any other opens its files there.
+# `:detach` or closing the terminal leaves it running; `hx --standalone` goes without.
+[editor.server]
+enable = true
+
+# yazi beside it, in trex
+[editor.server.yazi]
+enable = true
+side = "left"   # or "right"
+width = 20      # percent
+font-size = 12
+
 [editor.notebook]
 # "auto" looks at $TERM/$TERM_PROGRAM, which Rex's terminals set to their own
 images = "always"

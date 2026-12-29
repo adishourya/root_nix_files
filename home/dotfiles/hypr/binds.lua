@@ -11,7 +11,7 @@
 ---------------------
 
 local home        = os.getenv("HOME")
-local terminal    = "trex"       -- from PATH (~/.local/bin here, /usr/bin on rune-linux)
+local terminal    = "trex"       -- from PATH (home/trex.nix here, /usr/bin on rune-linux)
 local ghostty     = home .. "/.local/bin/ghostty"
 local fileManager = "dolphin"
 local menu        = "hyprlauncher"

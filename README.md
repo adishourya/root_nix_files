@@ -149,4 +149,6 @@ Prebuilt binaries run through nix-ld. If one fails with a missing `.so`, add its
 at the nix-ld loader so garbage collection can't break it:
 `patchelf --set-interpreter /lib64/ld-linux-x86-64.so.2 --remove-rpath <binary>`.
 
-trex: `~/code/trex/install.sh` builds it and puts it there; a GC root keeps its libraries.
+trex isn't one of them any more: it's a package (`home/trex.nix`). After committing in `~/code/trex`,
+`nix flake update trex` and rebuild. Its `install.sh` puts a build in `~/.local/bin`, which wins over
+the package until deleted.

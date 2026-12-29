@@ -30,6 +30,14 @@
       url = "git+https://github.com/adishourya/claude-launch?ref=master";
       flake = false;
     };
+    # trex, my terminal (private; GPUI, libghostty-vt and Rex); home/trex.nix
+    trex = {
+      url = "git+file:///home/adi/code/trex";
+      flake = false;
+    };
+    # Only for its Rust, which builds trex: GPUI needs 1.100, and 26.11 has 1.99. Drop it once
+    # nixpkgs has a newer one.
+    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     # Rex, the terminal server trex's sessions live in (prebuilt releases); home/rex.nix
     rex = {
       url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
