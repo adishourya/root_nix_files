@@ -222,6 +222,7 @@ j = "shrink_view_height"
 k = "grow_view_height"
 
 [keys.normal.space]
+e = ":yazi"          # show or hide yazi beside helix; outside a project, the file explorer
 x = "global_replace" # search & replace in the workspace; edit the lines, :w writes them back
 l = "code_lens"      # run the lens of the line (▶ Run, Run Test, references)
 B = "blame_line"     # who last changed this line
